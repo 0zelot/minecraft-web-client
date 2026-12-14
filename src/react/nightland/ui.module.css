@@ -1,0 +1,82 @@
+/* Shared pieces of the NightLand screens (start, connection status): full-screen backdrop, card, buttons. Tokens: src/nightland/theme.css */
+
+.root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--nl-font);
+  font-size: var(--nl-font-size);
+  color: var(--nl-text);
+  background: var(--nl-bg);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 22, 33, 0.55) 0%, rgba(15, 22, 33, 0.85) 70%, var(--nl-bg) 100%),
+    var(--nl-background-image, none) center / cover no-repeat;
+  pointer-events: none;
+}
+
+.card {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2);
+  padding: var(--nl-space-5);
+  background: var(--nl-surface);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-lg);
+  box-shadow: var(--nl-shadow);
+  backdrop-filter: blur(6px);
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--nl-radius);
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background var(--nl-transition), box-shadow var(--nl-transition);
+}
+
+.primary {
+  color: var(--nl-text-on-primary);
+  background: var(--nl-color-primary);
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--nl-color-primary-hover);
+}
+
+.primary:active:not(:disabled) {
+  background: var(--nl-color-primary-active);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--nl-focus-ring);
+}
+
+.secondary {
+  color: var(--nl-text);
+  background: transparent;
+  border: 1px solid var(--nl-border);
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+}

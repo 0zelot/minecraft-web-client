@@ -1,4 +1,6 @@
 .footer {
+  /* above the screens' fixed backdrop */
+  position: relative;
   font-family: var(--nl-font);
   color: var(--nl-text-muted);
   text-align: center;

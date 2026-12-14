@@ -1,143 +1,86 @@
+import { useSnapshot } from 'valtio'
 import { getServerKey } from '../nightland/serverConfig'
-import { useEffect, useState } from 'react'
-import { appQueryParams } from '../appParams'
 import { lastConnectOptions } from '../appStatus'
-import styles from './appStatus.module.css'
-import Button from './Button'
-import Screen from './Screen'
-import LoadingChunks from './LoadingChunks'
-import LoadingTimer from './LoadingTimer'
+import { miscUiState } from '../globalState'
+import MessageFormattedString from './MessageFormattedString'
+import Footer from './nightland/Footer'
+import { NightlandLayer } from './nightland/NightlandLayer'
+import ui from './nightland/ui.module.css'
+import styles from './nightland/statusScreen.module.css'
 import { withInjectableUi } from './extendableSystem'
 
+/**
+ * Connection status screen: the loading stages while joining, and after a kick, a disconnect or an error the message exactly as it
+ * came (the server's kick reason is shown whole, with its formatting), what failed, and the way back.
+ */
 const AppStatusBase = ({
   status,
   isError,
-  hideDots = false,
   lastStatus = '',
   backAction = undefined as undefined | (() => void),
+  /** the server's message (kick reason) as a text component */
+  serverMessage = null as null | Record<string, any> | string,
+  /** details under the message: error text, hint */
   description = '' as string | JSX.Element,
-  actionsSlot = null as React.ReactNode | null,
+  details = '',
   showReconnect = false,
   onReconnect = undefined as undefined | (() => void),
-  /** overall progress of a long load: 0..1 with what is being done now; `step` = the sub-step running right now (which file, which module) */
+  /** overall progress of a long load: 0..1 with what is being done now; `step` = the sub-step running right now */
   progress = undefined as undefined | { value: number, label: string, detail?: string, step?: string },
-  /** seconds without any change on the loading screen (shown with a Reload button), undefined while it moves */
+  /** seconds without any change on the loading screen (shown with a reconnect button), undefined while it moves */
   stalledSeconds = undefined as undefined | number,
-  children
+  children = null as React.ReactNode,
 }) => {
-  const [loadingDotIndex, setLoadingDotIndex] = useState(0)
-  const { hadWorldLoaded } = lastConnectOptions
+  const { appConfig } = useSnapshot(miscUiState)
+  const username = lastConnectOptions.value?.username
+  const percent = Math.round((progress?.value ?? 0) * 100)
+  const title = isError ? status : (progress?.label || status || 'Wczytywanie')
 
-  useEffect(() => {
-    const statusRunner = async () => {
-      const timer = async (ms) => new Promise((resolve) => { setTimeout(resolve, ms) })
+  return <NightlandLayer>
+    <div className={ui.root} role={isError ? 'alertdialog' : 'status'} aria-live='polite' aria-labelledby='nl-status-title'>
+      <div className={ui.backdrop} aria-hidden />
+      <main className={styles.content}>
+        <section className={`${ui.card} ${styles.card} ${isError ? styles.errorCard : ''}`}>
+          <h1 id='nl-status-title' className={styles.title}>{title}</h1>
 
-      const load = async () => {
-        // eslint-disable-next-line no-constant-condition
-        while (true) {
-          setLoadingDotIndex(i => (i + 1) % 4)
-          await timer(500) // eslint-disable-line no-await-in-loop
-        }
-      }
-
-      void load()
-    }
-
-    void statusRunner()
-  }, [])
-
-  const lockConnect = appQueryParams.lockConnect === 'true'
-  const connectOptions = lastConnectOptions.value
-
-  return (
-    <div className=''>
-      <Screen
-        className={`small-content ${isError ? '' : 'loading-centered'}`}
-        titleSelectable={isError}
-        title={
-          <>
-            <span
-              className='app-status-title'
-              style={{
-                wordBreak: 'break-word',
-                whiteSpace: 'pre-wrap',
-              }}
-            >
-              {progress ? progress.label || status : status}
-            </span>
-            <div style={{ display: 'inline-flex', gap: '1px', }} hidden={hideDots || isError || !!progress}>
-              {
-                [...'...'].map((dot, i) => {
-                  return <span
-                    key={i} style={{
-                      visibility: loadingDotIndex <= i ? 'hidden' : 'visible',
-                    }}>{dot}</span>
-                })
-              }
+          {!isError && <>
+            <div className={styles.bar} role='progressbar' aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={title}>
+              <div className={`${styles.fill} ${progress ? '' : styles.indeterminate}`} style={progress ? { width: `${percent}%` } : undefined} />
             </div>
-            {/* the space of the bar is always reserved on loading screens, so the title does not jump when the bar appears */}
-            {!isError && <div className={`${styles.progress} ${progress ? '' : styles.hidden}`} aria-hidden={!progress}>
-              <div
-                className={styles.bar}
-                role='progressbar'
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round((progress?.value ?? 0) * 100)}
-              >
-                <div className={styles.track}>
-                  <div className={styles.fill} style={{ width: `${Math.round((progress?.value ?? 0) * 100)}%` }} />
-                </div>
-              </div>
-              <div className={styles.progressInfo}>
-                <span>{progress?.detail ?? ''}</span>
-                <span>{Math.round((progress?.value ?? 0) * 100)}%</span>
-              </div>
-              {/* positioned under the bar, out of the layout: the loading screen stays centred as before */}
-              {progress && (progress.step || stalledSeconds !== undefined) && <div className={styles.progressExtra}>
-                {progress.step && <div className={styles.progressStep}>{progress.step}</div>}
-                {stalledSeconds !== undefined && <div className={styles.progressStall}>
-                  <span>No progress for {stalledSeconds} s</span>
-                  {/* reloads and joins again with the same connection options */}
-                  <Button style={{ width: 70 }} onClick={() => (onReconnect ? onReconnect() : window.location.reload())}>Reconnect</Button>
-                </div>}
-              </div>}
+            <div className={styles.progressInfo}>
+              <span>{progress?.step ?? progress?.detail ?? ''}</span>
+              {progress && <span>{percent}%</span>}
+            </div>
+            {stalledSeconds !== undefined && <div className={styles.stall}>
+              <span>Brak postępu od {stalledSeconds} s.</span>
+              <button className={ui.secondary} type='button' onClick={() => (onReconnect ? onReconnect() : window.location.reload())}>Połącz ponownie</button>
             </div>}
-            <p className={styles.description}>{description}</p>
-            <p className={styles['last-status']}>{lastStatus ? `Last status: ${lastStatus}` : lastStatus}</p>
-            {isError && <p className={`app-status-title-context-info ${styles.appStatusTitleContextInfo}`}>
-              S: {getServerKey() ?? 'N/A'} {' '}
-              U: {connectOptions?.username ?? 'N/A'}{' '}
-              cV: {process.env.RELEASE_TAG ?? 'N/A'}
-            </p>}
-          </>
-        }
-        backdrop='dirt'
-      >
-        {isError && (
-          <>
-            {showReconnect && onReconnect && <Button onClick={onReconnect}>
-              <b>Reconnect</b>
-            </Button>}
-            {actionsSlot}
-            {!lockConnect && <Button
-              onClick={() => {
-                if (location.search) {
-                  location.search = ''
-                } else {
-                  window.location.reload()
-                }
-              }}
-            >
-              <b>Reset App (recommended)</b>
-            </Button>}
-            {backAction && <Button label="Back" onClick={backAction} />}
-          </>
-        )}
-        {children}
-        <LoadingTimer />
-      </Screen>
+          </>}
+
+          {isError && <>
+            {serverMessage && <div className={styles.serverMessage} data-testid='server-message'>
+              <MessageFormattedString message={serverMessage} fallbackColor='white' />
+            </div>}
+            {description && <div className={styles.description}>{description}</div>}
+            {details && <pre className={styles.details}>{details}</pre>}
+            {lastStatus && <p className={styles.meta}>Ostatni etap: {lastStatus}</p>}
+            <p className={styles.meta}>
+              Serwer: {getServerKey() ?? 'brak konfiguracji'}
+              {username && <> · Nick: {username}</>}
+              {appConfig?.server?.version && <> · Wersja: {appConfig.server.version}</>}
+              {process.env.RELEASE_TAG && <> · Klient: {process.env.RELEASE_TAG}</>}
+            </p>
+            <div className={styles.actions}>
+              {showReconnect && onReconnect && <button className={ui.primary} type='button' onClick={onReconnect} autoFocus>Połącz ponownie</button>}
+              {backAction && <button className={ui.secondary} type='button' onClick={backAction}>Wróć do ekranu startowego</button>}
+            </div>
+          </>}
+          {children}
+        </section>
+      </main>
+      <Footer />
     </div>
-  )
+  </NightlandLayer>
 }
 
 export default withInjectableUi(AppStatusBase, 'appStatus')

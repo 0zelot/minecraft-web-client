@@ -196,6 +196,17 @@ body {
   -ms-interpolation-mode: nearest-neighbor;
 }
 
+#nl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+#nl-root > * {
+  pointer-events: auto;
+}
+
 .overlay-top-scaled, .overlay-bottom-scaled {
   position: fixed;
   inset: 0;

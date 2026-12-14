@@ -1,6 +1,6 @@
 import { proxy, useSnapshot } from 'valtio'
-import { useEffect, useRef } from 'react'
-import { activeModalStack, activeModalStacks, hideModal, insertActiveModalStack, maybeCleanupAfterDisconnect, miscUiState } from '../globalState'
+import { useEffect } from 'react'
+import { activeModalStack } from '../globalState'
 import { guessProblem } from '../errorLoadingScreenHelpers'
 import type { ConnectOptions } from '../connect'
 import { appQueryParams } from '../appParams'
@@ -8,11 +8,8 @@ import { lastConnectOptions } from '../appStatus'
 import { loadingProgressState } from '../loadingProgress'
 import { useLoadingStall } from './useLoadingStall'
 import AppStatus from './AppStatus'
-import DiveTransition from './DiveTransition'
 import { useDidUpdateEffect } from './utils'
 import { useIsModalActive } from './utilsApp'
-import LoadingChunks from './LoadingChunks'
-import MessageFormattedString from './MessageFormattedString'
 import { withInjectableUi } from './extendableSystem'
 
 const initialState = {
@@ -20,12 +17,12 @@ const initialState = {
   lastStatus: '',
   maybeRecoverable: true,
   descriptionHint: '',
+  /** technical details of an error (message, first stack frame), shown small and selectable */
+  details: '',
   isError: false,
   hideDots: false,
-  loadingChunksData: null as null | Record<string, string>,
-  loadingChunksDataPlayerChunk: null as null | { x: number, z: number },
   isDisplaying: false,
-  minecraftJsonMessage: null as null | Record<string, any>,
+  minecraftJsonMessage: null as null | Record<string, any> | string,
   showReconnect: false
 }
 export const appStatusState = proxy(initialState)
@@ -59,24 +56,18 @@ export const quickDevReconnect = () => {
 }
 
 const AppStatusProviderBase = () => {
-  const lastState = useRef(JSON.parse(JSON.stringify(appStatusState)))
   const currentState = useSnapshot(appStatusState)
   const loadingProgress = useSnapshot(loadingProgressState)
 
   const isOpen = useIsModalActive('app-status')
 
-  if (isOpen) {
-    lastState.current = JSON.parse(JSON.stringify(currentState))
-  }
-
-  const usingState = (isOpen ? currentState : lastState.current) as typeof currentState
-  const { isError, lastStatus, maybeRecoverable, status, hideDots, descriptionHint, loadingChunksData, loadingChunksDataPlayerChunk, minecraftJsonMessage, showReconnect } = usingState
-  // the step reporter's message (e.g. "Downloading Minecraft data - (mc-data)") is more precise than the bar's stage label
+  const { isError, lastStatus, status, descriptionHint, details, minecraftJsonMessage, showReconnect } = currentState
+  // the step reporter's message (e.g. "Pobieranie danych gry") is more precise than the bar's stage label
   const progressStep = loadingProgress.active && status && status !== loadingProgress.label ? status : undefined
   const stalledSeconds = useLoadingStall(`${loadingProgress.label}|${loadingProgress.detail}|${status}`, isOpen && !isError && loadingProgress.active)
 
   useDidUpdateEffect(() => {
-    // todo play effect only when world successfully loaded
+    // the world appears: a short zoom of the canvas
     if (!isOpen) {
       const startDiveAnimation = (divingElem: HTMLElement) => {
         divingElem.style.animationName = 'dive-animation'
@@ -117,61 +108,36 @@ const AppStatusProviderBase = () => {
     window.addEventListener('keyup', (e) => {
       if ('input textarea select'.split(' ').includes((e.target as HTMLElement).tagName?.toLowerCase() ?? '')) return
       if (activeModalStack.at(-1)?.reactType !== 'app-status') return
-      // todo do only if reconnect is possible
-      if (e.code !== 'KeyR' || !lastConnectOptions.value) return
-      quickDevReconnect()
+      if (e.code !== 'KeyR' || !lastConnectOptions.value || !appStatusState.showReconnect) return
+      reconnectReload()
     }, {
       signal: controller.signal
     })
     return () => controller.abort()
   }, [])
 
-  const lockConnect = appQueryParams.lockConnect === 'true'
-  const wasDisconnected = showReconnect
-  let backAction = undefined as (() => void) | undefined
-  if (maybeRecoverable && (!lockConnect || !wasDisconnected)) {
-    backAction = () => {
-      maybeCleanupAfterDisconnect()
+  if (!isOpen) return null
 
-      if (!wasDisconnected) {
-        hideModal(undefined, undefined, { force: true })
-        return
-      }
-      resetAppStatusState()
-      miscUiState.gameLoaded = false
-      miscUiState.loadedDataVersion = null
-      window.loadedData = undefined
-      if (activeModalStacks['main-menu']) {
-        insertActiveModalStack('main-menu')
-        if (activeModalStack.at(-1)?.reactType === 'app-status') {
-          hideModal(undefined, undefined, { force: true }) // workaround: hide loader that was shown on world loading
-        }
-      } else {
-        hideModal(undefined, undefined, { force: true })
-      }
-    }
-  }
-  return <DiveTransition open={isOpen} isError={isError}>
-    <AppStatus
-      progress={loadingProgress.active ? { value: loadingProgress.value, label: loadingProgress.label, detail: loadingProgress.detail, step: progressStep } : undefined}
-      stalledSeconds={stalledSeconds}
-      status={status}
-      isError={isError || status === ''} // display back button if status is empty as probably our app is errored
-      hideDots={hideDots}
-      lastStatus={lastStatus}
-      showReconnect={showReconnect}
-      onReconnect={reconnectReload}
-      description={<>{
-        (isError ? guessProblem(status) : '') || descriptionHint
-      }{
-        minecraftJsonMessage && <MessageFormattedString message={minecraftJsonMessage} />
-      }</>}
-      backAction={backAction}
-    >
-      {loadingChunksData && <LoadingChunks regionFiles={Object.keys(loadingChunksData)} stateMap={loadingChunksData} playerChunk={loadingChunksDataPlayerChunk} />}
-      {isOpen && <DisplayingIndicator />}
-    </AppStatus>
-  </DiveTransition>
+  const lockConnect = appQueryParams.lockConnect === 'true'
+  // back to the start screen: a fresh page, nothing of the ended session stays around
+  const backAction = lockConnect ? undefined : () => window.location.reload()
+  const hint = isError ? guessProblem(status) : undefined
+
+  return <AppStatus
+    progress={loadingProgress.active ? { value: loadingProgress.value, label: loadingProgress.label, detail: loadingProgress.detail, step: progressStep } : undefined}
+    stalledSeconds={stalledSeconds}
+    status={status}
+    isError={isError}
+    lastStatus={lastStatus}
+    showReconnect={showReconnect}
+    onReconnect={reconnectReload}
+    serverMessage={minecraftJsonMessage}
+    description={[descriptionHint, hint].filter(Boolean).join('\n')}
+    details={details}
+    backAction={backAction}
+  >
+    <DisplayingIndicator />
+  </AppStatus>
 }
 
 export default withInjectableUi(AppStatusProviderBase, 'appStatusProvider')

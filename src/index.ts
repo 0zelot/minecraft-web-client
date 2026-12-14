@@ -2,6 +2,7 @@
 import './importsWorkaround'
 import './styles.css'
 import './nightland/theme.css'
+import './nightland/lang'
 import './testCrasher'
 import './globals'
 import './devtools'
@@ -46,7 +47,7 @@ import {
   maybeCleanupAfterDisconnect,
 } from './globalState'
 
-import { setLoadingScreenStatus, lastConnectOptions, formatLoadingScreenError } from './appStatus'
+import { setLoadingScreenStatus, lastConnectOptions, showDisconnectScreen, showErrorScreen } from './appStatus'
 import { beginLoadingStage, onConnectionStateChanged, reportLoadingStage, startServerLoadingProgress } from './loadingProgress'
 import { isCypress } from './standaloneUtils'
 
@@ -133,9 +134,6 @@ export async function connect (connectOptions: ConnectOptions) {
   const progress = createFullScreenProgressReporter()
   progress.beginStage('connect', 'Łączenie z serwerem')
   startServerLoadingProgress({
-    autoProxy: false,
-    autoVersion: false,
-    microsoftAuth: false,
     waitForChunks: shouldWaitForChunks()
   })
 
@@ -180,6 +178,11 @@ export async function connect (connectOptions: ConnectOptions) {
       appStatusState.descriptionHint = `Ostatni pakiet od serwera: ${lastPacket}`
     }
   }
+  const errorTitles: Record<string, string> = {
+    'Connection setup error': 'Nie udało się połączyć z serwerem',
+    'Mineflayer error': 'Błąd połączenia z serwerem',
+    'World load error': 'Nie udało się wczytać świata',
+  }
   const handleError = (err: unknown, source: string) => {
     console.error(`[${source}]`, err)
     if (err === 'ResizeObserver loop completed with undelivered notifications.') {
@@ -197,7 +200,7 @@ export async function connect (connectOptions: ConnectOptions) {
       hideModal(modal)
     }
 
-    setLoadingScreenStatus(formatLoadingScreenError(source, err), true)
+    showErrorScreen(errorTitles[source] ?? 'Wystąpił błąd', err)
     appStatusState.showReconnect = true
     onPossibleErrorDisconnect()
     handleSessionEnd()
@@ -313,11 +316,12 @@ export async function connect (connectOptions: ConnectOptions) {
   bot.on('kicked', (kickReason) => {
     console.log('You were kicked!', kickReason)
     const { formatted: kickReasonFormatted, plain: kickReasonString } = parseFormattedMessagePacket(kickReason)
+    // the whole reason as the server sent it, with its colors
     // close all modals
     for (const modal of activeModalStack) {
       hideModal(modal)
     }
-    setLoadingScreenStatus(`Serwer rozłączył Cię. Powód: ${kickReasonString}`, true, undefined, undefined, kickReasonFormatted)
+    showDisconnectScreen('Serwer rozłączył Cię', kickReasonFormatted ?? kickReasonString ?? '')
     appStatusState.showReconnect = true
     handleSessionEnd()
   })
@@ -345,7 +349,7 @@ export async function connect (connectOptions: ConnectOptions) {
     for (const modal of activeModalStack) {
       hideModal(modal)
     }
-    setLoadingScreenStatus(`Rozłączono z serwerem. Powód:\n${endReason}`, true)
+    showDisconnectScreen('Rozłączono z serwerem', String(endReason))
     appStatusState.showReconnect = true
     onPossibleErrorDisconnect()
     handleSessionEnd()

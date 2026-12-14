@@ -6,7 +6,9 @@ import { loadSavedNickname, NICKNAME_MAX_LENGTH, saveNickname, validateNickname 
 import { nightlandLinks } from '../../nightland/links'
 import { getServerTarget } from '../../nightland/serverConfig'
 import Footer from './Footer'
+import { NightlandLayer } from './NightlandLayer'
 import styles from './startScreen.module.css'
+import ui from './ui.module.css'
 
 /** Asks the main loop (index.ts `connect`) to join the NightLand server */
 export const startGame = (username: string) => {
@@ -49,13 +51,13 @@ export default function StartScreen () {
     startGame(result.nickname)
   }
 
-  return <div className={styles.root}>
-    <div className={styles.backdrop} aria-hidden />
+  return <NightlandLayer><div className={ui.root}>
+    <div className={ui.backdrop} aria-hidden />
     <main className={styles.content}>
       <div className={styles.logo} role='img' aria-label='NightLand' />
       <p className={styles.tagline}>Tutaj każda noc to nowa przygoda</p>
 
-      <form className={styles.card} onSubmit={onSubmit} noValidate>
+      <form className={ui.card} onSubmit={onSubmit} noValidate>
         <label className={styles.label} htmlFor='nl-nickname'>Twój nick</label>
         <input
           id='nl-nickname'
@@ -78,11 +80,11 @@ export default function StartScreen () {
         {error
           ? <p id='nl-nickname-error' className={styles.error} role='alert'>{error}</p>
           : <p id='nl-nickname-hint' className={styles.hint}>3–16 znaków: litery A–Z, cyfry i _</p>}
-        <button className={styles.play} type='submit' disabled={!appConfig || !!brokenConfig}>
+        <button className={`${ui.primary} ${styles.play}`} type='submit' disabled={!appConfig || !!brokenConfig}>
           {appConfig ? 'Graj' : 'Wczytywanie…'}
         </button>
         {brokenConfig && <p className={styles.error} role='alert'>Błąd konfiguracji klienta: {brokenConfig}</p>}
-        <button className={styles.secondary} type='button' onClick={() => openOptionsMenu('main')}>Ustawienia</button>
+        <button className={ui.secondary} type='button' onClick={() => openOptionsMenu('main')}>Ustawienia</button>
       </form>
 
       <nav className={styles.links} aria-label='NightLand'>
@@ -90,5 +92,5 @@ export default function StartScreen () {
       </nav>
     </main>
     <Footer />
-  </div>
+  </div></NightlandLayer>
 }

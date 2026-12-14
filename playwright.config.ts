@@ -9,7 +9,7 @@ const isPerformanceTest = process.env.PERFORMANCE_TEST === 'true'
  */
 export default defineConfig({
   testDir: './e2e',
-  testMatch: isPerformanceTest ? 'benchmark.spec.ts' : 'smoke.spec.ts',
+  testMatch: isPerformanceTest ? 'benchmark.spec.ts' : 'nightland.spec.ts',
   timeout: isPerformanceTest ? 240_000 : 90_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
@@ -25,22 +25,39 @@ export default defineConfig({
     video: 'off',
     viewport: { width: 1280, height: 720 },
   },
-  // serves the built dist/ unless something already answers on :3000, and waits for it
+  // the whole path the player takes, on this machine: a stand-in game server (minecraft-protocol, offline, behind a PROXY protocol
+  // reader, like Purpur with proxies.proxy-protocol), our WebSocket proxy, and the built dist/ served like nginx does (/ws, /rp)
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : {
-      command: 'node scripts/nightland/serveDist.mjs 3000',
-      url: 'http://127.0.0.1:3000',
-      reuseExistingServer: true,
-      timeout: 120_000,
-    },
+    : [
+      {
+        command: 'node scripts/nightland/testGameServer.mjs --port 25566',
+        port: 25_566,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
+      {
+        command: 'node proxy/src/index.js',
+        url: 'http://127.0.0.1:8080/healthz',
+        env: { MC_SERVER_HOST: 'nightland.pl', MC_SERVER_PORT: '25565', MC_BACKEND_HOST: '127.0.0.1', MC_BACKEND_PORT: '25566', CONN_RATE_PER_MIN: '100' },
+        reuseExistingServer: !process.env.CI,
+        timeout: 30_000,
+      },
+      {
+        command: 'node scripts/nightland/serveDist.mjs 3000',
+        url: 'http://127.0.0.1:3000',
+        reuseExistingServer: !process.env.CI,
+        timeout: 30_000,
+      },
+    ],
   projects: [
     {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 720 },
-        launchOptions: { args: ['--enable-precise-memory-info', '--enable-unsafe-swiftshader'] },
+        // PW_CHROMIUM_PATH: a Chromium that is already installed, when it is not the build this @playwright/test version expects
+        launchOptions: { args: ['--enable-precise-memory-info', '--enable-unsafe-swiftshader'], executablePath: process.env.PW_CHROMIUM_PATH || undefined },
       },
     },
   ],

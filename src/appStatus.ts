@@ -29,7 +29,26 @@ export const formatLoadingScreenError = (source: string, err: unknown): string =
   return `${source}: ${formatErrorDetail(err)}`
 }
 
-export const setLoadingScreenStatus = function (status: string | undefined | null, isError = false, hideDots = false, fromFlyingSquid = false, minecraftJsonMessage?: Record<string, any>) {
+/** an error screen: a short title, the error text, and its first stack frame (none for expected errors, see UserError) */
+export const showErrorScreen = (title: string, err: unknown) => {
+  const expected = err instanceof Error && err.name === 'UserError'
+  const message = err instanceof Error ? err.message : formatErrorDetail(err)
+  const detail = expected ? '' : formatErrorDetail(err)
+  setLoadingScreenStatus(title, true, false, false, undefined, {
+    description: message,
+    details: detail && detail !== message ? detail : '',
+  })
+}
+
+/**
+ * The player was disconnected. `serverMessage` is what the server or the proxy said (a text component or plain text): shown whole,
+ * formatting included, never shortened or hidden.
+ */
+export const showDisconnectScreen = (title: string, serverMessage: Record<string, any> | string) => {
+  setLoadingScreenStatus(title, true, false, false, serverMessage)
+}
+
+export const setLoadingScreenStatus = function (status: string | undefined | null, isError = false, hideDots = false, fromFlyingSquid = false, minecraftJsonMessage?: Record<string, any> | string, extra?: { description?: string, details?: string }) {
   if (typeof status === 'string') status = window.translateText?.(status) ?? status
   // null can come from flying squid, should restore our last status
   if (status === null) {
@@ -60,6 +79,8 @@ export const setLoadingScreenStatus = function (status: string | undefined | nul
   appStatusState.lastStatus = isError ? appStatusState.status : ''
   appStatusState.status = status
   appStatusState.minecraftJsonMessage = minecraftJsonMessage ?? null
+  appStatusState.descriptionHint = extra?.description ?? ''
+  appStatusState.details = extra?.details ?? ''
 
   // an error ends the load: the bar is hidden on error screens and must not keep its stages for the next attempt
   if (isError) endLoadingProgress()

@@ -14,7 +14,7 @@ const DeathScreenBase = ({ dieReasonMessage, respawnCallback, disconnectCallback
   return (
     <div className='deathScreen-container'>
       <div className="deathScreen">
-        <h1 className='deathScreen-title'>You Died!</h1>
+        <h1 className='deathScreen-title'>{translate('You Died!')}</h1>
         <h5 className='deathScreen-reason'>
           <MessageFormatted parts={dieReasonMessage} />
         </h5>

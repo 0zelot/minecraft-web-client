@@ -5,25 +5,18 @@ import { LoadingProgressModel, LoadingStageDef } from './loadingProgressModel'
 // are passed over when a later stage begins.
 const SERVER_STAGES: Array<LoadingStageDef & { when?: keyof ServerLoadingOptions }> = [
   { id: 'data', label: 'Wczytywanie danych gry', weight: 12, expectedMs: 1200 },
-  { id: 'proxy', label: 'Wybieranie proxy', weight: 6, expectedMs: 1200, when: 'autoProxy' },
-  { id: 'version', label: 'Sprawdzanie serwera', weight: 16, expectedMs: 1500, when: 'autoVersion' },
   { id: 'textures', label: 'Przygotowywanie tekstur', weight: 10, expectedMs: 900 },
-  { id: 'auth', label: 'Logowanie', weight: 10, expectedMs: 2500, when: 'microsoftAuth' },
   { id: 'connect', label: 'Łączenie z serwerem', weight: 4, expectedMs: 300 },
   { id: 'login', label: 'Logowanie na serwer', weight: 3, expectedMs: 300 },
   { id: 'config', label: 'Odbieranie danych serwera', weight: 3, expectedMs: 400 },
-  { id: 'join', label: 'Wchodzenie do świata', weight: 3, expectedMs: 400 },
+  // servers send their resource pack in the configuration phase (or right after joining): before 'join' so the bar does not skip it
   { id: 'resourcePack', label: 'Pobieranie paczki zasobów serwera', weight: 12, expectedMs: 4000 },
+  { id: 'join', label: 'Wchodzenie do świata', weight: 3, expectedMs: 400 },
   { id: 'viewer', label: 'Uruchamianie renderera', weight: 10, expectedMs: 1500 },
   { id: 'chunks', label: 'Wczytywanie chunków', weight: 30, expectedMs: 8000, when: 'waitForChunks' }
 ]
 
 export interface ServerLoadingOptions {
-  /** a proxy is picked by pinging the known ones */
-  autoProxy: boolean
-  /** the server is pinged for its version first */
-  autoVersion: boolean
-  microsoftAuth: boolean
   waitForChunks: boolean
 }
 

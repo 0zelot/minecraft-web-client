@@ -143,7 +143,7 @@ if (isBundledConfigUsed) {
   void window.fetch('config.json').then(async res => res.json()).then(c => c, (error) => {
   // console.warn('Failed to load optional app config.json', error)
   // return {}
-    setLoadingScreenStatus('Failed to load app config.json', true)
+    setLoadingScreenStatus('Nie udało się wczytać konfiguracji klienta (config.json)', true)
   }).then((config: AppConfig) => {
     loadAppConfig(config)
   })

@@ -201,7 +201,7 @@ export const copyFilesAsyncWithProgress = async (pathSrc: string, pathDest: stri
   }
 
   try {
-    setLoadingScreenStatus('Copying files')
+    setLoadingScreenStatus('Kopiowanie plików')
     let filesCount = 0
     const countFiles = async (path: string) => {
       const files = await fs.promises.readdir(path)
@@ -222,7 +222,7 @@ export const copyFilesAsyncWithProgress = async (pathSrc: string, pathDest: stri
     let copied = 0
     await copyFilesAsync(pathSrc, pathDest, (name) => {
       copied++
-      setLoadingScreenStatus(`Copying files${addMsg} (${copied}/${filesCount}): ${name}`)
+      setLoadingScreenStatus(`Kopiowanie plików${addMsg} (${copied}/${filesCount}): ${name}`)
     })
   } finally {
     setLoadingScreenStatus(undefined)

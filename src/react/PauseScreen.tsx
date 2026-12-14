@@ -18,7 +18,6 @@ import styles from './PauseScreen.module.css'
 import { reconnectReload } from './AppStatusProvider'
 import NetworkStatus from './NetworkStatus'
 import PauseLinkButtons from './PauseLinkButtons'
-import LoadingTimer from './LoadingTimer'
 
 export default () => {
   const isModalActive = useIsModalActive('pause-screen')
@@ -64,6 +63,5 @@ export default () => {
         Rozłącz
       </Button>
     </div>
-    <LoadingTimer />
   </Screen>
 }
