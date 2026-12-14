@@ -805,10 +805,6 @@ export const f3Keybinds: Array<{
       //     console.warn('forcefully removed chunk from scene')
       //   }
       // }
-      if (localServer) {
-        //@ts-expect-error not sure why it is private... maybe revisit api?
-        localServer.players[0].world.columns = {}
-      }
       void reloadChunks()
       if (appViewer.backend?.backendMethods && typeof appViewer.backend.backendMethods.reloadWorld === 'function') {
         appViewer.backend.backendMethods.reloadWorld()

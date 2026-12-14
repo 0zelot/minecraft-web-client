@@ -2,7 +2,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { proxy, useSnapshot } from 'valtio'
 import { useEffect } from 'react'
 import { activeModalStack, miscUiState } from '../globalState'
-import { hadModsActivated } from '../clientMods'
 import { withInjectableUi } from './extendableSystem'
 import StartScreen from './nightland/StartScreen'
 
@@ -72,9 +71,8 @@ let disableAnimation = false
 const MainMenuRenderAppBase = () => {
   const haveModals = useSnapshot(activeModalStack).length
   const { gameLoaded, fsReady } = useSnapshot(miscUiState)
-  const { state: hadModsActivatedState } = useSnapshot(hadModsActivated)
 
-  const noDisplay = haveModals || gameLoaded || !fsReady || !hadModsActivatedState
+  const noDisplay = haveModals || gameLoaded || !fsReady
 
   useEffect(() => {
     if (noDisplay && fsReady) disableAnimation = true

@@ -1,6 +1,4 @@
 import { useEffect } from 'react'
-import { simplify } from 'prismarine-nbt'
-import RegionFile from 'prismarine-provider-anvil/src/region'
 import { Vec3 } from 'vec3'
 import { versionToNumber } from 'minecraft-renderer/src/lib/utils'
 import { WorldWarp } from 'flying-squid/dist/lib/modules/warps'
@@ -51,7 +49,6 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
   isOldVersion: boolean
   blockData: Map<string | string[], string>
   heightMap: Record<string, number> = {}
-  regions = new Map<string, RegionFile>()
   chunksHeightmaps: Record<string, any> = {}
   loadChunkFullmap: (key: string) => Promise<ChunkInfo | null | undefined>
   _full = false
@@ -62,56 +59,11 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
     super()
     this.playerPosition = pos ?? new Vec3(0, 0, 0)
 
-    // check if should use heightmap.
-    // As there is no simple way to check if heightmap is present in region file, making an attempt to load one
-    if (localServer) {
-      const chunkX = Math.floor(this.playerPosition.x / 16)
-      const chunkZ = Math.floor(this.playerPosition.z / 16)
-      const regionX = Math.floor(chunkX / 32)
-      const regionZ = Math.floor(chunkZ / 32)
-      const regionKey = `${regionX},${regionZ}`
-      const { worldFolder } = localServer.options
-      if (worldFolder) {
-        const path = `${worldFolder}/region/r.${regionX}.${regionZ}.mca`
-        const region = new RegionFile(path)
-        void region.initialize()
-        this.regions.set(regionKey, region)
-        const readX = chunkX % 32 < 0 ? 32 + chunkX % 32 : chunkX % 32
-        const readZ = chunkZ % 32 < 0 ? 32 + chunkZ % 32 : chunkZ % 32
-        console.log('heightmap check begun', readX, readZ)
-        void this.regions.get(regionKey)?.read(readX, readZ)?.then((rawChunk) => {
-          let heightmap: number[] | undefined
-          try {
-            const chunk = simplify(rawChunk as any)
-            heightmap = findHeightMap(chunk)
-          } catch (err) {
-            console.warn('error getting heightmap', err)
-          }
-          if (heightmap) {
-            this.isBuiltinHeightmapAvailable = true
-            this.loadChunkFullmap = this.loadChunkFromRegion
-            console.log('using heightmap')
-          } else {
-            this.isBuiltinHeightmapAvailable = false
-            this.loadChunkFullmap = this.loadChunkNoRegion
-            console.log('dont use heightmap')
-          }
-        })
-      } else {
-        this.isBuiltinHeightmapAvailable = false
-        this.loadChunkFullmap = this.loadChunkNoRegion
-        console.log('dont use heightmap')
-      }
-    } else {
-      this.isBuiltinHeightmapAvailable = false
-      this.loadChunkFullmap = this.loadChunkFromViewer
-    }
-    if (localServer) {
-      this.overwriteWarps(localServer.warps)
-    } else {
-      const storageWarps = localStorage.getItem(`warps: ${bot.username} ${getServerKey() ?? 'server'}`)
-      this.overwriteWarps(JSON.parse(storageWarps ?? '[]'))
-    }
+    // the client only knows the chunks the server sent, the map is drawn from them
+    this.isBuiltinHeightmapAvailable = false
+    this.loadChunkFullmap = this.loadChunkFromViewer
+    const storageWarps = localStorage.getItem(`warps: ${bot.username} ${getServerKey() ?? 'server'}`)
+    this.overwriteWarps(JSON.parse(storageWarps ?? '[]'))
     this.isOldVersion = versionToNumber(bot.version) < versionToNumber('1.13')
     this.blockData = new Map<string, string>()
     for (const blockKey of Object.keys(BlockData.colors)) {
@@ -165,10 +117,7 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
     } else {
       this.warps[index] = warp
     }
-    if (localServer) {
-      // type suppressed until server is updated. It works fine
-      void (localServer as any).setWarp(warp, remove)
-    } else if (remove) {
+    if (remove) {
       localStorage.removeItem(`warps: ${bot.username} ${getServerKey() ?? 'server'}`)
     } else {
       localStorage.setItem(`warps: ${bot.username} ${getServerKey() ?? 'server'}`, JSON.stringify(this.warps))
@@ -191,14 +140,6 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
       }
     }
     return minY
-  }
-
-  async getChunkSingleplayer (chunkX: number, chunkZ: number) {
-    // absolute coords
-    const region = (localServer!.overworld.storageProvider as any).getRegion(chunkX * 16, chunkZ * 16)
-    if (!region) return 'unavailable'
-    const chunk = await localServer!.players[0]!.world.getColumn(chunkX, chunkZ)
-    return chunk
   }
 
   private invisibleStates?: Set<number>
@@ -270,95 +211,6 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
       this.chunksStore.set(key, 'requested')
       // console.log('[MinimapProvider] requested new chunk', key)
     }
-  }
-
-  async loadChunkNoRegion (key: string) {
-    const [chunkX, chunkZ] = key.split(',').map(Number)
-    const chunkWorldX = chunkX * 16
-    const chunkWorldZ = chunkZ * 16
-    const chunkInfo = await this.getChunkSingleplayer(chunkX, chunkZ)
-    if (chunkInfo === 'unavailable') return null
-    const heightmap = new Int16Array(256)
-    const colors = Array.from({ length: 256 }).fill('') as string[]
-    for (let z = 0; z < 16; z += 1) {
-      for (let x = 0; x < 16; x += 1) {
-        const blockX = chunkWorldX + x
-        const blockZ = chunkWorldZ + z
-        const blockY = this.getHighestBlockY(blockX, blockZ, chunkInfo)
-        const blockPos = new Vec3(blockX & 15, blockY, blockZ & 15)
-        let block = chunkInfo.getBlock(blockPos)
-        while (block?.name.includes('air')) {
-          blockPos.y -= 1
-          block = chunkInfo.getBlock(blockPos)
-        }
-        if (!block) {
-          console.warn(`[cannot get the block] ${chunkX}, ${chunkZ}, ${chunkWorldX + x}, ${chunkWorldZ + z}`)
-          return null
-        }
-        const index = z * 16 + x
-        heightmap[index] = blockPos.y
-        colors[index] = this.setColor(block)
-      }
-    }
-    const chunk: ChunkInfo = { heightmap, colors }
-    this.applyShadows(chunk)
-    return chunk
-  }
-
-  async loadChunkFromRegion (key: string): Promise<ChunkInfo | null | undefined> {
-    const [chunkX, chunkZ] = key.split(',').map(Number)
-    const chunkWorldX = chunkX * 16
-    const chunkWorldZ = chunkZ * 16
-    const heightmap = await this.getChunkHeightMapFromRegion(chunkX, chunkZ) as unknown as Uint8Array
-    if (!heightmap) return null
-    const chunkInfo = await this.getChunkSingleplayer(chunkX, chunkZ)
-    if (chunkInfo === 'unavailable') return null
-    const colors = Array.from({ length: 256 }).fill('') as string[]
-    for (let z = 0; z < 16; z += 1) {
-      for (let x = 0; x < 16; x += 1) {
-        const blockX = chunkWorldX + x
-        const blockZ = chunkWorldZ + z
-        const index = z * 16 + x
-        heightmap[index] -= 1
-        if (heightmap[index] < 0) heightmap[index] = 0
-        const blockY = heightmap[index]
-        const blockPos = new Vec3(blockX & 15, blockY, blockZ & 15)
-        let block = chunkInfo.getBlock(blockPos)
-        while (block?.name.includes('air')) {
-          blockPos.y -= 1
-          block = chunkInfo.getBlock(blockPos)
-        }
-        if (!block) {
-          console.warn(`[cannot get the block] ${chunkX}, ${chunkZ}, ${chunkWorldX + x}, ${chunkWorldZ + z}`)
-          return null
-        }
-        colors[index] = this.setColor(block)
-      }
-    }
-    const chunk: ChunkInfo = { heightmap, colors }
-    this.applyShadows(chunk)
-    return chunk
-  }
-
-  async getChunkHeightMapFromRegion (chunkX: number, chunkZ: number, cb?: (hm: number[]) => void) {
-    const regionX = Math.floor(chunkX / 32)
-    const regionZ = Math.floor(chunkZ / 32)
-    const regionKey = `${regionX},${regionZ}`
-    if (!this.regions.has(regionKey)) {
-      const { worldFolder } = localServer!.options
-      const path = `${worldFolder}/region/r.${regionX}.${regionZ}.mca`
-      const region = new RegionFile(path)
-      await region.initialize()
-      this.regions.set(regionKey, region)
-    }
-    const rawChunk = await this.regions.get(regionKey)!.read(chunkX % 32, chunkZ % 32)
-    const chunk = simplify(rawChunk as any)
-    console.log(`chunk ${chunkX}, ${chunkZ}:`, chunk)
-    const heightmap = findHeightMap(chunk)
-    console.log(`heightmap ${chunkX}, ${chunkZ}:`, heightmap)
-    cb?.(heightmap!)
-    return heightmap
-    // this.chunksHeightmaps[`${chunkX},${chunkZ}`] = heightmap
   }
 
   async loadChunkFromViewer (key: string) {
@@ -568,11 +420,9 @@ const Inner = (
 
   useEffect(() => {
     bot.on('move', updateMap)
-    localServer?.on('warpsUpdated' as keyof ServerEvents, updateWarps)
 
     return () => {
       bot?.off('move', updateMap)
-      localServer?.off('warpsUpdated' as keyof ServerEvents, updateWarps)
     }
   }, [])
 
@@ -581,7 +431,6 @@ const Inner = (
       adapter={adapter}
       showMinimap={options.showMinimap}
       showFullmap='always'
-      singleplayer={miscUiState.singleplayer}
       fullMap={displayMode === 'fullmapOnly'}
       toggleFullMap={toggleFullMap}
       displayMode={displayMode}
@@ -600,7 +449,7 @@ export default ({ adapter, displayMode }: { adapter: DrawerAdapterImpl, displayM
 
   if (
     displayMode === 'minimapOnly'
-      ? showMinimap === 'never' || (showMinimap === 'singleplayer' && !miscUiState.singleplayer)
+      ? showMinimap === 'never'
       : !fullMapOpened
   ) {
     return null

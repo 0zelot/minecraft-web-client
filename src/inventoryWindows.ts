@@ -99,38 +99,6 @@ export const onGameLoad = () => {
     }
   })
 
-  // Workaround: singleplayer player-inventory crafting
-  let skipUpdate = false
-  bot.inventory.on('updateSlot', ((_oldSlot, oldItem, newItem) => {
-    const currentSlot = _oldSlot as number
-    if (!miscUiState.singleplayer || oldItem === newItem || skipUpdate) return
-    const { craftingResultSlot } = bot.inventory
-    if (currentSlot === craftingResultSlot && oldItem && !newItem) {
-      for (let i = 1; i < 5; i++) {
-        const count = bot.inventory.slots[i]?.count
-        if (count && count > 1) {
-          const slot = bot.inventory.slots[i]!
-          slot.count--
-          void bot.creative.setInventorySlot(i, slot)
-        } else {
-          void bot.creative.setInventorySlot(i, null)
-        }
-      }
-      return
-    }
-    if (currentSlot > 4) return
-    const craftingSlots = bot.inventory.slots.slice(1, 5)
-    try {
-      const resultingItem = getResultingRecipe(craftingSlots, 2)
-      skipUpdate = true
-      void bot.creative.setInventorySlot(craftingResultSlot, resultingItem ?? null).then(() => {
-        skipUpdate = false
-      })
-    } catch (err) {
-      console.error(err)
-    }
-  }) as any)
-
   bot.on('windowClose', () => {
     const modal = activeModalStack.at(-1)
     if (modal?.reactType?.startsWith('player_win:')) {

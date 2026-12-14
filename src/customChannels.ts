@@ -8,7 +8,6 @@ import { registerIframeChannels } from './core/iframeChannels'
 import { registerRecipeChannels } from './core/recipeChannels'
 import { serverSafeSettings } from './defaultOptions'
 import { gameAdditionalState } from './globalState'
-import { getConnectStats, onServerMetadata } from './core/perfStats'
 import { applyNearbyPlayers, onVoiceAvailable, onVoiceConfig, setVoiceServerSender, disconnectVoice } from './voice/voiceChat'
 
 // every connection goes through our WebSocket proxy, so 'websocket' means on
@@ -18,12 +17,6 @@ const getIsCustomChannelsEnabled = () => {
 }
 
 export default () => {
-  // the recipe editor talks to the local (singleplayer) server too, where `customChannels: 'websocket'` would disable the channels
-  customEvents.on('mineflayerBotCreated', () => {
-    bot.once('login', () => {
-      if (localServer) registerRecipeChannels()
-    })
-  })
   customEvents.on('mineflayerBotCreated', async () => {
     if (!getIsCustomChannelsEnabled()) return
     bot.once('login', () => {
@@ -36,7 +29,7 @@ export default () => {
       registerWaypointChannels()
       registerFireworksChannels()
       registerIdeChannels()
-      if (!localServer) registerRecipeChannels()
+      registerRecipeChannels()
       registerIframeChannels()
       registerServerSettingsChannel()
       registerTypingIndicatorChannel()
@@ -76,8 +69,6 @@ const registerConnectMetadataChannel = () => {
       version: process.env.RELEASE_TAG,
       build: process.env.BUILD_VERSION,
       ...window.serverMetadataConnect,
-      // performance stats: whether the player takes part (setting "Send anonymous performance data") and a random id of this browser
-      stats: getConnectStats(),
     })
   })
 
@@ -87,7 +78,6 @@ const registerConnectMetadataChannel = () => {
       const metadata = JSON.parse(data.metadata)
       window.serverMetadata = metadata
       console.debug('Received server metadata:', metadata)
-      onServerMetadata(metadata)
     } catch (error) {
       console.warn('Failed to parse server metadata:', error)
     }
@@ -551,39 +541,6 @@ export const videoCursorInteraction = () => {
   return intersectMedia
 }
 window.videoCursorInteraction = videoCursorInteraction
-
-const addTestVideo = (rotation = 0 as 0 | 1 | 2 | 3, scale = 1, isImage = false) => {
-  const block = window.cursorBlockRel()
-  if (!block) return
-  const { position: startPosition } = block
-
-  // Add video with proper positioning
-  getThreeJsRendererMethods()?.addMedia('test-video', {
-    position: {
-      x: startPosition.x,
-      y: startPosition.y + 1,
-      z: startPosition.z
-    },
-    size: {
-      width: scale,
-      height: scale
-    },
-    src: isImage ? 'https://bucket.mcraft.fun/test_image.png' : 'https://bucket.mcraft.fun/test_video.mp4',
-    rotation,
-    // doubleSide: true,
-    background: 0x00_00_00, // Black color
-    // TODO broken
-    // uvMapping: {
-    //   startU: 0,
-    //   endU: 1,
-    //   startV: 0,
-    //   endV: 1
-    // },
-    opacity: 1,
-    allowOrigins: true,
-  })
-}
-window.addTestVideo = addTestVideo
 
 const registerServerSettingsChannel = () => {
   const CHANNEL_NAME = 'minecraft-web-client:server-settings'

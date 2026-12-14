@@ -21,7 +21,6 @@ export const defaultOptions = {
   autoFullScreen: false,
   mouseRawInput: true,
   autoExitFullscreen: false,
-  localUsername: 'wanderer',
   mouseSensX: 50,
   mouseSensY: -1,
   chatWidth: 320,
@@ -50,6 +49,8 @@ export const defaultOptions = {
   debugLogNotFrequentPackets: false,
   unimplementedContainers: false,
   ...RENDERER_DEFAULT_OPTIONS,
+  /** frame rate strip in the top right corner: off for players (the F3 screen still shows the numbers) */
+  renderDebug: 'none' as typeof RENDERER_DEFAULT_OPTIONS.renderDebug,
   /** keeping the frame for screenshots (F2) costs GPU work; iPhones and iPads skip it by default (Render > Advanced: Screenshot Buffer) */
   preserveDrawingBuffer: !isIosDevice,
   enabledResourcepack: null as string | null,
@@ -57,21 +58,17 @@ export const defaultOptions = {
   serverResourcePacks: 'prompt' as 'prompt' | 'always' | 'never',
   displayRecordButton: true,
   packetsLoggerPreset: 'all' as 'all' | 'no-buffers',
-  serversAutoVersionSelect: 'auto' as 'auto' | 'latest' | '1.20.4' | string,
   customChannels: 'websocket' as boolean | 'websocket',
   remoteContentNotSameOrigin: false as boolean | string[],
-  packetsRecordingAutoStart: false,
   language: 'auto',
   preciseMouseInput: false,
   // todo ui setting, maybe enable by default?
-  /** keep the loading screen (with its progress bar) until the chunks around the player are loaded; 'sp-only' = only in singleplayer */
-  waitForChunksRender: 'sp-only' as 'sp-only' | boolean,
+  /** keep the loading screen (with its progress bar) until the chunks around the player are loaded */
+  waitForChunksRender: false as boolean,
   inventoryJei: true as boolean | Array<'creative' | 'survival' | 'adventure' | 'spectator'>,
   inventoryNotes: true as boolean,
   inventoryPlaceholders: false,
   inventoryPlayerModel: true,
-  modsSupport: false,
-  modsAutoUpdate: 'check' as 'check' | 'never' | 'always',
   modsUpdatePeriodCheck: 24, // hours
   preventBackgroundTimeoutKick: false,
   preventSleep: false,
@@ -85,8 +82,6 @@ export const defaultOptions = {
   // antiAliasing: false,
   topRightTimeDisplay: 'only-fullscreen' as 'only-fullscreen' | 'always' | 'never',
 
-  singleplayerAutoSave: false,
-  alwaysBackupWorldBeforeLoading: undefined as boolean | undefined | null,
   alwaysShowMobileControls: false,
   /** Never enable touch controls, even if the device reports a touchscreen (e.g. laptops with mouse & keyboard). */
   forceDisableTouchControls: false,
@@ -94,24 +89,12 @@ export const defaultOptions = {
   autoDisplayRotation: false,
   excludeCommunicationDebugEvents: [] as string[],
   preventDevReloadWhilePlaying: false,
-  /** anonymous frame rate / stutter / device numbers for servers that ask for them (the play.mcraft.fun proxy), see core/perfStats */
-  sendPerfData: true,
-  localServerOptions: {
-    gameMode: 1
-  } as any,
-  saveLoginPassword: 'prompt' as 'prompt' | 'never' | 'always',
-  preferLoadReadonly: false,
-  experimentalClientSelfReload: false,
   remoteSoundsSupport: false,
   remoteSoundsLoadTimeout: 500,
   disableLoadPrompts: false,
-  guestUsername: 'guest',
-  askGuestName: true,
-  errorReporting: true,
   /** Actually might be useful */
   showCursorBlockInSpectator: false,
   chatSelect: true,
-  autoOpenAuthModal: false,
   autoJump: 'auto' as 'auto' | 'always' | 'never',
   autoParkour: false,
   // advanced bot options
@@ -121,7 +104,7 @@ export const defaultOptions = {
   /** Wether to popup sign editor on server action */
   autoSignEditor: true,
   wysiwygSignEditor: 'auto' as 'auto' | 'always' | 'never',
-  showMinimap: 'never' as 'always' | 'singleplayer' | 'never',
+  showMinimap: 'never' as 'always' | 'never',
   minimapOptimizations: true,
   displayBossBars: true,
   disabledUiParts: [] as string[],
@@ -245,7 +228,7 @@ export const optionsMeta: Partial<Record<keyof typeof defaultOptions, OptionMeta
     possibleValues: ['prompt', 'always', 'never']
   },
   showMinimap: {
-    possibleValues: ['always', 'singleplayer', 'never']
+    possibleValues: ['always', 'never']
   },
   wysiwygSignEditor: {
     possibleValues: ['auto', 'always', 'never']
@@ -259,9 +242,6 @@ export const optionsMeta: Partial<Record<keyof typeof defaultOptions, OptionMeta
   autoJump: {
     possibleValues: ['always', 'auto', 'never']
   },
-  saveLoginPassword: {
-    possibleValues: ['prompt', 'always', 'never']
-  },
   packetsLoggerPreset: {
     possibleValues: [
       ['all', 'All'],
@@ -269,12 +249,6 @@ export const optionsMeta: Partial<Record<keyof typeof defaultOptions, OptionMeta
     ]
   },
   // Custom string inputs (will use showInputsModal)
-  localUsername: {
-    isCustomInput: true
-  },
-  guestUsername: {
-    isCustomInput: true
-  },
   language: {
     isCustomInput: true
   },

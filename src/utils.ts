@@ -139,18 +139,10 @@ export const toMajorVersion = version => {
 let prevRenderDistance = options.renderDistance
 export const setRenderDistance = () => {
   assertDefined(appViewer.worldView)
-  let { renderDistance } = options
-  const zeroRenderDistance = miscUiState.singleplayer && renderDistance === 0
-  if (zeroRenderDistance) {
-    renderDistance = 1 // mineflayer limitation workaround
-  }
+  const { renderDistance } = options
   bot.setSettings({
     viewDistance: renderDistance
   })
-  if (zeroRenderDistance) {
-    localServer!.players[0].view = 0
-    renderDistance = 0
-  }
   appViewer.worldView?.updateViewDistance(renderDistance)
   prevRenderDistance = renderDistance
 }
@@ -158,10 +150,6 @@ export const reloadChunks = async () => {
   if (!bot || !appViewer.worldView) return
   setRenderDistance()
   await appViewer.worldView.updatePosition(bot.entity.position, true)
-}
-
-export const openGithub = (addUrl = '') => {
-  window.open(`${process.env.GITHUB_URL?.replace(/\/$/, '')}${addUrl}`, '_blank')
 }
 
 export const resolveTimeout = async (promise, timeout = 10_000) => {

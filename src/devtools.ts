@@ -131,7 +131,6 @@ window.inspectPacket = (packetName, isFromClient = false, fullOrListener: boolea
 }
 
 window.downloadFile = async (path: string) => {
-  if (!path.startsWith('/') && localServer) path = `${localServer.options.worldFolder}/${path}`
   const data = await fs.promises.readFile(path)
   const blob = new Blob([data], { type: 'application/octet-stream' })
   const url = URL.createObjectURL(blob)

@@ -1,6 +1,6 @@
 {
-    "name": "Minecraft Web Client",
-    "short_name": "Minecraft Web Client",
+    "name": "NightLand – graj w przeglądarce",
+    "short_name": "NightLand",
     "scope": "./",
     "start_url": "./",
     "icons": [
@@ -9,9 +9,9 @@
             "sizes": "720x720"
         }
     ],
-    "background_color": "#349474",
-    "theme_color": "#349474",
-    "lang": "en-US",
+    "background_color": "#0f1621",
+    "theme_color": "#375a7f",
+    "lang": "pl-PL",
     "orientation": "landscape",
     "display": "standalone"
 }

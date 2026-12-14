@@ -8,12 +8,11 @@ import Fullmap from './Fullmap'
 export type DisplayMode = 'fullmapOnly' | 'minimapOnly'
 
 export default (
-  { adapter, showMinimap, showFullmap, singleplayer, fullMap, toggleFullMap, displayMode }:
+  { adapter, showMinimap, showFullmap, fullMap, toggleFullMap, displayMode }:
   {
     adapter: DrawerAdapter,
     showMinimap: string,
     showFullmap: string,
-    singleplayer: boolean,
     fullMap?: boolean,
     toggleFullMap?: () => void
     displayMode?: DisplayMode
@@ -80,12 +79,12 @@ export default (
     }
   }, [adapter])
 
-  return fullMap && displayMode !== 'minimapOnly' && (showFullmap === 'singleplayer' && singleplayer || showFullmap === 'always')
+  return fullMap && displayMode !== 'minimapOnly' && showFullmap === 'always'
     ? <Fullmap
       toggleFullMap={toggleFullMap}
       adapter={adapter}
     />
-    : displayMode !== 'fullmapOnly' && (showMinimap === 'singleplayer' && singleplayer || showMinimap === 'always')
+    : displayMode !== 'fullmapOnly' && showMinimap === 'always'
       ? <div
         className='minimap'
         style={{

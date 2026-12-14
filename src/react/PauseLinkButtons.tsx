@@ -2,9 +2,7 @@ import { useSnapshot } from 'valtio'
 import { openURL } from 'minecraft-renderer/src/lib/simpleUtils'
 import { ErrorBoundary } from '@zardoy/react-util'
 import { miscUiState } from '../globalState'
-import { openGithub } from '../utils'
 import Button from './Button'
-import { DiscordButton } from './DiscordButton'
 import styles from './PauseScreen.module.css'
 
 function PauseLinkButtonsInner () {
@@ -14,12 +12,6 @@ function PauseLinkButtonsInner () {
   if (!pauseLinksConfig) return null
 
   const renderButton = (button: Record<string, any>, style: React.CSSProperties, key: number) => {
-    if (button.type === 'discord') {
-      return <DiscordButton key={key} style={style} text={button.text}/>
-    }
-    if (button.type === 'github') {
-      return <Button key={key} className="button" style={style} onClick={() => openGithub()}>{button.text ?? 'GitHub'}</Button>
-    }
     if (button.type === 'url' && button.text) {
       return <Button key={key} className="button" style={style} onClick={() => openURL(button.url)}>{button.text}</Button>
     }

@@ -1,5 +1,4 @@
 /* eslint-disable import/order */
-import './dev/memoryBallast'
 import './importsWorkaround'
 import './styles.css'
 import './nightland/theme.css'
@@ -62,7 +61,6 @@ import { subscribe } from 'valtio'
 import { mainMenuState } from './react/MainMenuRenderApp'
 import './mobileShim'
 import { parseFormattedMessagePacket } from './botUtils'
-import { appStartup } from './clientMods'
 import { getWebsocketStream } from './mineflayer/websocket-core'
 import { appQueryParams } from './appParams'
 import { playerState } from './mineflayer/playerState'
@@ -114,7 +112,7 @@ function listenGlobalEvents () {
 const CHUNKS_STALL_TIMEOUT_MS = 20_000
 
 /** the loading screen stays until the chunks around the player are loaded */
-const shouldWaitForChunks = () => options.waitForChunksRender === true
+const shouldWaitForChunks = () => options.waitForChunksRender
 
 export async function connect (connectOptions: ConnectOptions) {
   if (miscUiState.gameLoaded) return
@@ -304,7 +302,7 @@ export async function connect (connectOptions: ConnectOptions) {
     window.bot = bot
     // Keep synchronous — no await before emit
     customEvents.emit('mineflayerBotCreated')
-    bot._client.emit('connect')
+    // no manual bot._client.emit('connect'): with `stream` minecraft-protocol emits it itself (deferred), a second one would send the handshake twice
   } catch (err) {
     handleError(err, 'Connection setup error')
   }
@@ -588,7 +586,7 @@ if (!isPlayground) {
     maybeEnterGame()
   } catch (err) {
     console.error(err)
-    alert(`Something went wrong: ${err}`)
+    alert(`Coś poszło nie tak: ${err}`)
   }
 }
 
@@ -605,7 +603,3 @@ if (initialLoader) {
   }, 1000)
 }
 window.pageLoaded = true
-
-if (!isPlayground) {
-  appViewer.waitBackendLoadPromises.push(appStartup())
-}

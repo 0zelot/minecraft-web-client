@@ -3,80 +3,21 @@ import { miscUiState } from './globalState'
 
 const qsParams = new URLSearchParams(window.location?.search ?? '')
 
+// The NightLand client joins only the server from config.json: no query parameter selects a server, proxy, version or world.
 export type AppQsParams = {
-  // AddServerOrConnect.tsx params
-  ip?: string
-  name?: string
-  version?: string
-  proxy?: string
-  username?: string
+  /** hide the reconnect / back buttons on the error screen (embedding) */
   lockConnect?: string
-  autoConnect?: string
-  alwaysReconnect?: string
-  chunkTemplate?: string
-  chunkTemplateBlockMap?: string
-  // googledrive.ts params
-  // ServersListProvider.tsx params
-  serversList?: string
-  // Map and texture params
-  texturepack?: string
-  map?: string
-  mapDirBaseUrl?: string
-  mapDirGuess?: string
-  // Singleplayer params
-  singleplayer?: string
-  sp?: string
-  seed?: string
-  loadSave?: string
-  // Server params
+  /** dev: reconnect with the last nickname after a reload */
   reconnect?: string
-  server?: string
-  // Peer connection params
-  connectPeer?: string
-  peerVersion?: string
-  // UI params
+  /** dev: open a modal by id, e.g. ?modal=options */
   modal?: string
-  viewerConnect?: string
-  playground?: string
-  /** world generation benchmark page (worldgen/perf.ts) */
-  worldgenPerf?: string
-  // Map version param
-  mapVersion?: string
-  // Command params
-  command?: string
-  // Misc params
-  suggest_save?: string
   noPacketsValidation?: string
   testCrashApp?: string
-  onlyConnect?: string
-  connectText?: string
   freezeSettings?: string
-  testIosCrash?: string
-  addPing?: string
-  parentFrameMods?: string
-
-  // Replay params
-  replayFilter?: string
-  replaySpeed?: string
-  replayFileUrl?: string
-  replayValidateClient?: string
-  replayStopOnError?: string
-  replaySkipMissingOnTimeout?: string
-  replayPacketsSenderDelay?: string
-
-  // Benchmark params
-  openBenchmark?: string
-  renderDistance?: string
-  downloadBenchmark?: string
-  benchmarkMapZipUrl?: string
-  benchmarkPosition?: string
 }
 
 export type AppQsParamsArray = {
-  mapDir?: string[]
   setting?: string[]
-  serverSetting?: string[]
-  command?: string[]
 }
 
 type AppQsParamsArrayTransformed = {

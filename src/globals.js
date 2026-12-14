@@ -3,7 +3,6 @@ import EventEmitter from 'events'
 window.reportError = window.reportError ?? console.error
 window.bot = undefined
 window.THREE = undefined
-window.localServer = undefined
 window.worldView = undefined
 window.viewer = undefined // legacy
 window.appViewer = undefined

@@ -45,7 +45,6 @@ import { options } from './optionsStorage'
 import BossBarOverlayProvider from './react/BossBarOverlayProvider'
 import VoiceChatConsentProvider from './react/VoiceChatConsentProvider'
 import VoiceChatMenuProvider from './react/VoiceChatMenuProvider'
-import ModsPage from './react/ModsPage'
 import DebugEdges from './react/DebugEdges'
 import GameInteractionOverlay from './react/GameInteractionOverlay'
 import MineflayerPluginHud from './react/MineflayerPluginHud'
@@ -61,7 +60,6 @@ import ChunksDebugScreen from './react/ChunksDebugScreen'
 import RecipeEditorScreen from './react/RecipeEditorScreen'
 import DebugResponseTimeIndicator from './react/debugs/DebugResponseTimeIndicator'
 import RendererDebugMenu from './react/RendererDebugMenu'
-import CreditsAboutModal from './react/CreditsAboutModal'
 import GlobalOverlayHints from './react/GlobalOverlayHints'
 import FullscreenTime from './react/FullscreenTime'
 import StorageConflictModal from './react/StorageConflictModal'
@@ -72,8 +70,6 @@ import OverlayModelViewer from './react/OverlayModelViewer'
 import CornerIndicatorStats from './react/CornerIndicatorStats'
 import AllSettingsEditor from './react/AllSettingsEditor'
 import { isPlayground, urlParams } from './playgroundIntegration'
-import { withInjectableUi } from './react/extendableSystem'
-import { hadReactUiRegistered } from './clientMods'
 import { Inventory } from './react/inventory/Inventory'
 
 const isFirefox = ua.getBrowser().name === 'Firefox'
@@ -257,10 +253,8 @@ const AppBase = () => {
             <MainMenuRenderApp />
             <TouchAreasControlsProvider />
             <NotificationProvider />
-            <ModsPage />
             <SelectOption />
             <SettingReloadModal />
-            <CreditsAboutModal />
             <AllSettingsEditor />
             <NoModalFoundProvider />
           </RobustPortal>
@@ -298,13 +292,7 @@ const PerComponentErrorBoundary = ({ children }) => {
 const noUi = urlParams.get('no-ui') === 'true' || isPlayground
 
 if (!noUi) {
-  const App = withInjectableUi(AppBase, 'root')
-  const AppRender = () => {
-    const { state: hadReactUiRegisteredState } = useSnapshot(hadReactUiRegistered)
-
-    return <App key={hadReactUiRegisteredState ? '0' : '1'} />
-  }
-  renderToDom(<AppRender />, {
+  renderToDom(<AppBase />, {
     strictMode: false,
     selector: '#react-root',
   })
