@@ -2,7 +2,6 @@ import { defaultsDeep } from 'lodash'
 import { disabledSettings, options, qsOptions } from './optionsStorage'
 import { miscUiState } from './globalState'
 import { setLoadingScreenStatus } from './appStatus'
-import { setStorageDataOnAppConfigLoad } from './react/appStorageProvider'
 import { customKeymaps, updateBinds } from './controls'
 import { onAppViewerConfigUpdate } from './appViewer'
 
@@ -29,30 +28,23 @@ export type MobileButtonConfig = {
 }
 
 export type AppConfig = {
-  // defaultHost?: string
-  // defaultHostSave?: string
-  defaultProxy?: string
-  /** Proxies available to the user by default. When there is more than one, the fastest is auto-selected (until the user picks one manually) */
-  defaultProxies?: string[]
-  // defaultProxySave?: string
-  // defaultVersion?: string
-  /** Trystero ws-relay signaling server used for P2P (wss://...). Defaults to wss://p2p.mcraft.fun */
-  p2pRelayServer?: string
-  p2pRelayServerFallback?: string
-  /** TURN servers for peers that can't connect directly (restrictive NATs / VPNs) */
-  p2pTurnServers?: Array<{ urls: string | string[], username?: string, credential?: string }>
-  promoteServers?: Array<{ ip, description, name?, version?, }>
-  mapsProvider?: string
+  /** The one server this client joins, see src/nightland/serverConfig.ts (generated from MC_* env by scripts/nightland/writeConfig.mjs) */
+  server?: {
+    version: string
+    host: string
+    port: number
+    wsProxyUrl: string
+    authMode: 'offline'
+  }
+  /** Footer link "Kod źródłowy" (the MIT fork this build comes from) */
+  sourceCodeUrl?: string
 
   appParams?: Record<string, any> // query string params
-  rightSideText?: string
 
   defaultSettings?: Record<string, any>
   forceSettings?: Record<string, boolean>
   // hideSettings?: Record<string, boolean>
   allowAutoConnect?: boolean
-  splashText?: string
-  splashTextFallback?: string
   pauseLinks?: Array<Array<Record<string, any>>>
   mobileButtons?: MobileButtonConfig[]
   keybindings?: Record<string, any>
@@ -60,7 +52,6 @@ export type AppConfig = {
   displayLanguageSelector?: boolean
   supportedLanguages?: string[]
   showModsButton?: boolean
-  defaultUsername?: string
   skinTexturesProxy?: string
   alwaysReconnectButton?: boolean
   reportBugButtonWithReconnect?: boolean
@@ -141,7 +132,6 @@ export const loadAppConfig = (appConfig: AppConfig) => {
 
   onAppViewerConfigUpdate()
 
-  setStorageDataOnAppConfigLoad(appConfig)
   setWatermarkFromConfig(miscUiState.appConfig)
 }
 

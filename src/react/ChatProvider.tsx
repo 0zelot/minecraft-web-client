@@ -1,18 +1,11 @@
 import { createPortal } from 'react-dom'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import { formatMessage, isStringAllowed } from '../chatUtils'
-import { getBuiltinCommandsList, tryHandleBuiltinCommand } from '../builtinCommands'
-import { gameAdditionalState, hideCurrentModal, miscUiState } from '../globalState'
+import { hideCurrentModal, miscUiState } from '../globalState'
 import { options } from '../optionsStorage'
-import { viewerVersionState } from '../viewerConnector'
-import { lastConnectOptions } from '../appStatus'
-import { createLoginPromptDebouncer, detectLoginPrompt, isLoginMonitorActive, monitorLoginAttempt, runAuthFlow } from '../core/authModal'
-import { displayClientChat } from '../botUtils'
 import Chat, { Message } from './Chat'
 import { useIsModalActive } from './utilsApp'
-import { findServerPassword, getServerIndex, saveServerPassword } from './serversStorage'
-import { showAutoFillLoginModal } from './AutoFillLoginModal'
 import { showOptionsModal } from './SelectOption'
 import { withInjectableUi } from './extendableSystem'
 import { useTypingIndicatorText } from './useTypingIndicatorText'
@@ -43,7 +36,6 @@ const ChatProviderBase = () => {
   const isChatActive = useIsModalActive('chat')
   const lastMessageId = useRef(0)
   const lastPingTime = useRef(0)
-  const loginPromptDebouncer = useRef(createLoginPromptDebouncer())
   const {
     currentTouch: usingTouch,
     disconnectedCleanup
@@ -59,9 +51,6 @@ const ChatProviderBase = () => {
     chatSpellCheckEnabled,
     chatAlwaysDisplayTypingIndicator
   } = useSnapshot(options)
-  const isUsingMicrosoftAuth = useMemo(() => !!lastConnectOptions.value?.authenticatedAccount, [])
-  const { forwardChat } = useSnapshot(viewerVersionState)
-  const { viewerConnection } = useSnapshot(gameAdditionalState)
 
   useEffect(() => {
     bot.addListener('message', (jsonMsg, position) => {
@@ -71,68 +60,6 @@ const ChatProviderBase = () => {
       }
       const parts = formatMessage(jsonMsg)
       const messageText = parts.map(part => part.text).join('')
-
-      // Auto-fill login/register prompt detection (issue #527)
-      const promptKind = detectLoginPrompt(messageText)
-      const serverKey = lastConnectOptions.value?.server
-      // If we already have a saved password and the server is asking for /login,
-      // try a silent retry: the spawn-time auto-login may have raced with the
-      // server (sent /login before the server was ready). If the password is wrong,
-      // the monitor will clear it and the next prompt will show the modal.
-      const savedPassword = findServerPassword()
-      if (promptKind && serverKey && savedPassword && (promptKind === 'login' || promptKind === 'either') && !isLoginMonitorActive()) {
-        if (loginPromptDebouncer.current.shouldTrigger(serverKey)) {
-          try { bot.chat(`/login ${savedPassword}`) } catch {}
-          monitorLoginAttempt({
-            password: savedPassword,
-            mode: 'login',
-            source: 'manual',
-            serverIp: serverKey,
-            username: bot.username,
-            preSaved: true,
-          })
-        }
-      } else if (promptKind && serverKey && (promptKind === 'changepassword' || promptKind === 'unregister') && loginPromptDebouncer.current.shouldTrigger(serverKey)) {
-        if (options.autoOpenAuthModal) {
-          void showAutoFillLoginModal({ mode: promptKind, serverIp: serverKey, username: bot.username, prefilledPassword: findServerPassword() })
-            .then(result => {
-              if (!result?.password) return
-              if (promptKind === 'changepassword' && !result.newPassword) return
-              runAuthFlow(bot, promptKind, result, { serverIp: serverKey, username: bot.username, source: 'modal' })
-            })
-        } else {
-          const makeExtra = (kind: 'changepassword' | 'unregister') => ({
-            text: `Click here to auto-fill ${kind}`,
-            color: 'aqua',
-            underlined: true,
-            clickEvent: { action: kind === 'changepassword' ? 'open_change_password' : 'open_unregister', value: '' },
-            hoverEvent: { action: 'show_text', value: 'Open password-manager-friendly modal' }
-          })
-          const emoji = promptKind === 'changepassword' ? '🗝️ ' : '⚠️ '
-          displayClientChat({ text: emoji, extra: [makeExtra(promptKind)] })
-        }
-      } else if (promptKind && serverKey && !savedPassword && (promptKind === 'login' || promptKind === 'register' || promptKind === 'either') && loginPromptDebouncer.current.shouldTrigger(serverKey)) {
-        if (options.autoOpenAuthModal) {
-          const mode = promptKind === 'either' ? 'login' : promptKind
-          void showAutoFillLoginModal({ mode, serverIp: serverKey, username: bot.username })
-            .then(result => {
-              if (!result?.password) return
-              runAuthFlow(bot, mode, result, { serverIp: serverKey, username: bot.username, source: 'modal' })
-            })
-        } else {
-          const makeExtra = (kind: 'login' | 'register') => ({
-            text: `Click here to auto-fill ${kind}`,
-            color: 'aqua',
-            underlined: true,
-            clickEvent: { action: `open_auto_fill_${kind}`, value: '' },
-            hoverEvent: { action: 'show_text', value: 'Open password-manager-friendly login modal' }
-          })
-          const extra = promptKind === 'either'
-            ? [makeExtra('login'), { text: ' / ' }, makeExtra('register')]
-            : [makeExtra(promptKind)]
-          displayClientChat({ text: '🔐 ', extra })
-        }
-      }
 
       // Handle ping response
       if (messageText === 'Pong!' && lastPingTime.current > 0) {
@@ -154,7 +81,7 @@ const ChatProviderBase = () => {
     })
   }, [])
 
-  const disabledReason = disconnectedCleanup ? 'You have been disconnected from the server on ' + new Date(disconnectedCleanup.date).toLocaleString() : undefined
+  const disabledReason = disconnectedCleanup ? 'Rozłączono z serwerem: ' + new Date(disconnectedCleanup.date).toLocaleString() : undefined
 
   return <>
     <Chat
@@ -165,7 +92,6 @@ const ChatProviderBase = () => {
       opacity={(isChatActive ? chatOpacityOpened : chatOpacity) / 100}
       messages={messages}
       opened={isChatActive}
-      placeholder={forwardChat || !viewerConnection ? undefined : 'Chat forwarding is not enabled in the plugin settings'}
       inputDisabled={disabledReason}
       currentPlayerName={chatPingExtension ? bot.username : undefined}
       spellCheckEnabled={chatSpellCheckEnabled}
@@ -182,35 +108,19 @@ const ChatProviderBase = () => {
           lastPingTime.current = Date.now()
         }
 
-        const builtinHandled = tryHandleBuiltinCommand(message)
-        if (getServerIndex() !== undefined && (message.startsWith('/login') || message.startsWith('/register'))) {
-          const password = message.split(' ')[1]
-          if (password) {
-            saveServerPassword(password)
-            const mode = message.startsWith('/register') ? 'register' : 'login'
-            monitorLoginAttempt({
-              password,
-              mode,
-              source: 'manual',
-              preSaved: true
-            })
+        if (chatVanillaRestrictions) {
+          const validation = isStringAllowed(message)
+          if (!validation.valid) {
+            const choice = await showOptionsModal(`Tych znaków nie można wysłać na serwer (${validation.invalid?.join(', ')}).`, [
+              'Usuń je i wyślij'
+            ])
+            if (!choice) return
+            message = validation.clean!
           }
         }
-        if (!builtinHandled) {
-          if (chatVanillaRestrictions && !miscUiState.flyingSquid) {
-            const validation = isStringAllowed(message)
-            if (!validation.valid) {
-              const choice = await showOptionsModal(`Can't send invalid characters to vanilla server (${validation.invalid?.join(', ')}). You can use them only in command blocks.`, [
-                'Remove Them & Send'
-              ])
-              if (!choice) return
-              message = validation.clean!
-            }
-          }
 
-          if (message) {
-            bot.chat(message)
-          }
+        if (message) {
+          bot.chat(message)
         }
       }}
       onClose={() => {
@@ -230,9 +140,6 @@ const ChatProviderBase = () => {
             if (!items[0]?.startsWith('/')) {
             // normalize
               items = items.map(item => `/${item}`)
-            }
-            if (items.length) {
-              items = [...items, ...getBuiltinCommandsList()]
             }
           }
           return items

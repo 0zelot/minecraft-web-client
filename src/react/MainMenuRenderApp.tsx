@@ -1,17 +1,10 @@
-import fs from 'fs'
 import { motion, AnimatePresence } from 'framer-motion'
-import { proxy, subscribe, useSnapshot } from 'valtio'
-import { useEffect, useState } from 'react'
-import { activeModalStack, miscUiState, openOptionsMenu, showModal } from '../globalState'
-import { openGithub } from '../utils'
-import { setLoadingScreenStatus } from '../appStatus'
-import { openFilePicker, copyFilesAsync, mkdirRecursive, removeFileRecursiveAsync } from '../browserfs'
-import { pickWorldDirectory } from '../worldDrop/droppedWorld'
-
+import { proxy, useSnapshot } from 'valtio'
+import { useEffect } from 'react'
+import { activeModalStack, miscUiState } from '../globalState'
 import { hadModsActivated } from '../clientMods'
-import MainMenu from './MainMenu'
 import { withInjectableUi } from './extendableSystem'
-import { knownNoLocalWorlds } from './SingleplayerProvider'
+import StartScreen from './nightland/StartScreen'
 
 const isMainMenu = () => {
   return activeModalStack.length === 0 && !miscUiState.gameLoaded
@@ -40,7 +33,7 @@ const refreshApp = async (failedUpdate = false) => {
         .catch(err => {
           console.warn('SW unregister error:', err)
           if (isMainMenu()) {
-            alert('Failed to unregister SW: ' + err)
+            console.error('Failed to unregister SW: ' + err)
           }
         })
     }
@@ -63,7 +56,7 @@ const refreshApp = async (failedUpdate = false) => {
   } catch (err) {
     console.error('Failed to refresh app:', err)
     if (!isMainMenu()) {
-      alert('Critical error on refreshApp: ' + err)
+      console.error('Critical error on refreshApp: ' + err)
       // Fallback to force reload if something goes wrong
       window.location.reload()
     }
@@ -78,7 +71,7 @@ export const mainMenuState = proxy({
 let disableAnimation = false
 const MainMenuRenderAppBase = () => {
   const haveModals = useSnapshot(activeModalStack).length
-  const { gameLoaded, fsReady, appConfig, singleplayerAvailable } = useSnapshot(miscUiState)
+  const { gameLoaded, fsReady } = useSnapshot(miscUiState)
   const { state: hadModsActivatedState } = useSnapshot(hadModsActivated)
 
   const noDisplay = haveModals || gameLoaded || !fsReady || !hadModsActivatedState
@@ -87,40 +80,20 @@ const MainMenuRenderAppBase = () => {
     if (noDisplay && fsReady) disableAnimation = true
   }, [noDisplay])
 
-  const [versionStatus, setVersionStatus] = useState('')
-  const [versionTitle, setVersionTitle] = useState('')
-
   useEffect(() => {
-    if (process.env.SINGLE_FILE_BUILD_MODE) {
-      setVersionStatus('(single file build)')
-    } else if (process.env.NODE_ENV === 'development') {
-      setVersionStatus('(dev)')
-    } else {
-      fetch('./version.txt').then(async (f) => {
-        if (f.status === 404) return
-        const contents = await f.text()
-        const isLatest = contents === process.env.BUILD_VERSION
-        if (!isLatest && sessionStorage.justReloaded) {
-          setVersionStatus('(force reloading, wait)')
-          void refreshApp(true)
-          return
-        }
-        const upStatus = () => {
-          setVersionStatus(`(${isLatest ? 'latest' : 'new version available'}${mainMenuState.serviceWorkerLoaded ? ', Downloaded' : ''})`)
-        }
-        subscribe(mainMenuState, upStatus)
-        upStatus()
-        setVersionTitle(`Loaded: ${process.env.BUILD_VERSION}. Remote: ${contents}`)
-      }, () => {
-        setVersionStatus('(offline)')
-      })
-    }
+    // a new build was deployed while the old one is cached by the service worker: take the new one
+    if (process.env.NODE_ENV === 'development' || process.env.SINGLE_FILE_BUILD_MODE) return
+    fetch('./version.txt').then(async (f) => {
+      if (f.status === 404) return
+      const contents = await f.text()
+      const isLatest = contents === process.env.BUILD_VERSION
+      if (!isLatest && sessionStorage.justReloaded) {
+        void refreshApp(true)
+      } else if (!isLatest && mainMenuState.serviceWorkerLoaded) {
+        void refreshApp()
+      }
+    }, () => { })
   }, [])
-
-  const mapsProviderUrl = appConfig?.mapsProvider && new URL(appConfig?.mapsProvider)
-  if (mapsProviderUrl && location.origin !== 'https://mcraft.fun') {
-    mapsProviderUrl.searchParams.set('to', location.href)
-  }
 
   return (
     <AnimatePresence>
@@ -134,39 +107,7 @@ const MainMenuRenderAppBase = () => {
             ease: 'easeInOut'
           }}
         >
-          <MainMenu
-            singleplayerAvailable={singleplayerAvailable}
-            connectToServerAction={() => showModal({ reactType: 'serversList' })}
-            singleplayerAction={async () => {
-              // no worlds yet: straight to Create World (opening the list first and switching once it loaded empty flickered)
-              if (knownNoLocalWorlds()) {
-                showModal({ reactType: 'create-world' })
-                return
-              }
-              showModal({ reactType: 'singleplayer' })
-            }}
-            githubAction={() => openGithub()}
-            optionsAction={() => openOptionsMenu('main')}
-            bottomRightLinks={process.env.MAIN_MENU_LINKS}
-            openFileAction={e => {
-              if (!!window.showDirectoryPicker && !e.shiftKey) {
-                void pickWorldDirectory()
-              } else {
-                openFilePicker()
-              }
-            }}
-            mapsProvider={mapsProviderUrl?.toString()}
-            versionStatus={versionStatus}
-            versionTitle={versionTitle}
-            onVersionStatusClick={async () => {
-              setVersionStatus('(reloading)')
-              await refreshApp()
-            }}
-            onVersionTextClick={async () => {
-              openGithub(process.env.RELEASE_LINK)
-            }}
-            versionText={process.env.RELEASE_TAG}
-          />
+          <StartScreen />
         </motion.div>
       )}
     </AnimatePresence>

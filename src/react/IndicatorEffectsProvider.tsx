@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { subscribeKey } from 'valtio/utils'
 import { Effect } from 'mineflayer'
 import { inGameError } from '../utils'
-import { fsState } from '../loadSave'
 import { gameAdditionalState, miscUiState } from '../globalState'
 import IndicatorEffects, { EffectType, defaultIndicatorsState } from './IndicatorEffects'
 import { images } from './effectsImages'
@@ -66,12 +65,11 @@ export default ({ displayEffects = true, displayIndicators = true }: { displayEf
   const { mesherWork } = useSnapshot(appViewer.rendererState).world
 
   const { hasErrors } = useSnapshot(miscUiState)
-  const { isReadonly, openReadOperations, openWriteOperations } = useSnapshot(fsState)
   const { noConnection, poorConnection } = useSnapshot(gameAdditionalState)
   const allIndicators: typeof defaultIndicatorsState = {
-    readonlyFiles: isReadonly,
-    writingFiles: openWriteOperations > 0,
-    readingFiles: openReadOperations > 0,
+    readonlyFiles: false,
+    writingFiles: false,
+    readingFiles: false,
     appHasErrors: hasErrors,
     connectionIssues: poorConnection ? 1 : noConnection ? 2 : 0,
     chunksLoading,

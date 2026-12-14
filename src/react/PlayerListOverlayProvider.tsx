@@ -1,6 +1,6 @@
 import { proxy, useSnapshot } from 'valtio'
 import { useState, useEffect, useMemo } from 'react'
-import { lastConnectOptions } from '../appStatus'
+import { getServerKey } from '../nightland/serverConfig'
 import PlayerListOverlay from './PlayerListOverlay'
 import './PlayerListOverlay.css'
 
@@ -16,7 +16,7 @@ export const tabListState = proxy({
 export default () => {
   const { isOpen } = useSnapshot(tabListState)
 
-  const serverIp = lastConnectOptions.value?.server
+  const serverIp = getServerKey()
   const [clientId, setClientId] = useState(bot._client.uuid)
   const [players, setPlayers] = useState<Players>({})
   const [counter, setCounter] = useState(0)

@@ -1,10 +1,7 @@
 import type { Page } from '@playwright/test'
 import type { AppOptions } from '../src/optionsStorage'
-import { CYPRESS_SINGLEPLAYER_FLAT_OVERRIDES } from '../src/cypressFlatWorld'
 
 export type OpenAppOptions = {
-  /** Apply superflat local server options before the app reads settings (needed for ?singleplayer=1). */
-  flatSingleplayerWorld?: boolean
   changedSettings?: Partial<AppOptions>
 }
 
@@ -16,12 +13,6 @@ export const openApp = async (page: Page, url = '/', options: OpenAppOptions = {
   const changedSettings: Partial<AppOptions> = {
     chatOpacity: 0,
     ...options.changedSettings,
-  }
-  if (options.flatSingleplayerWorld) {
-    Object.assign(changedSettings, {
-      renderDistance: 2,
-      localServerOptions: CYPRESS_SINGLEPLAYER_FLAT_OVERRIDES,
-    })
   }
   await page.addInitScript(settings => {
     // only on the first load of this page: a reload keeps what the app saved

@@ -15,7 +15,6 @@ import { toggleVisualEffectsPanel } from './visualEffectsPanel'
 import { options } from './optionsStorage'
 import { openPlayerInventory } from './inventoryWindows'
 import { chatInputValueGlobal } from './react/Chat'
-import { fsState } from './loadSave'
 import { customCommandsConfig } from './customCommands'
 import type { CustomCommand } from './react/KeybindingsCustom'
 import { showOptionsModal } from './react/SelectOption'
@@ -24,11 +23,9 @@ import { getItemFromBlock } from './chatUtils'
 import { gamepadUiCursorState } from './react/GamepadUiCursor'
 import { completeResourcepackPackInstall, copyServerResourcePackToRegular, resourcePackState } from './resourcePack'
 import { showNotification } from './react/NotificationProvider'
-import { lastConnectOptions } from './appStatus'
 import { onCameraMove, onControInit } from './cameraRotationControls'
 import { createNotificationProgressReporter } from './core/progressReporter'
 import { appStorage } from './react/appStorageProvider'
-import { switchGameMode } from './packetsReplay/replayPackets'
 import { tabListState } from './react/PlayerListOverlayProvider'
 import { type ActionType, type ActionHoldConfig, type CustomAction } from './appConfig'
 import { playerState } from './mineflayer/playerState'
@@ -551,11 +548,6 @@ const onTriggerOrReleased = (command: Command, pressed: boolean) => {
       case 'general.playersList':
         tabListState.isOpen = pressed
         break
-      case 'general.viewerConsole':
-        if (lastConnectOptions.value?.viewerWsConnect) {
-          showModal({ reactType: 'console' })
-        }
-        break
       case 'general.togglePerspective':
         if (pressed) {
           const currentPerspective = playerState.reactive.perspective
@@ -622,25 +614,9 @@ const alwaysPressedHandledCommand = (command: Command) => {
 }
 
 export function lockUrl () {
-  let newQs = ''
-  if (fsState.saveLoaded && fsState.inMemorySave) {
-    const worldFolder = fsState.inMemorySavePath
-    const save = worldFolder.split('/').at(-1)
-    newQs = `loadSave=${save}`
-  } else if (process.env.NODE_ENV === 'development') {
-    newQs = `reconnect=1`
-  } else if (lastConnectOptions.value?.server) {
-    const qs = new URLSearchParams()
-    const { server, botVersion, proxy, username } = lastConnectOptions.value
-    qs.set('ip', server)
-    if (botVersion) qs.set('version', botVersion)
-    if (proxy) qs.set('proxy', proxy)
-    if (username) qs.set('username', username)
-    newQs = String(qs.toString())
-  }
-
-  if (newQs) {
-    window.history.replaceState({}, '', `${window.location.pathname}?${newQs}`)
+  // dev only: keep reconnecting to the same server after a page reload
+  if (process.env.NODE_ENV === 'development') {
+    window.history.replaceState({}, '', `${window.location.pathname}?reconnect=1`)
   }
 }
 
@@ -782,11 +758,6 @@ contro.on('trigger', ({ command }) => {
         break
       case 'general.zoom':
         break
-      case 'general.viewerConsole':
-        if (lastConnectOptions.value?.viewerWsConnect) {
-          showModal({ reactType: 'console' })
-        }
-        break
     }
   }
 
@@ -920,11 +891,7 @@ export const f3Keybinds: Array<{
         }
       // No default
       }
-      if (lastConnectOptions.value?.worldStateFileContents) {
-        switchGameMode(nextGameMode)
-      } else {
-        bot.chat(`/gamemode ${nextGameMode}`)
-      }
+      bot.chat(`/gamemode ${nextGameMode}`)
     },
     mobileTitle: 'Cycle Game Mode'
   },
@@ -932,11 +899,10 @@ export const f3Keybinds: Array<{
     key: 'KeyP',
     async action () {
       const { uuid, ping: playerPing, username } = bot.player
-      const proxyPing = await bot['pingProxy']()
-      void showOptionsModal(`${username}: last known total latency (ping): ${playerPing}. Connected to ${lastConnectOptions.value?.proxy} with current ping ${proxyPing}. Player UUID: ${uuid}`, [])
+      void showOptionsModal(`${username}: ostatni znany ping: ${playerPing} ms. UUID gracza: ${uuid}`, [])
     },
     mobileTitle: 'Show Player & Ping Details',
-    enabled: () => !lastConnectOptions.value?.singleplayer && !!bot.player
+    enabled: () => !!bot.player
   },
   {
     action () {

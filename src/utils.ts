@@ -2,7 +2,6 @@ import { gameAdditionalState, isGameActive, miscUiState } from './globalState'
 import { options } from './optionsStorage'
 import { displayHintsState } from './react/GlobalOverlayHints'
 import { notificationProxy, showNotification } from './react/NotificationProvider'
-import { packetsReplayState } from './react/state/packetsReplayState'
 
 export const goFullscreen = async (doToggle = false) => {
   if (!document.fullscreenElement) {
@@ -70,7 +69,7 @@ export const pointerLock = {
 }
 
 export const isInRealGameSession = () => {
-  return isGameActive(true) && (!packetsReplayState.isOpen || packetsReplayState.isMinimized) && !gameAdditionalState.viewerConnection
+  return isGameActive(true)
 }
 
 window.getScreenRefreshRate = getScreenRefreshRate

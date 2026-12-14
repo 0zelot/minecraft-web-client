@@ -4,52 +4,13 @@ import MinecraftData from 'minecraft-data'
 import PrismarineBlock from 'prismarine-block'
 import PrismarineItem from 'prismarine-item'
 import { miscUiState } from './globalState'
-import supportedVersions from './supportedVersions.mjs'
 import { options } from './optionsStorage'
 import { downloadSoundsIfNeeded } from './sounds/botSoundSystem'
-import { AuthenticatedAccount } from './react/serversStorage'
 
 export type ConnectOptions = {
-  server?: string
-  singleplayer?: any
+  /** player nickname (offline mode) */
   username: string
-  proxy?: string
-  botVersion?: string
-  serverOverrides?
-  serverOverridesFlat?
-  peerId?: string
-  ignoreQs?: boolean
   onSuccessfulPlay?: () => void
-  serverIndex?: string
-  authenticatedAccount?: AuthenticatedAccount | true
-  peerOptions?: any
-  viewerWsConnect?: string
-  saveServerToHistory?: boolean
-
-  /** singleplayer: teleport here once the player spawned (world screen "Start at": world spawn / a warp) */
-  startPosition?: { x: number, y: number, z: number }
-
-  /** Will enable local replay server */
-  worldStateFileContents?: string
-
-  connectEvents?: {
-    serverCreated?: () => void
-    // connect: () => void;
-    // disconnect: () => void;
-    // error: (err: any) => void;
-    // ready: () => void;
-    // end: () => void;
-  }
-}
-
-export const getVersionAutoSelect = (autoVersionSelect = options.serversAutoVersionSelect) => {
-  if (autoVersionSelect === 'auto') {
-    return '1.19.4'
-  }
-  if (autoVersionSelect === 'latest') {
-    return supportedVersions.at(-1)!
-  }
-  return autoVersionSelect
 }
 
 export const loadMinecraftData = async (version: string) => {

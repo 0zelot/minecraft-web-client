@@ -1,4 +1,3 @@
-import { saveServer } from './flyingSquidUtils'
 import { isGameActive, activeModalStack } from './globalState'
 import { options } from './optionsStorage'
 import { isInRealGameSession } from './utils'
@@ -7,14 +6,6 @@ window.addEventListener('unload', (e) => {
   if (!window.justReloaded) {
     sessionStorage.justReloaded = false
   }
-  void saveServer()
-})
-
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') void saveServer()
-})
-document.addEventListener('blur', () => {
-  void saveServer()
 })
 
 window.addEventListener('beforeunload', (event) => {
@@ -36,7 +27,7 @@ window.addEventListener('beforeunload', (event) => {
 
   // Display a confirmation prompt
   event.returnValue = '' // Required for some browsers
-  return 'The game is running. Are you sure you want to close this page?'
+  return 'Gra jest uruchomiona. Na pewno chcesz zamknąć stronę?'
 })
 
 window.addEventListener('contextmenu', (e) => {

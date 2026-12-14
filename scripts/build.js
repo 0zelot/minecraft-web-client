@@ -1,6 +1,5 @@
 //@ts-check
 const fsExtra = require('fs-extra')
-const defaultLocalServerOptions = require('../src/defaultLocalServerOptions')
 const { globSync } = require('glob')
 const fs = require('fs')
 const crypto = require('crypto')

@@ -1,38 +1,13 @@
 import { proxy, ref, subscribe } from 'valtio'
 import { UserOverridesConfig } from 'contro-max/build/types/store'
 import { subscribeKey } from 'valtio/utils'
-import { AppConfig } from '../appConfig'
 import { CustomCommand } from './KeybindingsCustom'
-import { AuthenticatedAccount } from './serversStorage'
-import type { BaseServerInfo } from './AddServerOrConnect'
 
 // when opening html file locally in browser, localStorage is shared between all ever opened html files, so we try to avoid conflicts
 const localStoragePrefix = process.env?.SINGLE_FILE_BUILD ? 'minecraft-web-client:' : ''
 const cookiePrefix = process.env.COOKIE_STORAGE_PREFIX || ''
 const { localStorage } = window
 const migrateRemoveLocalStorage = false
-
-export interface SavedProxiesData {
-  proxies: string[]
-  selected: string
-  isAutoSelect?: boolean
-}
-
-export interface ServerHistoryEntry {
-  ip: string
-  version?: string
-  numConnects: number
-  lastConnected: number
-}
-
-export interface StoreServerItem extends BaseServerInfo {
-  lastJoined?: number
-  description?: string
-  optionsOverride?: Record<string, any>
-  autoLogin?: Record<string, string>
-  numConnects?: number // Track number of connections
-  isRecommended?: boolean
-}
 
 interface StorageConflict {
   key: string
@@ -45,13 +20,8 @@ interface StorageConflict {
 type StorageData = {
   cookieStorage: boolean | { ignoreKeys: Array<keyof StorageData> }
   customCommands: Record<string, CustomCommand> | undefined
-  username: string | undefined
   keybindings: UserOverridesConfig | undefined
   changedSettings: any
-  proxiesData: SavedProxiesData | undefined
-  serversHistory: ServerHistoryEntry[]
-  authenticatedAccounts: AuthenticatedAccount[]
-  serversList: StoreServerItem[] | undefined
   modsAutoUpdateLastCheck: number | undefined
   firstModsPageVisit: boolean
   iframeConsents: string[] | undefined
@@ -59,15 +29,11 @@ type StorageData = {
 
 const cookieStoreKeys: Array<keyof StorageData> = [
   'customCommands',
-  'username',
   'keybindings',
   'changedSettings',
-  'serversList',
 ]
 
-const oldKeysAliases: Partial<Record<keyof StorageData, string>> = {
-  serversHistory: 'serverConnectionHistory',
-}
+const oldKeysAliases: Partial<Record<keyof StorageData, string>> = {}
 
 // Cookie storage functions
 const getCookieValue = (key: string): string | null => {
@@ -181,61 +147,15 @@ const showStorageConflictModal = () => {
   }, 100)
 }
 
-const migrateLegacyData = () => {
-  const proxies = localStorage.getItem('proxies')
-  const selectedProxy = localStorage.getItem('selectedProxy')
-  if (proxies && selectedProxy) {
-    appStorage.proxiesData = {
-      proxies: JSON.parse(proxies),
-      selected: selectedProxy,
-    }
-  }
-
-  const username = localStorage.getItem('username')
-  if (username && !username.startsWith('"')) {
-    appStorage.username = username
-  }
-
-  const serversHistoryLegacy = localStorage.getItem('serverConnectionHistory')
-  if (serversHistoryLegacy) {
-    appStorage.serversHistory = JSON.parse(serversHistoryLegacy)
-  }
-  localStorage.removeItem('proxies')
-  localStorage.removeItem('selectedProxy')
-  localStorage.removeItem('serverConnectionHistory')
-}
-
 const defaultStorageData: StorageData = {
-  cookieStorage: !!process.env.ENABLE_COOKIE_STORAGE && !process.env?.SINGLE_FILE_BUILD,
+  // cookies are shared with every subdomain of the site and sent with each request: NightLand keeps everything in localStorage
+  cookieStorage: false,
   customCommands: undefined,
-  username: undefined,
   keybindings: undefined,
   changedSettings: {},
-  proxiesData: undefined,
-  serversHistory: [],
-  authenticatedAccounts: [],
-  serversList: undefined,
   modsAutoUpdateLastCheck: undefined,
   firstModsPageVisit: true,
   iframeConsents: undefined,
-}
-
-export const setStorageDataOnAppConfigLoad = (appConfig: AppConfig) => {
-  appStorage.username ??= getRandomUsername(appConfig)
-}
-
-export const getRandomUsername = (appConfig: AppConfig) => {
-  if (!appConfig.defaultUsername) return ''
-
-  const username = appConfig.defaultUsername
-    .replaceAll(/{(\d+)-(\d+)}/g, (_, start, end) => {
-      const min = Number(start)
-      const max = Number(end)
-      return Math.floor(Math.random() * (max - min + 1) + min).toString()
-    })
-    .replaceAll('{num}', () => Math.floor(Math.random() * 10).toString())
-
-  return username
 }
 
 export const appStorage = proxy({ ...defaultStorageData })
@@ -435,8 +355,6 @@ export const resolveStorageConflicts = (useLocalStorage: boolean) => {
 }
 
 export const getStorageConflicts = () => storageConflicts
-
-migrateLegacyData()
 
 // Restore data after checking for conflicts
 restoreStorageData()

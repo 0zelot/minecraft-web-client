@@ -7,7 +7,7 @@ import { BlockStateModelInfo } from 'minecraft-renderer/src/mesher-shared/shared
 import type { WorldRendererCommon } from 'minecraft-renderer/src/lib/worldrendererCommon'
 import { formatLightingLine } from 'minecraft-renderer/src/lighting/lightingDebugInfo'
 import { miscUiState } from '../globalState'
-import { getFixedFilesize } from '../downloadAndOpenFile'
+import prettyBytes from 'pretty-bytes'
 import { options } from '../optionsStorage'
 import { getCursorEntity } from '../mineflayer/cursorEntity'
 import styles from './DebugOverlay.module.css'
@@ -115,7 +115,7 @@ const DebugOverlayBase = () => {
 
     let update = 0
     const packetsUpdateInterval = setInterval(() => {
-      setPacketsString(`↓ ${received.current.count} (${(received.current.size / 1024).toFixed(2)} KB/s, ${getFixedFilesize(receivedTotal.current)}) ↑ ${sent.current.count}`)
+      setPacketsString(`↓ ${received.current.count} (${(received.current.size / 1024).toFixed(2)} KB/s, ${prettyBytes(receivedTotal.current, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) ↑ ${sent.current.count}`)
       received.current = { ...defaultPacketsCount }
       sent.current = { ...defaultPacketsCount }
       packetsCountByNamePerSec.current.received = {}

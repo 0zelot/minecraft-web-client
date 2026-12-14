@@ -8,14 +8,9 @@ import { activeModalStack, miscUiState } from './globalState'
 import DeathScreenProvider from './react/DeathScreenProvider'
 import OptionsRenderApp from './react/OptionsRenderApp'
 import MainMenuRenderApp from './react/MainMenuRenderApp'
-import SingleplayerProvider from './react/SingleplayerProvider'
-import CreateWorldProvider from './react/CreateWorldProvider'
 import AppStatusProvider from './react/AppStatusProvider'
 import SelectOption from './react/SelectOption'
 import SettingReloadModal from './react/SettingReloadModal'
-import DroppedWorldScreen from './react/worldDrop/DroppedWorldScreen'
-import DropZoneOverlay from './react/worldDrop/DropZoneOverlay'
-import AutoFillLoginModal from './react/AutoFillLoginModal'
 import MobilePortraitButtons from './react/MobilePortraitButtons'
 import ChatProvider from './react/ChatProvider'
 import TitleProvider from './react/TitleProvider'
@@ -40,13 +35,11 @@ import NotificationProvider, { showNotification } from './react/NotificationProv
 import HotbarRenderApp from './react/HotbarRenderApp'
 import Crosshair from './react/Crosshair'
 import ButtonAppProvider from './react/ButtonAppProvider'
-import ServersListProvider from './react/ServersListProvider'
 import GamepadUiCursor from './react/GamepadUiCursor'
 import KeybindingsScreenProvider from './react/KeybindingsScreenProvider'
 import HeldMapUi from './react/HeldMapUi'
 import BedTime from './react/BedTime'
 import NoModalFoundProvider from './react/NoModalFoundProvider'
-import SignInMessageProvider from './react/SignInMessageProvider'
 import BookProvider from './react/BookProvider'
 import { options } from './optionsStorage'
 import BossBarOverlayProvider from './react/BossBarOverlayProvider'
@@ -59,11 +52,9 @@ import MineflayerPluginHud from './react/MineflayerPluginHud'
 import MineflayerPluginConsole from './react/MineflayerPluginConsole'
 import { UIProvider } from './react/UIProvider'
 import { useAppScale } from './scaleInterface'
-import PacketsReplayProvider from './react/PacketsReplayProvider'
 import TouchInteractionHint from './react/TouchInteractionHint'
 import { ua } from './react/utils'
 import VoiceMicrophone from './react/VoiceMicrophone'
-import ConnectOnlyServerUi from './react/ConnectOnlyServerUi'
 import ControDebug from './react/ControDebug'
 import ChunksDebug from './react/ChunksDebug'
 import ChunksDebugScreen from './react/ChunksDebugScreen'
@@ -74,7 +65,6 @@ import CreditsAboutModal from './react/CreditsAboutModal'
 import GlobalOverlayHints from './react/GlobalOverlayHints'
 import FullscreenTime from './react/FullscreenTime'
 import StorageConflictModal from './react/StorageConflictModal'
-import ProxiesList from './react/ProxiesList'
 import FireRenderer from './react/FireRenderer'
 import MonacoEditor from './react/MonacoEditor'
 import IframeModal from './react/IframeModal'
@@ -256,32 +246,23 @@ const AppBase = () => {
           <InGameUi />
           <RobustPortal to={document.querySelector('#ui-root')}>
             <AllWidgets />
-            <SingleplayerProvider />
-            <CreateWorldProvider />
             <AppStatusProvider />
             <KeybindingsScreenProvider />
             <VoiceChatConsentProvider />
             <VoiceChatMenuProvider />
-            <ServersListProvider />
             <OptionsRenderApp />
             {/* opened from Audio settings, also from the main menu */}
             <SoundMuffler />
             <VisualEffectsPanel />
             <MainMenuRenderApp />
-            <ConnectOnlyServerUi />
             <TouchAreasControlsProvider />
-            <SignInMessageProvider />
-            <PacketsReplayProvider />
             <NotificationProvider />
             <ModsPage />
             <SelectOption />
             <SettingReloadModal />
-            <DroppedWorldScreen />
-            <AutoFillLoginModal />
             <CreditsAboutModal />
             <AllSettingsEditor />
             <NoModalFoundProvider />
-            <ProxiesList />
           </RobustPortal>
           <RobustPortal to={document.body}>
             <div className='overlay-top-scaled'>
@@ -294,7 +275,6 @@ const AppBase = () => {
             <IframeModal />
             <DebugResponseTimeIndicator />
             <CornerIndicatorStats />
-            <DropZoneOverlay />
           </RobustPortal>
         </ButtonAppProvider>
       </div>

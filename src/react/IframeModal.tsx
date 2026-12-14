@@ -4,7 +4,7 @@ import PixelartIcon, { pixelartIcons } from '../react/PixelartIcon'
 import { useIsModalActive } from '../react/utilsApp'
 import { hideModal, showModal } from '../globalState'
 import { iframeState } from '../core/iframeChannels'
-import { lastConnectOptions } from '../appStatus'
+import { getServerKey } from '../nightland/serverConfig'
 import { useAppScale } from '../scaleInterface'
 import { appStorage } from './appStorageProvider'
 import Button from './Button'
@@ -43,7 +43,7 @@ const addConsent = (serverIp: string, domain: string) => {
 export default () => {
   const { url, title, id, metadata } = useSnapshot(iframeState)
   const isModalActive = useIsModalActive('iframe-modal')
-  const serverIp = lastConnectOptions.value?.server ?? ''
+  const serverIp = getServerKey() ?? ''
   const domain = useMemo(() => (url ? getDomainFromUrl(url) : ''), [url])
   const [showConsentScreen, setShowConsentScreen] = useState(true)
   const scale = useAppScale()

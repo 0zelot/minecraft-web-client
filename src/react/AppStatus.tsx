@@ -1,3 +1,4 @@
+import { getServerKey } from '../nightland/serverConfig'
 import { useEffect, useState } from 'react'
 import { appQueryParams } from '../appParams'
 import { lastConnectOptions } from '../appStatus'
@@ -47,9 +48,6 @@ const AppStatusBase = ({
 
   const lockConnect = appQueryParams.lockConnect === 'true'
   const connectOptions = lastConnectOptions.value
-  const connectionProxy =
-    connectOptions?.server && !connectOptions.server.startsWith('ws://') && !connectOptions.server.startsWith('wss://')
-      ? connectOptions.proxy : undefined
 
   return (
     <div className=''>
@@ -107,9 +105,7 @@ const AppStatusBase = ({
             <p className={styles.description}>{description}</p>
             <p className={styles['last-status']}>{lastStatus ? `Last status: ${lastStatus}` : lastStatus}</p>
             {isError && <p className={`app-status-title-context-info ${styles.appStatusTitleContextInfo}`}>
-              S: {connectOptions?.server ?? 'N/A'} {' '}
-              P: {connectionProxy ?? 'N/A'} {' '}
-              V: {connectOptions?.botVersion ?? 'auto'} {' '}
+              S: {getServerKey() ?? 'N/A'} {' '}
               U: {connectOptions?.username ?? 'N/A'}{' '}
               cV: {process.env.RELEASE_TAG ?? 'N/A'}
             </p>}

@@ -1,64 +1,33 @@
 {
   "version": 1,
-  "defaultHost": "<from-proxy>",
-  "defaultProxy": "https://proxy.mcraft.fun",
-  "defaultProxies": [
-    "https://proxy.mcraft.fun",
-    "https://proxy2.mcraft.fun",
-    "https://proxy3.mcraft.fun",
-    "https://pwc.koyeb.app"
-  ],
-  "mapsProvider": "https://maps.mcraft.fun/",
+  "server": {
+    "version": "26.1",
+    "host": "nightland.pl",
+    "port": 25565,
+    "wsProxyUrl": "/ws",
+    "authMode": "offline"
+  },
+  "sourceCodeUrl": "https://github.com/0zelot/minecraft-web-client",
   "skinTexturesProxy": "",
-  "p2pRelayServer": "wss://p2p.mcraft.fun",
-  "promoteServers": [
-    {
-      "ip": "wss://play.mcraft.fun"
-    },
-    {
-      "ip": "wss://play.webmc.fun",
-      "name": "WebMC"
-    },
-    {
-      "ip": "wss://ws.fuchsmc.net"
-    },
-    {
-      "ip": "wss://play2.mcraft.fun",
-      "description": "Mirror for play.mcraft.fun"
-    },
-    {
-      "ip": "wss://play3.mcraft.fun",
-      "description": "Mirror for play.mcraft.fun"
-    },
-    {
-      "ip": "wss://play-creative.mcraft.fun",
-      "description": "Might be available soon, stay tuned!"
-    }
-  ],
-  "rightSideText": "A Minecraft client clone in the browser!",
-  "splashText": "Mind the bugs and have fun!",
-  "splashTextFallback": "Welcome!",
   "pauseLinks": [
     [
       {
-        "type": "github"
+        "type": "url",
+        "text": "Discord",
+        "url": "https://discord.gg/WG49RTh"
       },
       {
-        "type": "discord"
+        "type": "url",
+        "text": "Sklep",
+        "url": "https://nightland.pl/sklep"
       }
     ]
   ],
-  "defaultUsername": "mcrafter{0-9999}",
   "mobileButtons": [
     {
       "action": "general.selectItem",
       "actionHold": "",
       "label": "S"
-    },
-    {
-      "action": "general.debugOverlay",
-      "actionHold": "general.debugOverlayHelpMenu",
-      "label": "F3"
     },
     {
       "action": "general.playersList",

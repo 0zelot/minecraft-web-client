@@ -23,15 +23,12 @@ import supportedVersions from './src/supportedVersions.mjs'
 import { startWsServer } from './scripts/wsServer'
 import { applyWatermarkPackagesToConfig } from './scripts/watermarkLockfilePins'
 import { copyMesherArtifacts } from './scripts/copyMesherWorkers'
+// @ts-ignore
+import { applyEnvToConfig } from './scripts/nightland/writeConfig.mjs'
 
 const SINGLE_FILE_BUILD = process.env.SINGLE_FILE_BUILD === 'true'
-/** smaller single file build (`pnpm build-single-file-slim`): clipped Minecraft versions, only the structures of SLIM_STRUCTURES (no villages, ...) in the bundled worldgen data, no voice chat, no polyfills */
+/** smaller single file build (`pnpm build-single-file-slim`): clipped Minecraft versions, no polyfills */
 const SLIM_BUILD = process.env.SLIM_BUILD === 'true'
-/**
- * structures the slim single file keeps (worldgen/structure/*.json names, `*` = prefix): the ones the game needs or that give loot, all generated from code or from a few small templates (+139 KB in the file), plus the plains and desert villages (+0.47 MB in the file; savanna / taiga / snowy would be about +0.2-0.3 each; the slim file has to stay under 10 MB).
- * Everything else with big templates (bastions, trial chambers, ancient cities, mansions, ocean ruins ...) stays out: see `minecraft-worldgen-pack --structures`.
- */
-const SLIM_STRUCTURES = 'stronghold,fortress,mineshaft*,desert_pyramid,jungle_pyramid,swamp_hut,igloo,buried_treasure,monument,ruined_portal*,nether_fossil,end_city,village_plains,village_desert'
 const SINGLE_DIR = SLIM_BUILD ? 'single-slim' : 'single'
 
 if (SINGLE_FILE_BUILD) {
@@ -91,11 +88,11 @@ if (process.env.CONFIG_JSON) {
     }
 }
 
-if (dev) {
-    configJson.defaultProxy = ':8080'
-}
-
 applyWatermarkPackagesToConfig(configJson as Record<string, unknown>, path.resolve('pnpm-lock.yaml'))
+
+// NightLand: server target from MC_VERSION / MC_SERVER_HOST / MC_SERVER_PORT / WS_PROXY_URL / AUTH_MODE (see .env.example).
+// The nginx container rewrites dist/config.json the same way on start, so these are only build-time defaults.
+Object.assign(configJson, applyEnvToConfig(configJson, process.env))
 
 const configSource = (SINGLE_FILE_BUILD ? 'BUNDLED' : (process.env.CONFIG_JSON_SOURCE || 'REMOTE')) as 'BUNDLED' | 'REMOTE'
 
@@ -246,41 +243,6 @@ const appConfig = defineConfig({
                         childProcess.execSync('tsx ./scripts/makeOptimizedMcData.mjs', { stdio: 'inherit' })
                         fs.writeFileSync(dataVariantFile, dataVariant)
                     }
-                    // optional worldgen datapack layer served next to the app (regular builds and dev only: never inlined into single file builds). The filename is
-                    // fixed so the file can be replaced; override the source with GENDATA_EXT_URL, GENDATA_EXT_URL=off skips it.
-                    if (!SINGLE_FILE_BUILD) {
-                        const extUrl = process.env.GENDATA_EXT_URL ?? 'https://raw.githubusercontent.com/dimaka-love/temp-mc-sounds/refs/heads/gamedata/gendata-ext.zip'
-                        const extFile = './generated/gendata-ext.zip'
-                        if (extUrl !== 'off' && !fs.existsSync(extFile)) {
-                            try {
-                                const res = await fetch(extUrl)
-                                if (!res.ok) throw new Error(`HTTP ${res.status}`)
-                                fs.writeFileSync(extFile, Buffer.from(await res.arrayBuffer()))
-                            } catch (err) {
-                                console.warn(`gendata-ext.zip was not downloaded (${(err as Error).message}); the build has no extension datapack`)
-                            }
-                        }
-                    }
-                    // bundled vanilla worldgen data (Mojang's jar is downloaded when it is not cached): full pack and the slim pack with the essential structures only
-                    for (const [file, flags] of [['mc-worldgen-data.zip', ''], ['mc-worldgen-data-slim-structures.zip', `--structures '${SLIM_STRUCTURES}'`]]) {
-                        if ((file.includes('slim') ? SLIM_BUILD : !SLIM_BUILD) && !fs.existsSync(`./generated/${file}`)) {
-                            childProcess.execSync(`node node_modules/minecraft-worldgen/dist/cli.js generated/${file} --vanilla --download 26.3 ${flags}`, { stdio: 'inherit' })
-                        }
-                    }
-                    // chest loot tables and cooking recipes (reads the vanilla jar the step above downloaded)
-                    // `.failed` marks the empty fallback below, so the next build tries again instead of keeping it
-                    const gamedataFile = './generated/mc-gamedata.gamedata'
-                    if (!fs.existsSync(gamedataFile) || fs.existsSync(`${gamedataFile}.failed`)) {
-                        try {
-                            childProcess.execSync(`node scripts/buildGamedataPack.mjs ${gamedataFile}`, { stdio: 'inherit' })
-                            fs.rmSync(`${gamedataFile}.failed`, { force: true })
-                        } catch {
-                            // no vanilla jar: an empty bundle keeps the build going, chests then have no loot and furnaces use the built-in recipes
-                            console.warn('mc-gamedata was not built (vanilla client jar missing?); the local server has no chest loot tables')
-                            fs.writeFileSync(gamedataFile, '{}')
-                            fs.writeFileSync(`${gamedataFile}.failed`, '')
-                        }
-                    }
                     childProcess.execSync('tsx ./scripts/genShims.ts', { stdio: 'inherit' })
                     if (!fs.existsSync('./generated/latestBlockCollisionsShapes.json') || require('./generated/latestBlockCollisionsShapes.json').versionKey !== require('minecraft-data/package.json').version) {
                         childProcess.execSync('tsx ./scripts/optimizeBlockCollisions.ts', { stdio: 'inherit' })
@@ -291,9 +253,6 @@ const appConfig = defineConfig({
                     // Dev too, so phones behave the same in dev (the compressed files are generated anyway). ALWAYS_COMPRESS_LARGE_DATA=false opts out.
                     genLargeDataAliases(SINGLE_FILE_BUILD || process.env.ALWAYS_COMPRESS_LARGE_DATA !== 'false')
                     fs.mkdirSync('./dist', { recursive: true })
-                    if (!SINGLE_FILE_BUILD && fs.existsSync('./generated/gendata-ext.zip')) {
-                        fs.copyFileSync('./generated/gendata-ext.zip', './dist/gendata-ext.zip')
-                    }
                     fsExtra.copySync('./node_modules/mc-assets/dist/other-textures/latest/entity', './dist/textures/entity')
                     fsExtra.copySync('./assets/background', './dist/background')
                     fs.copyFileSync('./assets/favicon.png', './dist/favicon.png')

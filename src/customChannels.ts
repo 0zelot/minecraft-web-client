@@ -7,18 +7,13 @@ import { registerIdeChannels } from './core/ideChannels'
 import { registerIframeChannels } from './core/iframeChannels'
 import { registerRecipeChannels } from './core/recipeChannels'
 import { serverSafeSettings } from './defaultOptions'
-import { lastConnectOptions } from './appStatus'
 import { gameAdditionalState } from './globalState'
 import { getConnectStats, onServerMetadata } from './core/perfStats'
 import { applyNearbyPlayers, onVoiceAvailable, onVoiceConfig, setVoiceServerSender, disconnectVoice } from './voice/voiceChat'
 
-const isWebSocketServer = (server: string | undefined) => {
-  if (!server) return false
-  return server.startsWith('ws://') || server.startsWith('wss://')
-}
-
+// every connection goes through our WebSocket proxy, so 'websocket' means on
 const getIsCustomChannelsEnabled = () => {
-  if (options.customChannels === 'websocket') return isWebSocketServer(lastConnectOptions.value?.server)
+  if (options.customChannels === 'websocket') return true
   return options.customChannels
 }
 

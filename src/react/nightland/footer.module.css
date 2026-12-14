@@ -1,0 +1,28 @@
+.footer {
+  font-family: var(--nl-font);
+  color: var(--nl-text-muted);
+  text-align: center;
+  padding: var(--nl-space-2) var(--nl-space-4) calc(var(--nl-space-2) + env(safe-area-inset-bottom, 0px));
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.disclaimer {
+  margin: 0;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 2px 0 0;
+}
+
+.meta a {
+  color: var(--nl-link);
+  text-decoration: none;
+}
+
+.meta a:hover,
+.meta a:focus-visible {
+  text-decoration: underline;
+}
