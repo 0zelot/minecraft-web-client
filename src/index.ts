@@ -61,7 +61,7 @@ import { subscribe } from 'valtio'
 import { mainMenuState } from './react/MainMenuRenderApp'
 import './mobileShim'
 import { parseFormattedMessagePacket } from './botUtils'
-import { getWebsocketStream } from './mineflayer/websocket-core'
+import { describeProxyClose, getWebsocketStream } from './mineflayer/websocket-core'
 import { appQueryParams } from './appParams'
 import { playerState } from './mineflayer/playerState'
 import { states } from 'minecraft-protocol'
@@ -338,7 +338,8 @@ export async function connect (connectOptions: ConnectOptions) {
     if (ended) return
     console.log('disconnected for', endReason)
     if (endReason === 'socketClosed') {
-      endReason = 'Utracono połączenie z serwerem proxy'
+      // no disconnect packet from the game server: the proxy's own reason (limits, server down) or a lost connection
+      endReason = describeProxyClose()
     }
     // close all modals
     for (const modal of activeModalStack) {

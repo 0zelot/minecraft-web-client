@@ -14,7 +14,24 @@ class CustomDuplex extends Duplex {
   }
 }
 
+/**
+ * How the last proxy WebSocket closed. Our proxy (proxy/src/server.js) closes with a 4xxx code and a reason written for the player
+ * (rate limit, game server down, ...); the game server's own kick messages come as Minecraft packets instead.
+ */
+export const lastProxyClose = { code: 0, reason: '' }
+
+/** the text to show when the connection to the proxy ended without a Minecraft disconnect packet */
+export const describeProxyClose = () => {
+  const { code, reason } = lastProxyClose
+  if (code >= 4000 && code < 5000 && reason) return reason
+  if (code === 1001) return reason || 'Proxy jest restartowane. Spróbuj ponownie za chwilę.'
+  if (code === 1006) return 'Utracono połączenie z serwerem (sprawdź internet).'
+  return 'Utracono połączenie z serwerem.'
+}
+
 export const getWebsocketStream = async (host: string) => {
+  lastProxyClose.code = 0
+  lastProxyClose.reason = ''
   const baseProtocol = host.startsWith('ws://') ? 'ws' : 'wss'
   const hostClean = host.replace('ws://', '').replace('wss://', '')
   const hostURL = new URL(`${baseProtocol}://${hostClean}`)
@@ -34,8 +51,10 @@ export const getWebsocketStream = async (host: string) => {
     clientDuplex.push(Buffer.from(message.data))
   })
 
-  ws.addEventListener('close', () => {
-    console.log('ws closed')
+  ws.addEventListener('close', (event) => {
+    lastProxyClose.code = event.code
+    lastProxyClose.reason = event.reason
+    console.log('ws closed', event.code, event.reason)
     clientDuplex.end()
     setTimeout(() => {
       clientDuplex.emit('end', 'Connection lost')
@@ -51,7 +70,7 @@ export const getWebsocketStream = async (host: string) => {
     ws.addEventListener('open', resolve)
     ws.addEventListener('error', err => {
       console.log('ws error', err)
-      reject(new UserError('Failed to open websocket connection'))
+      reject(new UserError('Nie udało się połączyć z proxy serwera. Sprawdź internet albo spróbuj ponownie za chwilę.'))
     })
   })
 

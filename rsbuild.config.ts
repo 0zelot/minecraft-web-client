@@ -223,8 +223,10 @@ const appConfig = defineConfig({
         // publicDir: {
         //     name: 'assets',
         // },
+        // `pnpm start` runs proxy/ on 8080 next to the dev server: /ws and /rp go to it like nginx does in production
         proxy: {
-            '/api': 'http://localhost:8080',
+            '/ws': { target: 'http://127.0.0.1:8080', ws: true, headers: { 'X-Real-IP': '127.0.0.1' } },
+            '/rp': { target: 'http://127.0.0.1:8080', headers: { 'X-Real-IP': '127.0.0.1' } },
         },
     },
     plugins: [

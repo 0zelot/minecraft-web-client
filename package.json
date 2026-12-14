@@ -4,7 +4,7 @@
   "description": "A minecraft client running in a browser",
   "scripts": {
     "dev-rsbuild": "rsbuild dev",
-    "dev-proxy": "node server.js",
+    "dev-proxy": "node --env-file-if-exists=.env proxy/src/index.js",
     "start": "run-p dev-proxy dev-rsbuild",
     "start2": "run-p dev-rsbuild",
     "start-metrics": "ENABLE_METRICS=true rsbuild dev",
@@ -16,7 +16,6 @@
     "check-build": "pnpm prepare-project && tsc && pnpm build",
     "test-unit": "vitest",
     "test:e2e": "playwright test",
-    "prod-start": "node server.js --prod",
     "lint": "eslint \"{src,e2e}/**/*.{ts,js,jsx,tsx}\"",
     "lint-fix": "pnpm lint --fix",
     "storybook": "storybook dev -p 6006",
@@ -24,7 +23,10 @@
     "start-experiments": "vite --config experiments/vite.config.ts --host",
     "update-git-deps": "tsx scripts/updateGitDeps.ts",
     "request-data": "tsx scripts/requestData.ts",
-    "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs"
+    "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs",
+    "test:proxy": "node --test proxy/test/*.test.js",
+    "test:proxy-login": "node scripts/nightland/proxyLoginCheck.mjs",
+    "serve-dist": "node scripts/nightland/serveDist.mjs"
   },
   "keywords": [
     "prismarine",

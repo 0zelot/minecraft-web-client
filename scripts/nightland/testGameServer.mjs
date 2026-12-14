@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// A stand-in for the NightLand Purpur server in tests and local development: a minecraft-protocol server in offline mode behind a
+// reader of the PROXY protocol header (what `proxies.proxy-protocol: true` does in Paper / Purpur). It logs the player's address
+// from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
+//
+//   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
+import fs from 'node:fs'
+import net from 'node:net'
+import mc from 'minecraft-protocol'
+import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
+
+export const DEFAULT_KICK_REASON = 'NightLand test: logowanie przez proxy działa'
+
+export const configVersion = () => JSON.parse(fs.readFileSync(new URL('../../config.json', import.meta.url), 'utf8')).server.version
+
+/**
+ * @param {{ version?: string, kickReason?: string, port?: number, log?: (line: string) => void }} [options]
+ */
+export const startTestGameServer = async ({ version = configVersion(), kickReason = DEFAULT_KICK_REASON, port = 0, log = () => {} } = {}) => {
+  const gameServer = mc.createServer({ version, 'online-mode': false, host: '127.0.0.1', port: 0, motd: 'NightLand test' })
+  await new Promise(resolve => gameServer.on('listening', resolve))
+  const gamePort = gameServer.socketServer.address().port
+
+  const state = {
+    /** server log lines */
+    serverLog: /** @type {string[]} */ ([]),
+    handshakes: 0,
+    /** bytes the client sent on the last connection before the server's first reply (handshake + login_start) */
+    firstFlight: Buffer.alloc(0),
+  }
+  const addLog = (line) => {
+    state.serverLog.push(line)
+    log(line)
+  }
+
+  gameServer.on('connection', client => {
+    client.on('set_protocol', () => state.handshakes++)
+  })
+  gameServer.on('login', client => addLog(`${client.username} logged in (protocol ${client.protocolVersion})`))
+  // after configuration, in the play state: kick_disconnect, like a login plugin or a ban would
+  gameServer.on('playerJoin', client => client.end(kickReason))
+
+  const reader = net.createServer(socket => {
+    let buffer = Buffer.alloc(0)
+    let serverReplied = false
+    const onData = chunk => {
+      buffer = Buffer.concat([buffer, chunk])
+      let header
+      try {
+        header = parseProxyHeader(buffer)
+      } catch (err) {
+        addLog(`Rejected connection from ${socket.remoteAddress}: ${err.message}`)
+        socket.destroy()
+        return
+      }
+      if (!header) return
+      socket.off('data', onData)
+      addLog(`Player connected from /${header.sourceIp}:${header.sourcePort}`)
+      const rest = buffer.subarray(header.length)
+      state.firstFlight = Buffer.from(rest)
+      const upstream = net.connect(gamePort, '127.0.0.1', () => {
+        upstream.write(rest)
+        socket.on('data', data => {
+          if (!serverReplied) state.firstFlight = Buffer.concat([state.firstFlight, data])
+          upstream.write(data)
+        })
+        upstream.on('data', data => {
+          serverReplied = true
+          socket.write(data)
+        })
+        upstream.on('end', () => socket.end())
+        socket.on('end', () => upstream.end())
+      })
+      upstream.on('error', () => socket.destroy())
+      socket.on('error', () => upstream.destroy())
+    }
+    socket.on('data', onData)
+    socket.on('error', () => {})
+  })
+  await new Promise(resolve => reader.listen(port, '127.0.0.1', resolve))
+
+  return {
+    version,
+    /** where the proxy should connect (MC_BACKEND_PORT) */
+    port: /** @type {net.AddressInfo} */ (reader.address()).port,
+    state,
+    close: () => {
+      reader.close()
+      gameServer.close()
+    },
+  }
+}
+
+/** number of uncompressed Minecraft frames (VarInt length + payload) in `data` */
+export const countFrames = (data) => {
+  let offset = 0
+  let frames = 0
+  while (offset < data.length) {
+    let length = 0
+    let shift = 0
+    let byte
+    do {
+      byte = data[offset++]
+      length |= (byte & 0x7F) << shift
+      shift += 7
+    } while (byte & 0x80 && offset < data.length)
+    offset += length
+    frames++
+  }
+  return frames
+}
+
+if (import.meta.url === `file://${fs.realpathSync(process.argv[1] ?? '')}`) {
+  const args = process.argv.slice(2)
+  const arg = (name) => {
+    const index = args.indexOf(name)
+    return index === -1 ? undefined : args[index + 1]
+  }
+  const server = await startTestGameServer({
+    port: Number(arg('--port') ?? 25_566),
+    version: arg('--version') ?? configVersion(),
+    kickReason: arg('--kick') ?? DEFAULT_KICK_REASON,
+    log: line => console.log(`[test server] ${line}`),
+  })
+  console.log(`test game server ${server.version} with PROXY protocol on 127.0.0.1:${server.port}`)
+}

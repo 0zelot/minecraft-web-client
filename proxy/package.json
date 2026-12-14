@@ -1,0 +1,19 @@
+{
+  "name": "nightland-ws-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebSocket to TCP proxy for the NightLand browser client: one fixed game server, PROXY protocol v2/v1 with the player's IP, per-IP limits",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.1"
+  }
+}
