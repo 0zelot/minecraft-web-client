@@ -1,0 +1,116 @@
+/* The JSON preview of server dialogs (?dialogPreview). Tokens: src/nightland/theme.css */
+
+.page {
+  z-index: 30;
+}
+
+.layout {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.2fr);
+  gap: var(--nl-space-4);
+  padding: var(--nl-space-4);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2);
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--nl-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-1);
+}
+
+.examples button {
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+}
+
+.editor {
+  flex: 1;
+  min-height: 320px;
+  font-family: var(--nl-font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--nl-text);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  padding: var(--nl-space-3);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.editor:focus-visible {
+  outline: none;
+  box-shadow: var(--nl-focus-ring);
+}
+
+.parseError {
+  margin: 0;
+  padding: var(--nl-space-2) var(--nl-space-3);
+  border: 1px solid rgba(231, 76, 60, 0.6);
+  border-radius: var(--nl-radius);
+  background: rgba(231, 76, 60, 0.12);
+  font-family: var(--nl-font-mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--nl-space-4);
+  border: 1px dashed var(--nl-border);
+  border-radius: var(--nl-radius-lg);
+  background: rgba(6, 10, 16, 0.5);
+  min-height: 200px;
+}
+
+.closed {
+  color: var(--nl-text-muted);
+  text-align: center;
+  align-self: center;
+}
+
+.log {
+  margin: 0;
+  padding: var(--nl-space-2) var(--nl-space-3);
+  list-style: none;
+  font-family: var(--nl-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

@@ -173,3 +173,117 @@ test('declining a required resource pack: the server kick reason is what the pla
   await expect(page.getByTestId('server-message')).toHaveText(REQUIRED_PACK_KICK, { timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Połącz ponownie' })).toBeVisible()
 })
+
+// Server dialogs: nicks starting with Dialog_ make the stand-in server show its test dialogs (scripts/nightland/testDialogs.mjs) and kick
+// with what the client sent back: "Dialog: <id> <payload as JSON>" for custom_click_action, "Polecenie: <command>" for a command.
+
+test('dialog in the configuration phase (login plugin): over the loading screen, Escape does not close it, dynamic/custom payload, waiting', async ({ page }) => {
+  await join(page, 'Dialog_Login1')
+  const dialog = page.getByTestId('dialog')
+  await expect(dialog).toBeVisible({ timeout: 60_000 })
+  await expect(dialog.getByRole('heading', { name: 'Logowanie' })).toBeVisible()
+  await expect(dialog.getByText('Wpisz hasło, żeby wejść na serwer.')).toBeVisible()
+  // the loading screen stays under the dialog; the dialog has can_close_with_escape: false
+  await expect(page.getByRole('status')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeVisible()
+  await expectDisclaimerReadable(page)
+
+  const password = dialog.getByLabel('Hasło')
+  await expect(password).toBeFocused()
+  await password.fill('x'.repeat(40))
+  await expect(password).toHaveValue('x'.repeat(32)) // max_length
+  await password.fill('tajne123')
+  await expect(dialog.getByLabel('Zapamiętaj mnie')).toBeChecked()
+  await dialog.getByRole('button', { name: 'Zaloguj' }).click()
+  // after_action: wait_for_response
+  await expect(page.getByTestId('dialog-waiting')).toBeVisible()
+  await expect(page.getByTestId('server-message')).toHaveText('Dialog: nightland:login {"version":1,"password":"tajne123","remember":1}', { timeout: 30_000 })
+  await expect(dialog).toHaveCount(0)
+})
+
+test('dialog in play by registry index: inputs into dynamic/run_command', async ({ page }) => {
+  await join(page, 'Dialog_Play1')
+  const dialog = page.getByTestId('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Sklep' })).toBeVisible({ timeout: 60_000 })
+  await dialog.getByLabel('Dla kogo').fill('Gracz')
+  // the slider: 16 by default, 4 steps right
+  const slider = dialog.getByRole('slider')
+  await expect(dialog.getByText('Ile: 16')).toBeVisible()
+  await slider.focus()
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight')
+  await expect(dialog.getByText('Ile: 20')).toBeVisible()
+  await dialog.getByLabel('Tryb').selectOption('skyblock')
+  await dialog.getByRole('button', { name: 'Kup' }).click()
+  await expect(page.getByTestId('server-message')).toHaveText('Polecenie: kup skyblock 20 Gracz', { timeout: 30_000 })
+})
+
+test('dialog show_dialog by id: item body, then Escape runs the notice action', async ({ page }) => {
+  await join(page, 'Dialog_Play2')
+  const dialog = page.getByTestId('dialog')
+  await dialog.getByRole('button', { name: 'Regulamin' }).click({ timeout: 60_000 })
+  await expect(dialog.getByRole('heading', { name: 'Regulamin' })).toBeVisible()
+  await expect(dialog.getByTestId('dialog-item')).toContainText('Nagroda za przeczytanie')
+  await expect(dialog.getByTestId('dialog-item')).toContainText('3')
+  await expect(dialog.getByText('innych')).toHaveCSS('font-weight', '900')
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('server-message')).toHaveText('Dialog: nightland:read', { timeout: 30_000 })
+})
+
+test('a dialog the client cannot read is not dropped: the player sees why', async ({ page }) => {
+  await join(page, 'Dialog_Bad1')
+  const dialog = page.getByTestId('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Nie można wyświetlić okna serwera' })).toBeVisible({ timeout: 60_000 })
+  await expect(dialog).toContainText('Błędny format okna (dialog.title): missing text component')
+  await dialog.getByRole('button', { name: 'OK' }).click()
+  await expect(dialog).toHaveCount(0)
+})
+
+test('dialog JSON preview (?dialogPreview): every example renders, buttons show what would be sent, errors point at the field', async ({ page }) => {
+  await page.goto('/?dialogPreview')
+  const preview = page.getByTestId('dialog-preview')
+  await expect(preview).toBeVisible()
+  const dialog = preview.getByTestId('dialog')
+  const log = preview.getByTestId('dialog-preview-log')
+
+  await expect(dialog.getByRole('heading', { name: 'Witaj na NightLand' })).toBeVisible()
+  await dialog.getByLabel('Hasło').fill('abc')
+  await dialog.getByRole('button', { name: 'Zaloguj' }).click()
+  await expect(log).toContainText('custom_click_action nightland:login {"version":1,"password":"abc","remember":0} · NBT (')
+  await expect(preview.getByTestId('dialog-waiting')).toBeVisible()
+
+  for (const [example, heading] of [
+    ['Ogłoszenie (notice)', 'Ogłoszenie'],
+    ['Potwierdzenie (confirmation)', 'Teleportacja'],
+    ['Wszystkie pola (inputs)', 'Zgłoszenie'],
+    ['Akcje (open_url, copy, suggest, show_dialog, custom)', 'Na skróty'],
+    ['Lista okien (dialog_list)', 'Pomoc'],
+    ['Linki serwera (server_links)', 'Linki serwera'],
+  ]) {
+    await preview.getByRole('button', { name: example }).click()
+    await expect(dialog.getByRole('heading', { name: heading })).toBeVisible()
+  }
+  // server links: known types in Polish
+  await expect(dialog.getByRole('button', { name: 'Strona internetowa' })).toBeVisible()
+
+  await preview.getByRole('button', { name: 'Lista okien (dialog_list)' }).click()
+  await expect(dialog.getByTestId('dialog-problems')).toContainText('Serwer nie ma okna nightland:brak.')
+  await dialog.getByRole('button', { name: 'Regulamin serwera' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Regulamin' })).toBeVisible()
+
+  await preview.getByRole('button', { name: 'Akcje (open_url, copy, suggest, show_dialog, custom)' }).click()
+  await dialog.getByRole('button', { name: 'Sklep' }).click()
+  await expect(dialog.getByTestId('dialog-url-confirm')).toContainText('https://nightland.pl/sklep')
+  await dialog.getByRole('button', { name: 'Anuluj' }).click()
+  await dialog.getByRole('button', { name: 'Odbierz' }).click()
+  await expect(log).toContainText('custom_click_action nightland:claim {"reward":"daily"}')
+
+  await preview.getByRole('button', { name: 'Wszystkie pola (inputs)' }).click()
+  await dialog.getByLabel('Temat').fill('Griefer')
+  await dialog.getByRole('button', { name: 'Jako polecenie' }).click()
+  await expect(log).toContainText('polecenie: /report player 3 nie Griefer')
+
+  await preview.getByTestId('dialog-preview-json').fill('{"type": "minecraft:notice", "title": "x", "inputs": [{"type": "minecraft:text", "key": "a b", "label": "A"}]}')
+  await expect(preview.getByTestId('dialog-preview-error')).toHaveText('Błędny format okna (dialog.inputs[0].key): "a b" is not a valid key (letters, digits, _ . -)')
+  await expectDisclaimerReadable(page)
+})

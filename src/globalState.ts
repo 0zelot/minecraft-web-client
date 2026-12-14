@@ -14,6 +14,8 @@ export const notHideableModalsWithoutForce = new Set([
   'only-connect-server',
   // the server waits for the answer about its resource pack: Escape must not drop the question
   'nl-resource-pack',
+  // a server dialog handles Escape itself (can_close_with_escape, its cancel action)
+  'nl-dialog',
 ])
 
 type Modal = ({ elem?: HTMLElement & Record<string, any> } & { reactType: string })

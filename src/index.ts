@@ -53,6 +53,7 @@ import { isCypress } from './standaloneUtils'
 
 import { resourcepackReload, resourcePackState } from './resourcePack'
 import { attachServerResourcePacks, resourcePackProblem } from './nightland/resourcePacks/client'
+import { attachServerDialogs, dialogCustomPackets } from './nightland/dialogs/client'
 import { registerServiceWorker } from './serviceWorker'
 import { appStatusState } from './react/AppStatusProvider'
 
@@ -303,9 +304,12 @@ export async function connect (connectOptions: ConnectOptions) {
       'mapDownloader-saveToFile': false,
       // server resource packs: src/nightland/resourcePacks (mineflayer's plugin reports every pack as loaded without downloading it)
       plugins: { resource_pack: false },
+      // custom_click_action (dialog buttons) as the server reads it: src/nightland/dialogs/nbtWire.ts
+      customPackets: dialogCustomPackets(target.version),
     }) as unknown as typeof __type_bot
     window.bot = bot
     attachServerResourcePacks(bot)
+    attachServerDialogs(bot)
     // Keep synchronous — no await before emit
     customEvents.emit('mineflayerBotCreated')
     // no manual bot._client.emit('connect'): with `stream` minecraft-protocol emits it itself (deferred), a second one would send the handshake twice

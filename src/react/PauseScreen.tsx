@@ -10,6 +10,8 @@ import {
   gameAdditionalState
 } from '../globalState'
 import { disconnect } from '../nightland/disconnect'
+import { dialogState, openPauseScreenEntry } from '../nightland/dialogs/client'
+import { componentToString } from '../nightland/dialogs/text'
 import { pointerLock } from '../utils'
 import { useIsModalActive } from './utilsApp'
 import Button from './Button'
@@ -23,6 +25,9 @@ export default () => {
   const isModalActive = useIsModalActive('pause-screen')
   const { noConnection } = useSnapshot(gameAdditionalState)
   const { appConfig } = useSnapshot(miscUiState)
+  // the server's dialogs for the pause menu (#minecraft:pause_screen_additions) and its links
+  const { pauseEntries } = useSnapshot(dialogState)
+  const { additions } = dialogState.pauseEntries
 
   const handlePointerLockChange = () => {
     if (!pointerLock.hasPointerLock && activeModalStack.length === 0) {
@@ -52,6 +57,14 @@ export default () => {
     </ErrorBoundary>
     <div className={styles.pause_container}>
       <Button className="button" style={{ width: '204px' }} onClick={onReturnPress}>Wróć do gry</Button>
+      {additions.length > 0 && (
+        <Button className="button" style={{ width: '204px' }} onClick={() => openPauseScreenEntry('additions')}>
+          {additions.length === 1 ? componentToString(additions[0].externalTitle ?? additions[0].title) : componentToString({ translate: 'menu.custom_options' })}
+        </Button>
+      )}
+      {pauseEntries.hasServerLinks && (
+        <Button className="button" style={{ width: '204px' }} onClick={() => openPauseScreenEntry('links')}>{componentToString({ translate: 'menu.server_links' })}</Button>
+      )}
       <PauseLinkButtons />
       <Button className="button" style={{ width: '204px' }} onClick={() => openOptionsMenu('main')}>Ustawienia</Button>
       {(noConnection || appConfig?.alwaysReconnectButton) && (

@@ -12,6 +12,7 @@ import { getPlayerStateUtils } from 'minecraft-renderer/src'
 import { isGameActive, showModal, gameAdditionalState, activeModalStack, hideCurrentModal, miscUiState, hideModal, hideAllModals } from './globalState'
 import { goFullscreen, isInRealGameSession, pointerLock, reloadChunks } from './utils'
 import { toggleVisualEffectsPanel } from './visualEffectsPanel'
+import { openQuickActions } from './nightland/dialogs/client'
 import { options } from './optionsStorage'
 import { openPlayerInventory } from './inventoryWindows'
 import { chatInputValueGlobal } from './react/Chat'
@@ -67,6 +68,8 @@ export const contro = new ControMax({
       interactPlace: [null, 'Left Trigger'],
       swapHands: ['KeyF'],
       selectItem: ['KeyH'],
+      // the server's quick actions dialogs (#minecraft:quick_actions), like the game's G
+      quickActions: ['KeyG'],
       rotateCameraLeft: [null],
       rotateCameraRight: [null],
       rotateCameraUp: [null],
@@ -746,6 +749,9 @@ contro.on('trigger', ({ command }) => {
       case 'general.selectItem':
         if (isSpectatingEntity()) break
         void selectItem()
+        break
+      case 'general.quickActions':
+        openQuickActions()
         break
       case 'general.nextHotbarSlot':
         if (isSpectatingEntity()) break

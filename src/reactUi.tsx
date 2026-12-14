@@ -11,6 +11,8 @@ import MainMenuRenderApp from './react/MainMenuRenderApp'
 import AppStatusProvider from './react/AppStatusProvider'
 import SelectOption from './react/SelectOption'
 import ResourcePackPrompt from './react/nightland/ResourcePackPrompt'
+import DialogScreen from './react/nightland/DialogScreen'
+import DialogPreview, { isDialogPreviewEnabled } from './react/nightland/DialogPreview'
 import SettingReloadModal from './react/SettingReloadModal'
 import MobilePortraitButtons from './react/MobilePortraitButtons'
 import ChatProvider from './react/ChatProvider'
@@ -256,6 +258,8 @@ const AppBase = () => {
             <NotificationProvider />
             <SelectOption />
             <ResourcePackPrompt />
+            <DialogScreen />
+            {isDialogPreviewEnabled() && <DialogPreview />}
             <SettingReloadModal />
             <AllSettingsEditor />
             <NoModalFoundProvider />

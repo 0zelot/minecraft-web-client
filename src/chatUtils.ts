@@ -3,6 +3,7 @@
 import { fromFormattedString, TextComponent } from '@xmcl/text-component'
 import type { IndexedData } from 'minecraft-data'
 import { versionToNumber } from 'minecraft-renderer/src/lib/utils'
+import { gameText } from './nightland/lang/game'
 
 export interface MessageFormatOptions {
   doShadow?: boolean
@@ -21,6 +22,8 @@ export type MessageFormatPart = Pick<TextComponent, 'hoverEvent' | 'clickEvent'>
 type MessageInput = {
   text?: string
   translate?: string
+  /** shown when the key is not known (1.19.4+) */
+  fallback?: string
   with?: Array<MessageInput | string>
   color?: string
   bold?: boolean
@@ -56,7 +59,8 @@ export const formatMessage = (message: MessageInput, mcData: IndexedData = globa
         ...styles
       })
     } else if (msg.translate) {
-      const tText = mcData?.language[msg.translate] ?? msg.translate
+      // our Polish texts first (src/nightland/lang/game.ts), then the language data, then the component's own fallback
+      const tText = gameText(msg.translate) ?? mcData?.language[msg.translate] ?? msg.fallback ?? msg.translate
 
       if (msg.with) {
         const splitted = tText.split(/%s|%\d+\$s/g)

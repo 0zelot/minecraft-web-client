@@ -2,7 +2,8 @@
 // A stand-in for the NightLand Purpur server in tests and local development: a minecraft-protocol server in offline mode behind a
 // reader of the PROXY protocol header (what `proxies.proxy-protocol: true` does in Paper / Purpur). It logs the player's address
 // from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
-// Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs).
+// Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs), Dialog_ a server dialog one
+// (testDialogs.mjs).
 //
 //   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
 import fs from 'node:fs'
@@ -10,6 +11,7 @@ import net from 'node:net'
 import mc from 'minecraft-protocol'
 import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
 import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
+import { dialogCustomPackets, runDialogScenario } from './testDialogs.mjs'
 
 export const DEFAULT_KICK_REASON = 'NightLand test: logowanie przez proxy działa'
 
@@ -19,7 +21,15 @@ export const configVersion = () => JSON.parse(fs.readFileSync(new URL('../../con
  * @param {{ version?: string, kickReason?: string, port?: number, log?: (line: string) => void }} [options]
  */
 export const startTestGameServer = async ({ version = configVersion(), kickReason = DEFAULT_KICK_REASON, port = 0, log = () => {} } = {}) => {
-  const gameServer = mc.createServer({ version, 'online-mode': false, host: '127.0.0.1', port: 0, motd: 'NightLand test' })
+  const gameServer = mc.createServer({
+    version,
+    'online-mode': false,
+    host: '127.0.0.1',
+    port: 0,
+    motd: 'NightLand test',
+    // read dialog clicks the way the real server does
+    customPackets: dialogCustomPackets(version.split('.').slice(0, 2).join('.')),
+  })
   await new Promise(resolve => gameServer.on('listening', resolve))
   const gamePort = gameServer.socketServer.address().port
 
@@ -41,11 +51,11 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
   const packServer = await startPackHttpServer({ log: addLog })
   gameServer.on('login', client => {
     addLog(`${client.username} logged in (protocol ${client.protocolVersion})`)
-    client.packScenario = runPackScenario(client, packServer, addLog)
+    client.scenario = runPackScenario(client, packServer, addLog) || runDialogScenario(client, addLog)
   })
   // after configuration, in the play state: kick_disconnect, like a login plugin or a ban would
   gameServer.on('playerJoin', client => {
-    if (!client.packScenario) client.end(kickReason)
+    if (!client.scenario) client.end(kickReason)
   })
 
   const reader = net.createServer(socket => {

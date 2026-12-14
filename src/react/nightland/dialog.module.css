@@ -1,0 +1,270 @@
+/* Server dialogs (DialogView.tsx). Sizes from the server are in game GUI pixels: --u turns one into CSS pixels. Tokens: src/nightland/theme.css */
+
+.card {
+  --u: 1.5px;
+  width: min(100%, var(--card-width, 420px));
+  gap: var(--nl-space-3);
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-3);
+}
+
+.message {
+  width: min(100%, calc(var(--w) * var(--u)));
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-3);
+  max-width: 100%;
+}
+
+.itemIcon {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * 2px);
+  height: calc(var(--h) * 2px);
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--nl-radius-sm);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--nl-border);
+}
+
+.itemIcon img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+/* no texture for the item: its name, small */
+.itemFallback {
+  font-size: 9px;
+  line-height: 1.1;
+  color: var(--nl-text-muted);
+  text-align: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 2px;
+}
+
+.itemCount {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-weight: 700;
+  font-size: 13px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.itemDescription {
+  width: min(100%, calc(var(--w) * var(--u)));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-3);
+}
+
+.field {
+  width: min(100%, calc(var(--w) * var(--u)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-1);
+}
+
+.label {
+  color: var(--nl-text-muted);
+  font-size: 13px;
+}
+
+/* .field: above the global input[type=text] of the chat (Chat.css) */
+.field .textInput,
+.field .select {
+  font: inherit;
+  color: var(--nl-text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  padding: 9px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  /* iOS zooms into inputs under 16px */
+  font-size: max(16px, 1em);
+}
+
+.field .textInput:focus-visible,
+.field .select:focus-visible,
+.checkbox input:focus-visible,
+.range:focus-visible {
+  outline: none;
+  box-shadow: var(--nl-focus-ring);
+  border-color: var(--nl-color-primary-hover);
+}
+
+textarea.textInput {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.select option {
+  background: var(--nl-bg-elevated);
+  color: var(--nl-text);
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--nl-text-muted);
+  font-size: 11px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-2);
+  cursor: pointer;
+  width: min(100%, 300px);
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--nl-color-primary);
+  border-radius: var(--nl-radius-sm);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--nl-color-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), auto);
+  justify-content: center;
+  gap: var(--nl-space-2);
+}
+
+/* the width the server asked for (a grid track takes its size from it) */
+.grid .button {
+  width: calc(var(--w) * var(--u));
+}
+
+.footerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nl-space-2);
+  margin-top: var(--nl-space-1);
+}
+
+.button {
+  width: min(100%, calc(var(--w) * var(--u)));
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+
+/* a narrow screen: one button per row */
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid .button,
+  .footerButtons .button {
+    width: 100%;
+  }
+}
+
+.problems,
+.error {
+  margin: 0;
+  padding: var(--nl-space-2) var(--nl-space-3);
+  border-radius: var(--nl-radius);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.problems {
+  border: 1px solid rgba(243, 156, 18, 0.5);
+  background: rgba(243, 156, 18, 0.1);
+  list-style: none;
+}
+
+.error {
+  border: 1px solid rgba(231, 76, 60, 0.6);
+  background: rgba(231, 76, 60, 0.12);
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-3);
+  padding: var(--nl-space-3) 0;
+  text-align: center;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--nl-color-primary-hover);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.url {
+  padding: var(--nl-space-2) var(--nl-space-3);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius);
+  font-family: var(--nl-font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.warning {
+  margin: 0;
+  color: var(--nl-color-warning);
+  font-size: 13px;
+}
