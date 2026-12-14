@@ -2,12 +2,14 @@
 // A stand-in for the NightLand Purpur server in tests and local development: a minecraft-protocol server in offline mode behind a
 // reader of the PROXY protocol header (what `proxies.proxy-protocol: true` does in Paper / Purpur). It logs the player's address
 // from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
+// Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs).
 //
 //   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
 import fs from 'node:fs'
 import net from 'node:net'
 import mc from 'minecraft-protocol'
 import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
+import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
 
 export const DEFAULT_KICK_REASON = 'NightLand test: logowanie przez proxy działa'
 
@@ -36,9 +38,15 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
   gameServer.on('connection', client => {
     client.on('set_protocol', () => state.handshakes++)
   })
-  gameServer.on('login', client => addLog(`${client.username} logged in (protocol ${client.protocolVersion})`))
+  const packServer = await startPackHttpServer({ log: addLog })
+  gameServer.on('login', client => {
+    addLog(`${client.username} logged in (protocol ${client.protocolVersion})`)
+    client.packScenario = runPackScenario(client, packServer, addLog)
+  })
   // after configuration, in the play state: kick_disconnect, like a login plugin or a ban would
-  gameServer.on('playerJoin', client => client.end(kickReason))
+  gameServer.on('playerJoin', client => {
+    if (!client.packScenario) client.end(kickReason)
+  })
 
   const reader = net.createServer(socket => {
     let buffer = Buffer.alloc(0)
@@ -84,9 +92,11 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
     /** where the proxy should connect (MC_BACKEND_PORT) */
     port: /** @type {net.AddressInfo} */ (reader.address()).port,
     state,
+    packServer,
     close: () => {
       reader.close()
       gameServer.close()
+      packServer.close()
     },
   }
 }
@@ -122,5 +132,5 @@ if (import.meta.url === `file://${fs.realpathSync(process.argv[1] ?? '')}`) {
     kickReason: arg('--kick') ?? DEFAULT_KICK_REASON,
     log: line => console.log(`[test server] ${line}`),
   })
-  console.log(`test game server ${server.version} with PROXY protocol on 127.0.0.1:${server.port}`)
+  console.log(`test game server ${server.version} with PROXY protocol on 127.0.0.1:${server.port}, resource packs on 127.0.0.1:${server.packServer.port}`)
 }

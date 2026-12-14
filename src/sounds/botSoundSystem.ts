@@ -327,7 +327,7 @@ subscribeKey(miscUiState, 'gameLoaded', () => {
   })
 })
 
-subscribeKey(resourcePackState, 'resourcePackInstalled', async () => {
+subscribeKey(resourcePackState, 'appliedVersion', async () => {
   await updateResourcePack()
 })
 

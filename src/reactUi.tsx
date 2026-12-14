@@ -10,6 +10,7 @@ import OptionsRenderApp from './react/OptionsRenderApp'
 import MainMenuRenderApp from './react/MainMenuRenderApp'
 import AppStatusProvider from './react/AppStatusProvider'
 import SelectOption from './react/SelectOption'
+import ResourcePackPrompt from './react/nightland/ResourcePackPrompt'
 import SettingReloadModal from './react/SettingReloadModal'
 import MobilePortraitButtons from './react/MobilePortraitButtons'
 import ChatProvider from './react/ChatProvider'
@@ -254,6 +255,7 @@ const AppBase = () => {
             <TouchAreasControlsProvider />
             <NotificationProvider />
             <SelectOption />
+            <ResourcePackPrompt />
             <SettingReloadModal />
             <AllSettingsEditor />
             <NoModalFoundProvider />

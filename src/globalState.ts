@@ -12,6 +12,8 @@ export const notHideableModalsWithoutForce = new Set([
   'app-status',
   'divkit:nonclosable',
   'only-connect-server',
+  // the server waits for the answer about its resource pack: Escape must not drop the question
+  'nl-resource-pack',
 ])
 
 type Modal = ({ elem?: HTMLElement & Record<string, any> } & { reactType: string })

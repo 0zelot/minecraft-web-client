@@ -29,7 +29,12 @@ describe('resolveWsProxyUrl', () => {
 
 describe('parseServerTarget', () => {
   it('reads the server section', () => {
-    expect(parseServerTarget(baseConfig)).toEqual(baseConfig.server)
+    expect(parseServerTarget(baseConfig)).toEqual({ ...baseConfig.server, resourcePackProxyUrl: '' })
+  })
+
+  it('takes the resource pack proxy URL (a path or http(s)) and refuses anything else', () => {
+    expect(parseServerTarget({ server: { ...baseConfig.server, resourcePackProxyUrl: '/rp' } }).resourcePackProxyUrl).toBe('/rp')
+    expect(() => parseServerTarget({ server: { ...baseConfig.server, resourcePackProxyUrl: 'javascript:x' } })).toThrow(/RESOURCE_PACK_PROXY_URL/)
   })
 
   it('accepts the port as a string', () => {
@@ -63,6 +68,12 @@ describe('writeConfig: applyEnvToConfig', () => {
 
   it('ignores empty variables', () => {
     expect(applyEnvToConfig(baseConfig, { MC_SERVER_HOST: '' }).server.host).toBe('nightland.pl')
+  })
+
+  it('sets or turns off the resource pack proxy URL', () => {
+    expect(applyEnvToConfig(baseConfig, { RESOURCE_PACK_PROXY_URL: 'https://graj.example/rp' }).server.resourcePackProxyUrl).toBe('https://graj.example/rp')
+    expect(applyEnvToConfig({ server: { ...baseConfig.server, resourcePackProxyUrl: '/rp' } }, { RESOURCE_PACK_PROXY_URL: 'off' }).server.resourcePackProxyUrl).toBe('')
+    expect(() => applyEnvToConfig(baseConfig, { RESOURCE_PACK_PROXY_URL: 'ftp://x' })).toThrow(/RESOURCE_PACK_PROXY_URL/)
   })
 
   it('refuses a config the client could not use', () => {

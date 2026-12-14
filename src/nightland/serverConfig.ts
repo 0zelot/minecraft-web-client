@@ -14,6 +14,11 @@ export type ServerTarget = {
   /** our WebSocket proxy, the only way out of the browser (WS_PROXY_URL); a path starting with / is resolved against the page */
   wsProxyUrl: string
   authMode: AuthMode
+  /**
+   * the proxy's /rp endpoint (RESOURCE_PACK_PROXY_URL): server resource packs whose host sends no CORS headers are downloaded
+   * through it. Empty: no fallback. Relative to the page when it starts with /
+   */
+  resourcePackProxyUrl: string
 }
 
 const isAuthMode = (value: unknown): value is AuthMode => value === 'offline'
@@ -30,14 +35,17 @@ export const resolveWsProxyUrl = (url: string, location: Pick<Location, 'protoco
 export const parseServerTarget = (config: { server?: unknown } | null | undefined): ServerTarget => {
   const server = config?.server as Record<string, unknown> | undefined
   if (!server || typeof server !== 'object') throw new Error('Brak sekcji "server" w config.json')
-  const { version, host, port, wsProxyUrl, authMode } = server
+  const { version, host, port, wsProxyUrl, authMode, resourcePackProxyUrl = '' } = server
   if (typeof version !== 'string' || !version) throw new Error('config.json: brak server.version (MC_VERSION)')
   if (typeof host !== 'string' || !host) throw new Error('config.json: brak server.host (MC_SERVER_HOST)')
   const portNumber = Number(port)
   if (!Number.isInteger(portNumber) || portNumber < 1 || portNumber > 65_535) throw new Error(`config.json: niepoprawny server.port (MC_SERVER_PORT): ${String(port)}`)
   if (typeof wsProxyUrl !== 'string' || !wsProxyUrl) throw new Error('config.json: brak server.wsProxyUrl (WS_PROXY_URL)')
   if (!isAuthMode(authMode)) throw new Error(`config.json: nieobsługiwany server.authMode (AUTH_MODE): ${String(authMode)}. Dostępny tryb: offline`)
-  return { version, host, port: portNumber, wsProxyUrl, authMode }
+  if (typeof resourcePackProxyUrl !== 'string' || (resourcePackProxyUrl && !/^(https?:\/\/|\/)/.test(resourcePackProxyUrl))) {
+    throw new Error(`config.json: niepoprawny server.resourcePackProxyUrl (RESOURCE_PACK_PROXY_URL): ${String(resourcePackProxyUrl)}`)
+  }
+  return { version, host, port: portNumber, wsProxyUrl, authMode, resourcePackProxyUrl }
 }
 
 export const getServerTarget = () => parseServerTarget(miscUiState.appConfig)

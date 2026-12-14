@@ -1,11 +1,12 @@
-import { useContext } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import { showModal } from './globalState'
 import { AppOptions, options } from './optionsStorage'
 import { ActionRow, OptionRow, SettingsViewContext } from './react/settings/SettingsControls'
+import { getPackCache } from './nightland/resourcePacks/packCache'
 
 // Settings screen layout: tabs, each a list of sections and rows. NightLand keeps only what players need:
-// render distance, field of view, mouse sensitivity, volume and the touch controls (keybindings on a computer).
+// render distance, field of view, mouse sensitivity, volume, the touch controls (keybindings on a computer) and the server's resource packs.
 // An option row only names the option: its label, description, choices and limits come from `optionsMeta` (defaultOptions.ts / the renderer),
 // the fields here override them. A `custom` row renders itself (usually with SettingRow / ActionRow) and is found by search with `text` + `keywords`.
 
@@ -102,6 +103,29 @@ const TouchLayoutRow = () => {
   />
 }
 
+/** server packs kept in the browser (IndexedDB, by SHA-1), so the next join does not download them again */
+const PackCacheRow = () => {
+  const [usage, setUsage] = useState<{ count: number, bytes: number } | null>(null)
+  const refresh = async () => {
+    const entries = await (await getPackCache()).list()
+    setUsage({ count: entries.length, bytes: entries.reduce((sum, entry) => sum + entry.size, 0) })
+  }
+  useEffect(() => {
+    void refresh()
+  }, [])
+  const size = usage ? `${(usage.bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : '…'
+  return <ActionRow
+    label='Zapisane paczki zasobów'
+    description={usage?.count ? `${usage.count} w pamięci przeglądarki (${size}). Przy następnym wejściu nie są pobierane ponownie.` : 'Brak zapisanych paczek.'}
+    buttonLabel='Wyczyść'
+    disabled={!usage?.count}
+    onClick={async () => {
+      await (await getPackCache()).clear()
+      await refresh()
+    }}
+  />
+}
+
 // #endregion
 
 export const settingsTabs: SettingsTab[] = [
@@ -118,6 +142,14 @@ export const settingsTabs: SettingsTab[] = [
       custom('Klawisze', () => <KeybindingsRow />, 'klawiatura keys keyboard bindings', isDesktopPointer),
       { section: 'Dźwięk', anchor: 'sound' },
       { option: 'volume', text: 'Głośność' },
+      { section: 'Paczki zasobów serwera' },
+      {
+        option: 'serverResourcePacks',
+        text: 'Paczki zasobów serwera',
+        tooltip: 'Własne tekstury, modele i dźwięki serwera. „Pytaj”: przy każdej nowej paczce. Paczkę wymaganą przez serwer trzeba przyjąć, żeby grać.',
+        possibleValues: [['prompt', 'Pytaj'], ['always', 'Zawsze pobieraj'], ['never', 'Nigdy']],
+      },
+      custom('Zapisane paczki zasobów', () => <PackCacheRow />, 'resource pack paczka pamięć cache wyczyść'),
     ],
   },
   {

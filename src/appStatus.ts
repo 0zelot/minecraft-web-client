@@ -42,10 +42,10 @@ export const showErrorScreen = (title: string, err: unknown) => {
 
 /**
  * The player was disconnected. `serverMessage` is what the server or the proxy said (a text component or plain text): shown whole,
- * formatting included, never shortened or hidden.
+ * formatting included, never shortened or hidden. `description`: what went wrong on our side before (a resource pack download).
  */
-export const showDisconnectScreen = (title: string, serverMessage: Record<string, any> | string) => {
-  setLoadingScreenStatus(title, true, false, false, serverMessage)
+export const showDisconnectScreen = (title: string, serverMessage: Record<string, any> | string, description = '') => {
+  setLoadingScreenStatus(title, true, false, false, serverMessage, description ? { description } : undefined)
 }
 
 export const setLoadingScreenStatus = function (status: string | undefined | null, isError = false, hideDots = false, fromFlyingSquid = false, minecraftJsonMessage?: Record<string, any> | string, extra?: { description?: string, details?: string }) {

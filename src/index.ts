@@ -51,7 +51,8 @@ import { setLoadingScreenStatus, lastConnectOptions, showDisconnectScreen, showE
 import { beginLoadingStage, onConnectionStateChanged, reportLoadingStage, startServerLoadingProgress } from './loadingProgress'
 import { isCypress } from './standaloneUtils'
 
-import { onAppLoad, resourcepackReload, resourcePackState } from './resourcePack'
+import { resourcepackReload, resourcePackState } from './resourcePack'
+import { attachServerResourcePacks, resourcePackProblem } from './nightland/resourcePacks/client'
 import { registerServiceWorker } from './serviceWorker'
 import { appStatusState } from './react/AppStatusProvider'
 
@@ -91,7 +92,6 @@ void registerServiceWorker().then(() => {
   mainMenuState.serviceWorkerLoaded = true
 })
 initCollisionShapes()
-onAppLoad()
 customChannels()
 
 if (appQueryParams.testCrashApp === '2') throw new Error('test')
@@ -301,8 +301,11 @@ export async function connect (connectOptions: ConnectOptions) {
       respawn: options.autoRespawn,
       maxCatchupTicks: 0,
       'mapDownloader-saveToFile': false,
+      // server resource packs: src/nightland/resourcePacks (mineflayer's plugin reports every pack as loaded without downloading it)
+      plugins: { resource_pack: false },
     }) as unknown as typeof __type_bot
     window.bot = bot
+    attachServerResourcePacks(bot)
     // Keep synchronous — no await before emit
     customEvents.emit('mineflayerBotCreated')
     // no manual bot._client.emit('connect'): with `stream` minecraft-protocol emits it itself (deferred), a second one would send the handshake twice
@@ -321,7 +324,7 @@ export async function connect (connectOptions: ConnectOptions) {
     for (const modal of activeModalStack) {
       hideModal(modal)
     }
-    showDisconnectScreen('Serwer rozłączył Cię', kickReasonFormatted ?? kickReasonString ?? '')
+    showDisconnectScreen('Serwer rozłączył Cię', kickReasonFormatted ?? kickReasonString ?? '', resourcePackProblem.value)
     appStatusState.showReconnect = true
     handleSessionEnd()
   })
@@ -349,7 +352,7 @@ export async function connect (connectOptions: ConnectOptions) {
     for (const modal of activeModalStack) {
       hideModal(modal)
     }
-    showDisconnectScreen('Rozłączono z serwerem', String(endReason))
+    showDisconnectScreen('Rozłączono z serwerem', String(endReason), endReason === resourcePackProblem.value ? '' : resourcePackProblem.value)
     appStatusState.showReconnect = true
     onPossibleErrorDisconnect()
     handleSessionEnd()
@@ -392,10 +395,12 @@ export async function connect (connectOptions: ConnectOptions) {
   }
 
   const displayWorld = async () => {
+    // a server resource pack being downloaded or applied: the world is shown with its textures, not before
     if (resourcePackState.isServerInstalling) {
       await new Promise<void>(resolve => {
-        subscribe(resourcePackState, () => {
+        const unsubscribe = subscribe(resourcePackState, () => {
           if (!resourcePackState.isServerInstalling) {
+            unsubscribe()
             resolve()
           }
         })

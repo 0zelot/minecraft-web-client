@@ -1,25 +1,27 @@
 /* eslint-disable no-await-in-loop */
+// Server resource packs in the renderer. src/nightland/resourcePacks decides which packs are in use (prompt, download, SHA-1,
+// cache, statuses for the server); here the stack it settles on is mounted and the textures, models and GUI pictures are rebuilt
+// from it. Each pack zip is mounted read-only (ZenFS) at its own /resourcepack/… path, nothing is extracted; a later pack is a
+// higher layer and wins where two packs have the same file, like in the vanilla client.
 import { join, dirname, basename } from 'path'
 import fs from 'fs'
-import JSZip from 'jszip'
-import { proxy, subscribe } from 'valtio'
+import { proxy } from 'valtio'
 import { armorTextures } from 'minecraft-renderer/src/three/entity/armorModels'
 import { allTexturePaths } from 'minecraft-inventory/src/bundledTexturesConfig'
-import { copyFilesAsyncWithProgress, mkdirRecursive, mountServerResourcePack, removeFileRecursiveAsync, unmountServerResourcePack } from './browserfs'
-import { showNotification } from './react/NotificationProvider'
-import { options } from './optionsStorage'
-import { showOptionsModal } from './react/SelectOption'
+import { mountServerResourcePack, unmountServerResourcePack } from './browserfs'
 import { appReplacableResources, resourcesContentOriginal } from './generated/resources'
-import { gameAdditionalState, miscUiState } from './globalState'
-import { watchUnloadForCleanup } from './gameUnload'
-import { createConsoleLogProgressReporter, createFullScreenProgressReporter, ProgressReporter } from './core/progressReporter'
+import { gameAdditionalState } from './globalState'
+import { createConsoleLogProgressReporter, ProgressReporter } from './core/progressReporter'
 import { inventoryBundledConfig } from './react/inventory/inventoryTexturesConfig'
-import { reportResourcePackDownload } from './loadingProgress'
+import type { ApplyResult, PackToApply } from './nightland/resourcePacks/manager'
 
 export const resourcePackState = proxy({
-  resourcePackInstalled: false,
-  isServerDownloading: false,
-  isServerInstalling: false
+  /** a server pack is being downloaded or applied: the world waits for it before it is shown */
+  isServerInstalling: false,
+  /** number of server packs in use */
+  serverPacks: 0,
+  /** bumped after every rebuild, for the sound system */
+  appliedVersion: 0,
 })
 
 const getLoadedImage = async (url: string) => {
@@ -32,139 +34,7 @@ const getLoadedImage = async (url: string) => {
   return img
 }
 
-const resourcepackPackBasePath = '/data/resourcePacks/'
-export const uninstallResourcePack = async (name = 'default') => {
-  if (await existsAsync('/resourcepack/pack.mcmeta')) {
-    unmountServerResourcePack() // read-only zip mount, nothing to delete
-    gameAdditionalState.usingServerResourcePack = false
-  }
-  const basePath = resourcepackPackBasePath + name
-  if (!(await existsAsync(basePath))) return
-  await removeFileRecursiveAsync(basePath)
-  options.enabledResourcepack = null
-  await updateTexturePackInstalledState()
-}
-
-export const getResourcePackNames = async () => {
-  // TODO
-  try {
-    return { [await fs.promises.readFile(join(resourcepackPackBasePath, 'default', 'name.txt'), 'utf8')]: true }
-  } catch (err) {
-    return {}
-  }
-}
-
-export const fromTexturePackPath = (path) => {
-  // return join(texturePackBasePath, path)
-}
-
-export const updateTexturePackInstalledState = async () => {
-  try {
-    resourcePackState.resourcePackInstalled = await existsAsync(resourcepackPackBasePath + 'default')
-  } catch {
-  }
-}
-
-export const installTexturePackFromHandle = async () => {
-  // await mkdirRecursive(texturePackBasePath)
-  // await copyFilesAsyncWithProgress('/world', texturePackBasePath)
-  // await completeTexturePackInstall()
-}
-
-export const installResourcepackPack = async (file: File | ArrayBuffer, progressReporter: ProgressReporter, displayName = file['name'], name = 'default', isServer = false) => {
-  console.time('processResourcePack')
-  const installPath = resourcepackPackBasePath + name
-  if (isServer) {
-    // mount the zip as is (ZenFS) instead of copying all files into the fs
-    await mountServerResourcePack(file instanceof File ? await file.arrayBuffer() : file)
-    if (!(await existsAsync('/resourcepack/pack.mcmeta'))) {
-      unmountServerResourcePack()
-      throw new Error('Not a resource pack: missing /pack.mcmeta')
-    }
-  } else {
-    try {
-      await progressReporter.executeWithMessage('Uninstalling resource pack', async () => {
-        await uninstallResourcePack(name)
-      })
-    } catch (err) {
-    }
-    const status = 'Installing resource pack: copying all files'
-    progressReporter.beginStage('copy-files-resourcepack', status)
-
-    // extract the zip and write to fs every file in it
-    const zip = new JSZip()
-    const zipFile = await zip.loadAsync(file)
-    if (!zipFile.file('pack.mcmeta')) throw new Error('Not a resource pack: missing /pack.mcmeta')
-    await mkdirRecursive(installPath)
-
-    const allFilesArr = Object.entries(zipFile.files)
-      .filter(([path]) => !path.startsWith('.') && !path.startsWith('_') && !path.startsWith('/')) // ignore dot files and __MACOSX
-    let done = 0
-    const upStatus = () => {
-      progressReporter.reportProgress('copy-files-resourcepack', done / allFilesArr.length)
-    }
-    const createdDirs = new Set<string>()
-    const copyTasks = [] as Array<Promise<void>>
-    console.time('resourcePackCopy')
-    await Promise.all(allFilesArr.map(async ([path, file]) => {
-      const writePath = join(installPath, path)
-      if (path.endsWith('/')) return
-      const dir = dirname(writePath)
-      if (!createdDirs.has(dir)) {
-        await mkdirRecursive(dir)
-        createdDirs.add(dir)
-      }
-      if (copyTasks.length > 100) {
-        await Promise.all(copyTasks)
-        copyTasks.length = 0
-      }
-      const promise = fs.promises.writeFile(writePath, Buffer.from(await file.async('arraybuffer')) as any)
-      copyTasks.push(promise)
-      await promise
-      done++
-      upStatus()
-    }))
-    console.timeEnd('resourcePackCopy')
-  }
-
-  await completeResourcepackPackInstall(displayName, name, isServer, progressReporter)
-  console.log('resource pack install done')
-  console.timeEnd('processResourcePack')
-}
-
-// or enablement
-export const completeResourcepackPackInstall = async (displayName: string | undefined, name: string, isServer: boolean, progressReporter: ProgressReporter) => {
-  const basePath = isServer ? '/resourcepack/' : resourcepackPackBasePath + name
-  if (displayName && !isServer) { // a server pack is a read-only zip mount
-
-    await fs.promises.writeFile(join(basePath, 'name.txt'), displayName, 'utf8')
-  }
-
-  try {
-    await updateTextures(progressReporter)
-  } catch (err) {
-    // installed from a link before any world was opened (a ?texturepack= link): the resources manager has no config yet. The files are in place, the pack is enabled below and the
-    // textures are built from it when the world starts
-    if (!(err instanceof Error) || !err.message.includes('No config loaded')) throw err
-    console.log('resource pack installed: textures will be applied when a world opens')
-  }
-  if (currentErrors.length > 0) {
-    showNotification(`Resource pack installed & enabled with ${currentErrors.length} errors`)
-    console.error('Resource pack installed & enabled with errors:', currentErrors)
-  } else {
-    showNotification('Resource pack installed & enabled')
-  }
-  await updateTexturePackInstalledState()
-  if (isServer) {
-    gameAdditionalState.usingServerResourcePack = true
-  } else {
-    options.enabledResourcepack = name
-  }
-
-  progressReporter.end()
-}
-
-const existsAsync = async (path) => {
+const existsAsync = async (path: string) => {
   try {
     await fs.promises.stat(path)
     return true
@@ -173,66 +43,76 @@ const existsAsync = async (path) => {
   }
 }
 
-const arrEqual = (a: any[], b: any[]) => a.length === b.length && a.every((x) => b.includes(x))
-
 const getSizeFromImage = async (filePath: string) => {
   const probeImg = new Image()
   const file = await fs.promises.readFile(filePath, 'base64')
   probeImg.src = `data:image/png;base64,${file}`
   await new Promise((resolve, reject) => {
     probeImg.addEventListener('load', resolve)
+    probeImg.addEventListener('error', reject)
   })
   if (probeImg.width !== probeImg.height) throw new Error(`Probe texture ${filePath} is not square`)
   return probeImg.width
 }
 
+// #region the stack of mounted server packs
+
+/** mount paths of the server packs in use, lowest priority first */
+let serverPackLayers: string[] = []
+let mountGeneration = 0
+
+/** the base paths of the packs in use, lowest priority first */
+export const getActiveResourcepackBasePaths = () => [...serverPackLayers]
+
+/** the top pack, or the top one with its own sounds.json (the sound system reads one pack) */
 export const getActiveResourcepackBasePath = async () => {
-  if (await existsAsync('/resourcepack/pack.mcmeta')) {
-    return '/resourcepack'
+  for (const path of [...serverPackLayers].reverse()) {
+    if (await existsAsync(`${path}/assets/minecraft/sounds.json`)) return path
   }
-  const { enabledResourcepack } = options
-  // const enabledResourcepack = 'default'
-  if (!enabledResourcepack) {
-    return null
-  }
-  if (await existsAsync(`/data/resourcePacks/${enabledResourcepack}/pack.mcmeta`)) {
-    return `/data/resourcePacks/${enabledResourcepack}`
-  }
-  return null
+  return serverPackLayers.at(-1) ?? null
 }
 
-const isDirSafe = async (filePath: string) => {
-  try {
-    return await fs.promises.stat(filePath).then(stat => stat.isDirectory()).catch(() => false)
-  } catch (err) {
-    return false
-  }
-}
-
-const getFilesMapFromDir = async (dir: string) => {
-  const files = [] as string[]
-  const scan = async (dir) => {
-    const dirFiles = await fs.promises.readdir(dir)
-    for (const file of dirFiles) {
-      const filePath = join(dir, file)
-      if (await isDirSafe(filePath)) {
-        await scan(filePath)
-      } else {
-        files.push(filePath)
-      }
+/**
+ * Makes `packs` (lowest priority first) the server packs in use and rebuilds the textures with them. A pack that is not a
+ * resource pack (not a zip, no pack.mcmeta) is left out and reported in `failed`; an error of the rebuild itself is thrown.
+ */
+export const applyServerResourcePacks = async (packs: PackToApply[], progressReporter = createConsoleLogProgressReporter('resource packs')): Promise<ApplyResult> => {
+  for (const path of serverPackLayers) unmountServerResourcePack(path)
+  serverPackLayers = []
+  mountGeneration++
+  const failed: ApplyResult['failed'] = []
+  for (const [index, pack] of packs.entries()) {
+    const path = `/resourcepack/${mountGeneration}-${index}`
+    try {
+      await mountServerResourcePack(path, pack.data)
+      if (!(await existsAsync(`${path}/pack.mcmeta`))) throw new Error('To nie jest paczka zasobów: brak pliku pack.mcmeta.')
+      serverPackLayers.push(path)
+    } catch (error) {
+      unmountServerResourcePack(path)
+      console.warn(`[resource packs] ${pack.url} cannot be used`, error)
+      failed.push({ uuid: pack.uuid, error })
     }
   }
-  await scan(dir)
-  return files
+  gameAdditionalState.usingServerResourcePack = serverPackLayers.length > 0
+  resourcePackState.serverPacks = serverPackLayers.length
+  await updateTextures(progressReporter)
+  if (currentErrors.length > 0) {
+    console.warn(`[resource packs] applied with ${currentErrors.length} unreadable files:`, currentErrors)
+  }
+  resourcePackState.appliedVersion++
+  return { failed }
 }
+
+/** unreadable files of the last rebuild, see the console */
+export const getResourcePackErrors = () => [...currentErrors]
+
+// #endregion
 
 let currentErrors = [] as string[]
 
-export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', existingTextures: string[], progressReporter: ProgressReporter) => {
-  const basePath = await getActiveResourcepackBasePath()
-  if (!basePath) return
+const getResourcepackTilesFromPack = async (basePath: string, type: 'blocks' | 'items' | 'armor', existingTextures: string[]) => {
   let firstTextureSize: number | undefined
-  const namespaces = await fs.promises.readdir(join(basePath, 'assets'))
+  const namespaces = await fs.promises.readdir(join(basePath, 'assets')).catch(() => [] as string[])
 
   const textures = {} as Record<string, HTMLImageElement>
   let path
@@ -270,13 +150,6 @@ export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', e
           return join(texturesBasePath, tex)
         })
     )
-    // add all files from texturesCommonBasePath
-    // if (!isMinecraftNamespace) {
-    //   const commonBasePathFiles = await getFilesMapFromDir(texturesCommonBasePath)
-    //   for (const file of commonBasePathFiles) {
-    //     allInterestedPaths.add(file)
-    //   }
-    // }
     const allInterestedPathsPerDir = new Map<string, string[]>()
     for (const path of allInterestedPaths) {
       const dir = dirname(path)
@@ -306,17 +179,13 @@ export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', e
     } catch (err) { }
     // eslint-disable-next-line @typescript-eslint/no-loop-func
     const newTextures = Object.fromEntries(await Promise.all(allInterestedImages.map(async (image) => {
+      const imageRelative = image.replace(`${texturesBasePath}/`, '').replace(`${texturesCommonBasePath}/`, '')
+      const textureName = isMinecraftNamespace ? imageRelative : `${namespace}:${imageRelative}`
       try {
-        const imagePath = `${image}.png`
-        const contents = await fs.promises.readFile(imagePath, 'base64')
+        const contents = await fs.promises.readFile(`${image}.png`, 'base64')
         const img = await getLoadedImage(`data:image/png;base64,${contents}`)
-        const imageRelative = image.replace(`${texturesBasePath}/`, '').replace(`${texturesCommonBasePath}/`, '')
-        const textureName = isMinecraftNamespace ? imageRelative : `${namespace}:${imageRelative}`
-
         return [textureName, img]
       } catch (err) {
-        const imageRelative = image.replace(`${texturesBasePath}/`, '').replace(`${texturesCommonBasePath}/`, '')
-        const textureName = isMinecraftNamespace ? imageRelative : `${namespace}:${imageRelative}`
         currentErrors.push(`[${imageRelative}] ${err.message}`)
         return [textureName, undefined]
       }
@@ -329,6 +198,21 @@ export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', e
   }
 }
 
+/** textures of every pack in use, a higher pack replacing the same texture of a lower one */
+export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', existingTextures: string[], progressReporter?: ProgressReporter) => {
+  const basePaths = getActiveResourcepackBasePaths()
+  if (basePaths.length === 0) return
+  let tileSize: number | undefined
+  const textures = {} as Record<string, HTMLImageElement>
+  for (const basePath of basePaths) {
+    const layer = await getResourcepackTilesFromPack(basePath, type, existingTextures)
+    Object.assign(textures, layer.textures)
+    // one atlas for all packs: the largest tile, smaller textures are scaled up
+    if (layer.firstTextureSize) tileSize = Math.max(tileSize ?? 0, layer.firstTextureSize)
+  }
+  return { firstTextureSize: tileSize, textures }
+}
+
 const prepareBlockstatesAndModels = async (progressReporter: ProgressReporter) => {
   const resources = appViewer.resourcesManager.currentResources!
   resources.customBlockStates = {}
@@ -336,8 +220,8 @@ const prepareBlockstatesAndModels = async (progressReporter: ProgressReporter) =
   resources.customItemModelNames = {}
   const usedBlockTextures = new Set<string>()
   const usedItemTextures = new Set<string>()
-  const basePath = await getActiveResourcepackBasePath()
-  if (!basePath) return
+  const basePaths = getActiveResourcepackBasePaths()
+  if (basePaths.length === 0) return
   progressReporter.beginStage('read-resource-pack-blockstates-and-models', 'Reading resource pack blockstates and models')
 
   const readModelData = async (path: string, type: 'models' | 'blockstates', namespaceDir: string) => {
@@ -415,7 +299,7 @@ const prepareBlockstatesAndModels = async (progressReporter: ProgressReporter) =
     return customModelData
   }
 
-  const readData = async (namespaceDir: string) => {
+  const readData = async (basePath: string, namespaceDir: string) => {
     const blockstatesPath = `${basePath}/assets/${namespaceDir}/blockstates`
     const blockModelsPath = `${basePath}/assets/${namespaceDir}/models/block`
     const itemsPath = `${basePath}/assets/${namespaceDir}/items`
@@ -433,17 +317,17 @@ const prepareBlockstatesAndModels = async (progressReporter: ProgressReporter) =
     }
   }
 
-  try {
-    const assetsDirs = await fs.promises.readdir(join(basePath, 'assets'))
-    for (const assetsDir of assetsDirs) {
-      await readData(assetsDir)
+  // lowest pack first: a higher pack's blockstate or model replaces the lower one's
+  for (const basePath of basePaths) {
+    try {
+      const assetsDirs = await fs.promises.readdir(join(basePath, 'assets'))
+      for (const assetsDir of assetsDirs) {
+        await readData(basePath, assetsDir)
+      }
+    } catch (err) {
+      console.error(`Failed to read some of resource pack blockstates and models (${basePath})`, err)
+      currentErrors.push(`Failed to read blockstates/models of ${basePath}: ${err.message}`)
     }
-  } catch (err) {
-    console.error('Failed to read some of resource pack blockstates and models', err)
-    currentErrors.push('Failed to read blockstates/models')
-    resources.customBlockStates = undefined
-    resources.customModels = undefined
-    resources.customItemModelNames = {}
   }
   return {
     usedBlockTextures,
@@ -451,117 +335,18 @@ const prepareBlockstatesAndModels = async (progressReporter: ProgressReporter) =
   }
 }
 
-const downloadAndUseResourcePack = async (url: string, progressReporter: ProgressReporter): Promise<void> => {
-  progressReporter.beginStage('install-resource-pack', 'Installing server resource pack')
-  try {
-    resourcePackState.isServerInstalling = true
-    resourcePackState.isServerDownloading = true
-    progressReporter.beginStage('download-resource-pack', 'Downloading server resource pack')
-    console.log('Downloading server resource pack', url)
-    console.time('downloadServerResourcePack')
-    const response = await fetch(url).catch((err) => {
-      console.error(err)
-      if (err.message === 'Failed to fetch') {
-        err.message = `Check internet connection and ensure server on ${url} support CORS which is not required for the vanilla client, but is required for the web client.`
-      }
-      progressReporter.error('Failed to download resource pack: ' + err.message)
-    })
-    console.timeEnd('downloadServerResourcePack')
-    if (!response) return
-
-    const contentLength = response.headers.get('Content-Length')
-    const total = contentLength ? parseInt(contentLength, 10) : 0
-    let loaded = 0
-
-    reportResourcePackDownload(0, total)
-    const reader = response.body!.getReader()
-    const chunks: Uint8Array[] = []
-
-    // eslint-disable-next-line no-constant-condition
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-
-      chunks.push(value)
-      loaded += value.length
-      reportResourcePackDownload(loaded, total)
-
-      if (total) {
-        const progress = Math.round((loaded / total) * 100)
-        progressReporter.reportProgress('download-resource-pack', progress / 100)
-      }
-    }
-
-    resourcePackState.isServerDownloading = false
-    const resourcePackData = await new Blob(chunks).arrayBuffer()
-    progressReporter.endStage('install-resource-pack')
-    await installResourcepackPack(resourcePackData, progressReporter, undefined, undefined, true).catch((err) => {
-      console.error(err)
-      showNotification('Failed to install resource pack: ' + err.message)
-    })
-  } catch (err) {
-    console.error('Could not install resource pack', err)
-    progressReporter.error('Could not install resource pack: ' + err.message)
-  } finally {
-    progressReporter.endStage('download-resource-pack')
-    resourcePackState.isServerInstalling = false
-    resourcePackState.isServerDownloading = false
+/** the file at `relativePath` in the highest pack that has it */
+const findInPacks = async (relativePath: string) => {
+  for (const basePath of [...getActiveResourcepackBasePaths()].reverse()) {
+    const path = `${basePath}/assets/${relativePath}`
+    if (await existsAsync(path)) return path
   }
-}
-
-export const onAppLoad = () => {
-  customEvents.on('mineflayerBotCreated', () => {
-    // todo also handle resourcePack
-    const handleResourcePackRequest = async (packet) => {
-      const start = Date.now()
-      console.log('Received resource pack request', packet)
-      const promptMessagePacket = ('promptMessage' in packet && packet.promptMessage) ? packet.promptMessage : undefined
-      const promptMessageText = promptMessagePacket ? '' : 'Do you want to use server resource pack?'
-      // TODO!
-      const hash = 'hash' in packet ? packet.hash : '-'
-      const forced = 'forced' in packet ? packet.forced : false
-      const choice = options.serverResourcePacks === 'never'
-        ? false
-        : options.serverResourcePacks === 'always'
-          ? true
-          : await showOptionsModal(promptMessageText, ['Download & Install (recommended)', 'Pretend Installed (not recommended)'], {
-            cancel: !forced,
-            minecraftJsonMessage: promptMessagePacket,
-          })
-      if (Date.now() - start < 700) {
-        void new Promise(resolve => {
-          // wait for state protocol switch
-          setTimeout(resolve, 700)
-        }).then(() => {
-          if (choice === false || choice === 'Pretend Installed (not recommended)' || choice === 'Download & Install (recommended)' || choice) {
-            console.log('accepting resource pack')
-            bot.acceptResourcePack()
-          } else {
-            bot.denyResourcePack()
-          }
-        })
-      }
-      if (choice === true || choice === 'Download & Install (recommended)') {
-        await downloadAndUseResourcePack(packet.url, createFullScreenProgressReporter()).catch((err) => {
-          console.error(err)
-          showNotification('Failed to download resource pack: ' + err.message)
-        })
-      }
-    }
-    bot._client.on('resource_pack_send', handleResourcePackRequest)
-    bot._client.on('add_resource_pack' as any, handleResourcePackRequest)
-  })
-
-  subscribe(resourcePackState, () => {
-    if (!resourcePackState.resourcePackInstalled) return
-    void updateAllReplacableTextures()
-  })
+  return null
 }
 
 const updateAllReplacableTextures = async () => {
-  const basePath = await getActiveResourcepackBasePath()
   const setCustomCss = async (path: string | null, varName: string, repeat = 1) => {
-    if (path && await existsAsync(path)) {
+    if (path) {
       const contents = await fs.promises.readFile(path, 'base64')
       const dataUrl = `data:image/png;base64,${contents}`
       document.body.style.setProperty(varName, repeatArr(`url(${dataUrl})`, repeat).join(', '))
@@ -569,33 +354,30 @@ const updateAllReplacableTextures = async () => {
       document.body.style.setProperty(varName, '')
     }
   }
-  const setCustomPicture = async (key: string, path: string) => {
+  const setCustomPicture = async (key: string, path: string | null) => {
     let contents = resourcesContentOriginal[key]
-    if (await existsAsync(path)) {
+    if (path) {
       const file = await fs.promises.readFile(path, 'base64')
-      const dataUrl = `data:image/png;base64,${file}`
-      contents = dataUrl
+      contents = `data:image/png;base64,${file}`
     }
     appReplacableResources[key].content = contents
   }
   const vars = Object.entries(appReplacableResources).filter(([, x]) => x.cssVar)
   for (const [key, { cssVar, cssVarRepeat, resourcePackPath }] of vars) {
-    const resPath = `${basePath}/assets/${resourcePackPath}`
+    const path = await findInPacks(resourcePackPath)
     if (cssVar) {
-      await setCustomCss(resPath, cssVar, cssVarRepeat ?? 1)
+      await setCustomCss(path, cssVar, cssVarRepeat ?? 1)
     }
-    await setCustomPicture(key, resPath)
+    await setCustomPicture(key, path)
   }
 
-  // Apply resource-pack overrides for inventory GUI textures via the bundled config
+  // resource pack overrides of the inventory GUI textures
   inventoryBundledConfig.clearOverrides()
-  if (basePath) {
-    for (const texPath of allTexturePaths) {
-      const fsPath = `${basePath}/assets/minecraft/textures/${texPath}`
-      if (await existsAsync(fsPath)) {
-        const file = await fs.promises.readFile(fsPath, 'base64')
-        inventoryBundledConfig.setOverride(texPath, `data:image/png;base64,${file}`)
-      }
+  for (const texPath of allTexturePaths) {
+    const path = await findInPacks(`minecraft/textures/${texPath}`)
+    if (path) {
+      const file = await fs.promises.readFile(path, 'base64')
+      inventoryBundledConfig.setOverride(texPath, `data:image/png;base64,${file}`)
     }
   }
   inventoryBundledConfig.resetRenderedSlots()
@@ -603,7 +385,7 @@ const updateAllReplacableTextures = async () => {
 
 const repeatArr = (arr, i) => Array.from({ length: i }, () => arr)
 
-const updateTextures = async (progressReporter = createConsoleLogProgressReporter(), skipResourcesLoad = false) => {
+const updateTextures = async (progressReporter: ProgressReporter = createConsoleLogProgressReporter(), skipResourcesLoad = false) => {
   if (!appViewer.resourcesManager.currentResources) {
     appViewer.resourcesManager.resetResources()
   }
@@ -644,41 +426,14 @@ const updateTextures = async (progressReporter = createConsoleLogProgressReporte
       textures: armorData.textures
     }
   }
+  progressReporter.endStage('generate-atlas-texture-blocks')
 
   if (!skipResourcesLoad) {
     await appViewer.resourcesManager.updateAssetsData({ })
   }
 }
 
+/** rebuilds the textures from the packs in use (none: the base textures); `skipResourcesLoad` leaves the atlas rebuild to the caller */
 export const resourcepackReload = async (skipResourcesLoad = false) => {
   await updateTextures(undefined, skipResourcesLoad)
-}
-
-export const copyServerResourcePackToRegular = async (name = 'default') => {
-  // Check if server resource pack exists
-  if (!(await existsAsync('/resourcepack/pack.mcmeta'))) {
-    throw new Error('No server resource pack is currently installed')
-  }
-
-  // Get display name from server resource pack if available
-  let displayName
-  try {
-    displayName = await fs.promises.readFile('/resourcepack/name.txt', 'utf8')
-  } catch {
-    displayName = 'Server Resource Pack'
-  }
-
-  // Copy all files from server resource pack to regular location
-  const destPath = resourcepackPackBasePath + name
-  await mkdirRecursive(destPath)
-
-  const reporter = createFullScreenProgressReporter()
-  reporter.setMessage('Copying server resource pack to user location')
-  await copyFilesAsyncWithProgress('/resourcepack', destPath, true, ' (server -> user)')
-
-  // Complete the installation
-  await completeResourcepackPackInstall(displayName, name, false, reporter)
-  showNotification('Server resource pack copied to user location')
-
-  reporter.end()
 }

@@ -5,7 +5,8 @@
     "host": "nightland.pl",
     "port": 25565,
     "wsProxyUrl": "/ws",
-    "authMode": "offline"
+    "authMode": "offline",
+    "resourcePackProxyUrl": "/rp"
   },
   "sourceCodeUrl": "https://github.com/0zelot/minecraft-web-client",
   "skinTexturesProxy": "",

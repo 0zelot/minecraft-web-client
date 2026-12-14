@@ -59,12 +59,16 @@ const AppStatusProviderBase = () => {
   const currentState = useSnapshot(appStatusState)
   const loadingProgress = useSnapshot(loadingProgressState)
 
-  const isOpen = useIsModalActive('app-status')
+  const isOnTop = useIsModalActive('app-status')
+  const modalStack = useSnapshot(activeModalStack)
+  // a NightLand window over the loading screen (the server's resource pack question, a server dialog) keeps it visible underneath
+  const isOpen = isOnTop || (modalStack.at(-1)?.reactType.startsWith('nl-') === true && modalStack.some(modal => modal.reactType === 'app-status'))
 
   const { isError, lastStatus, status, descriptionHint, details, minecraftJsonMessage, showReconnect } = currentState
   // the step reporter's message (e.g. "Pobieranie danych gry") is more precise than the bar's stage label
   const progressStep = loadingProgress.active && status && status !== loadingProgress.label ? status : undefined
-  const stalledSeconds = useLoadingStall(`${loadingProgress.label}|${loadingProgress.detail}|${status}`, isOpen && !isError && loadingProgress.active)
+  // not while a window over it waits for the player
+  const stalledSeconds = useLoadingStall(`${loadingProgress.label}|${loadingProgress.detail}|${status}`, isOnTop && !isError && loadingProgress.active)
 
   useDidUpdateEffect(() => {
     // the world appears: a short zoom of the canvas

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the client's config.json from a base file and the MC_* / WS_* / AUTH_MODE environment variables.
+// Builds the client's config.json from a base file and the MC_* / WS_* / AUTH_MODE / RESOURCE_PACK_PROXY_URL environment variables.
 // Used at build time (rsbuild.config.ts) and when the nginx container starts (deploy/client/entrypoint.sh),
 // so one image serves any server: change .env and restart, no rebuild.
 //
@@ -12,6 +12,8 @@ const ENV_MAP = {
   MC_SERVER_PORT: ['port', Number],
   WS_PROXY_URL: ['wsProxyUrl', String],
   AUTH_MODE: ['authMode', String],
+  // the proxy's /rp endpoint, used when a pack host sends no CORS headers; "off": never
+  RESOURCE_PACK_PROXY_URL: ['resourcePackProxyUrl', value => (value === 'off' ? '' : value)],
 }
 
 const SUPPORTED_AUTH_MODES = ['offline']
@@ -32,6 +34,7 @@ export const applyEnvToConfig = (baseConfig, env) => {
   if (!Number.isInteger(server.port) || server.port < 1 || server.port > 65_535) problems.push(`MC_SERVER_PORT is not a port: ${server.port}`)
   if (!server.wsProxyUrl || !/^(wss?:\/\/|\/)/.test(server.wsProxyUrl)) problems.push(`WS_PROXY_URL must start with ws://, wss:// or /: ${server.wsProxyUrl}`)
   if (!SUPPORTED_AUTH_MODES.includes(server.authMode)) problems.push(`AUTH_MODE must be one of ${SUPPORTED_AUTH_MODES.join(', ')}: ${server.authMode}`)
+  if (server.resourcePackProxyUrl && !/^(https?:\/\/|\/)/.test(server.resourcePackProxyUrl)) problems.push(`RESOURCE_PACK_PROXY_URL must start with https://, http:// or / (or be "off"): ${server.resourcePackProxyUrl}`)
   if (problems.length) throw new Error(`Invalid client configuration:\n- ${problems.join('\n- ')}`)
   return config
 }

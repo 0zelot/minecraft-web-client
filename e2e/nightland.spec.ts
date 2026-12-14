@@ -36,19 +36,19 @@ test('start screen: Polish UI, links, disclaimer, nothing loaded from other host
   expect([...hosts]).toEqual([new URL(page.url()).host])
 })
 
-/** the disclaimer must be readable: on top (not under the backdrop) and in a light color */
+/** the disclaimer must be readable: on top (not under a backdrop or a window over the screen) and in a light color. A window over a screen
+ * (the resource pack question) has its own footer, so at least one copy must pass */
 const expectDisclaimerReadable = async (page: import('@playwright/test').Page) => {
-  const disclaimer = page.getByText(DISCLAIMER)
-  await expect(disclaimer).toBeVisible()
-  const onTop = await disclaimer.evaluate(element => {
+  const disclaimers = page.getByText(DISCLAIMER)
+  await expect(disclaimers.first()).toBeVisible()
+  const readable = await disclaimers.evaluateAll(elements => elements.some(element => {
     const box = element.getBoundingClientRect()
     const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
-    return hit === element || element.contains(hit)
-  })
-  expect(onTop).toBe(true)
-  const color = await disclaimer.evaluate(element => getComputedStyle(element).color)
-  const [r, g, b] = color.match(/\d+/g)!.map(Number)
-  expect((r + g + b) / 3).toBeGreaterThan(120)
+    const onTop = hit === element || element.contains(hit)
+    const [r, g, b] = getComputedStyle(element).color.match(/\d+/g)!.map(Number)
+    return onTop && (r + g + b) / 3 > 120
+  }))
+  expect(readable).toBe(true)
 }
 
 test('nickname validation messages', async ({ page }) => {
@@ -95,4 +95,81 @@ test('reconnect joins again with the same nick', async ({ page }) => {
   // a reload, then the second attempt ends with the same kick
   await expect(page.getByTestId('server-message')).toHaveText(KICK_REASON, { timeout: 60_000 })
   await expect(page.getByText('Nick: Nocny_Tester')).toBeVisible()
+})
+
+// Server resource packs: nicks starting with Pack_ make the stand-in server send its test pack (scripts/nightland/testResourcePacks.mjs)
+// and kick with the answers it got, e.g. "Paczka zasobów: accepted → downloaded → successfully_loaded · pobrań: 1".
+const PACK_LOADED = (downloads: number) => `Paczka zasobów: accepted → downloaded → successfully_loaded · pobrań: ${downloads}`
+const REQUIRED_PACK_KICK = 'Musisz zaakceptować paczkę zasobów serwera, żeby grać na NightLand.'
+
+const join = async (page: import('@playwright/test').Page, nick: string) => {
+  await page.goto('/')
+  await page.getByLabel('Twój nick').fill(nick)
+  await page.getByRole('button', { name: 'Graj' }).click()
+}
+
+/** the test pack paints stone magenta: is its texture what the renderer uses now? */
+const packTextureApplied = async (page: import('@playwright/test').Page) => page.evaluate(() => {
+  const texture = (globalThis as any).appViewer?.resourcesManager?.currentResources?.customTextures?.blocks?.textures?.stone as HTMLImageElement | undefined
+  if (!texture) return false
+  const canvas = document.createElement('canvas')
+  canvas.width = texture.width
+  canvas.height = texture.height
+  const context = canvas.getContext('2d')!
+  context.drawImage(texture, 0, 0)
+  return [...context.getImageData(0, 0, 1, 1).data].join(',') === '255,0,255,255'
+})
+
+test('resource pack in the configuration phase: the question with the server text, download, SHA-1, answers; cached for the next join', async ({ page }) => {
+  await join(page, 'Pack_Config1')
+  const prompt = page.getByTestId('resource-pack-prompt')
+  await expect(prompt).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByTestId('resource-pack-server-message')).toHaveText('Paczka NightLand: nowe tekstury')
+  await expect(page.getByTestId('resource-pack-required')).toBeVisible()
+  await expect(prompt.getByText(/^Źródło: 127\.0\.0\.1:\d+$/)).toBeVisible()
+  // the loading screen stays under the question, Escape does not drop it (the server waits for the answer)
+  await expect(page.getByRole('status')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(prompt).toBeVisible()
+  await expectDisclaimerReadable(page)
+
+  await prompt.getByRole('button', { name: 'Pobierz i użyj' }).click()
+  await expect(page.getByTestId('server-message')).toHaveText(PACK_LOADED(1), { timeout: 60_000 })
+  expect(await packTextureApplied(page)).toBe(true)
+
+  // the answer is remembered and the pack comes from IndexedDB: no question (the server would wait for it), no second download
+  await Promise.all([page.waitForEvent('framenavigated'), page.getByRole('button', { name: 'Połącz ponownie' }).click()])
+  await expect(page.getByTestId('server-message')).toHaveText(PACK_LOADED(1), { timeout: 60_000 })
+  expect(await packTextureApplied(page)).toBe(true)
+})
+
+test('resource pack from a host without CORS headers is downloaded through the proxy (/rp)', async ({ page }) => {
+  const proxied: string[] = []
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === '/rp') proxied.push(request.url())
+  })
+  await join(page, 'Pack_NoCors1')
+  await page.getByTestId('resource-pack-prompt').getByRole('button', { name: 'Pobierz i użyj' }).click({ timeout: 60_000 })
+  // two requests reach the pack host: the browser's own (its answer has no CORS headers, so the page may not read it) and the proxy's
+  await expect(page.getByTestId('server-message')).toHaveText(PACK_LOADED(2), { timeout: 60_000 })
+  expect(proxied).toHaveLength(1)
+  expect(new URL(proxied[0]!).searchParams.get('url')).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/nocors\/pack\.zip\?player=Pack_NoCors1$/)
+  expect(await packTextureApplied(page)).toBe(true)
+})
+
+test('resource pack with a wrong SHA-1 is failed_download, not used, and the reason is on the disconnect screen', async ({ page }) => {
+  await join(page, 'Pack_BadHash1')
+  await page.getByTestId('resource-pack-prompt').getByRole('button', { name: 'Pobierz i użyj' }).click({ timeout: 60_000 })
+  await expect(page.getByTestId('server-message')).toHaveText('Paczka zasobów: accepted → failed_download · pobrań: 1', { timeout: 60_000 })
+  await expect(page.getByText(/^Nie udało się pobrać paczki zasobów serwera: Suma kontrolna SHA-1 pobranej paczki nie zgadza się/)).toBeVisible()
+  expect(await packTextureApplied(page)).toBe(false)
+})
+
+test('declining a required resource pack: the server kick reason is what the player sees', async ({ page }) => {
+  await join(page, 'Pack_Required1')
+  const prompt = page.getByTestId('resource-pack-prompt')
+  await expect(prompt.getByTestId('resource-pack-required')).toBeVisible({ timeout: 60_000 })
+  await prompt.getByRole('button', { name: 'Odrzuć i rozłącz' }).click()
+  await expect(page.getByTestId('server-message')).toHaveText(REQUIRED_PACK_KICK, { timeout: 30_000 })
+  await expect(page.getByRole('button', { name: 'Połącz ponownie' })).toBeVisible()
 })

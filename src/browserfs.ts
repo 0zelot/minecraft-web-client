@@ -6,12 +6,9 @@ import { configure, promises as zenFsPromises, umount } from '@zenfs/core'
 import { Zip } from '@zenfs/archives'
 import { options, resetOptions } from './optionsStorage'
 
-import { installResourcepackPack, updateTexturePackInstalledState } from './resourcePack'
 import { miscUiState } from './globalState'
 import { setLoadingScreenStatus } from './appStatus'
-import { createFullScreenProgressReporter } from './core/progressReporter'
 import { showNotification } from './react/NotificationProvider'
-import { showOptionsModal } from './react/SelectOption'
 import { resetAppStorage } from './react/appStorageProvider'
 
 browserfs.install(window)
@@ -22,8 +19,8 @@ const defaultMountablePoints = {
 const fallbackMountablePoints = {
   '/temp': { fs: 'InMemory' }
 }
-// paths served by ZenFS (the newer fs, issue #113) instead of BrowserFS. /resourcepack is a read-only mount of the server resource pack zip (see mountServerResourcePack),
-// so the pack is never copied file by file
+// paths served by ZenFS (the newer fs, issue #113) instead of BrowserFS. Under /resourcepack each server resource pack zip is mounted
+// read-only (see mountServerResourcePack), so a pack is never copied file by file
 const newFsMounts = [
   '/resourcepack'
 ]
@@ -45,7 +42,6 @@ browserfs.configure({
     })
     return
   }
-  await updateTexturePackInstalledState()
   miscUiState.fsReady = true
 })
 
@@ -281,19 +277,20 @@ export const copyFilesAsync = async (pathSrc: string, pathDest: string, fileCopi
   }))
 }
 
-/** Mounts a resource pack zip read-only at /resourcepack (ZenFS), replacing the previous one. Nothing is extracted or copied. */
-export const mountServerResourcePack = async (file: ArrayBuffer) => {
-  unmountServerResourcePack()
+/** Mounts a resource pack zip read-only at `path` (under /resourcepack, ZenFS), replacing what was there. Nothing is extracted or copied. */
+export const mountServerResourcePack = async (path: string, file: ArrayBuffer) => {
+  if (!path.startsWith('/resourcepack/')) throw new Error(`resource packs are mounted under /resourcepack/, not ${path}`)
+  unmountServerResourcePack(path)
   await configure({
     mounts: {
-      '/resourcepack': { backend: Zip, data: file },
+      [path]: { backend: Zip, data: file },
     },
   })
 }
 
-export const unmountServerResourcePack = () => {
+export const unmountServerResourcePack = (path: string) => {
   try {
-    umount('/resourcepack')
+    umount(path)
   } catch {
     // not mounted
   }
@@ -305,35 +302,6 @@ export const resetLocalStorage = () => {
 }
 
 window.resetLocalStorage = resetLocalStorage
-
-export const openFilePicker = (specificCase: 'resourcepack' = 'resourcepack') => {
-  // create and show input picker
-  let picker: HTMLInputElement = document.body.querySelector('input#file-zip-picker')!
-  if (!picker) {
-    picker = document.createElement('input')
-    picker.type = 'file'
-    picker.accept = '.zip'
-
-    picker.addEventListener('change', () => {
-      const file = picker.files?.[0]
-      picker.value = ''
-      if (!file) return
-      void (async () => {
-        if (!file.name.endsWith('.zip')) {
-          const choice = await showOptionsModal(`${file.name.slice(-20)} nie wygląda na plik .zip. Obsługiwane są tylko paczki zasobów w formacie .zip.`, ['Zainstaluj mimo to'])
-          if (!choice) return
-        }
-        await installResourcepackPack(file, createFullScreenProgressReporter())
-      })().catch((err) => {
-        setLoadingScreenStatus(err.message, true)
-      })
-    })
-    picker.hidden = true
-    document.body.appendChild(picker)
-  }
-
-  picker.click()
-}
 
 export const resetStateAfterDisconnect = () => {
   miscUiState.gameLoaded = false

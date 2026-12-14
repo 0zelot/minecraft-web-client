@@ -21,10 +21,9 @@ import { showOptionsModal } from './react/SelectOption'
 import widgets from './react/widgets'
 import { getItemFromBlock } from './chatUtils'
 import { gamepadUiCursorState } from './react/GamepadUiCursor'
-import { completeResourcepackPackInstall, copyServerResourcePackToRegular, resourcePackState } from './resourcePack'
+import { resourcepackReload, resourcePackState } from './resourcePack'
 import { showNotification } from './react/NotificationProvider'
 import { onCameraMove, onControInit } from './cameraRotationControls'
-import { createNotificationProgressReporter } from './core/progressReporter'
 import { appStorage } from './react/appStorageProvider'
 import { tabListState } from './react/PlayerListOverlayProvider'
 import { type ActionType, type ActionHoldConfig, type CustomAction } from './appConfig'
@@ -852,10 +851,9 @@ export const f3Keybinds: Array<{
   {
     key: 'KeyT',
     async action () {
-      // TODO!
-      if (resourcePackState.resourcePackInstalled || gameAdditionalState.usingServerResourcePack) {
-        showNotification('Reloading textures...')
-        await completeResourcepackPackInstall('default', 'default', gameAdditionalState.usingServerResourcePack, createNotificationProgressReporter())
+      if (resourcePackState.serverPacks > 0) {
+        showNotification('Przeładowywanie tekstur...')
+        await resourcepackReload()
       }
     },
     mobileTitle: 'Reload Textures'
@@ -900,13 +898,6 @@ export const f3Keybinds: Array<{
     mobileTitle: 'Show Player & Ping Details',
     enabled: () => !!bot.player
   },
-  {
-    action () {
-      void copyServerResourcePackToRegular()
-    },
-    mobileTitle: 'Copy Server Resource Pack',
-    enabled: () => !!gameAdditionalState.usingServerResourcePack
-  }
 ]
 
 export const reloadChunksAction = () => {

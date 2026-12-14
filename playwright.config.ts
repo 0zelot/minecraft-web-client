@@ -39,7 +39,16 @@ export default defineConfig({
       {
         command: 'node proxy/src/index.js',
         url: 'http://127.0.0.1:8080/healthz',
-        env: { MC_SERVER_HOST: 'nightland.pl', MC_SERVER_PORT: '25565', MC_BACKEND_HOST: '127.0.0.1', MC_BACKEND_PORT: '25566', CONN_RATE_PER_MIN: '100' },
+        env: {
+          MC_SERVER_HOST: 'nightland.pl',
+          MC_SERVER_PORT: '25565',
+          MC_BACKEND_HOST: '127.0.0.1',
+          MC_BACKEND_PORT: '25566',
+          CONN_RATE_PER_MIN: '100',
+          // the stand-in server's resource packs are on http://127.0.0.1:<port>: /rp may download them (a host without CORS)
+          RESOURCE_PACK_ALLOWED_HOSTS: '127.0.0.1',
+          RESOURCE_PACK_ALLOW_HTTP: 'true',
+        },
         reuseExistingServer: !process.env.CI,
         timeout: 30_000,
       },
