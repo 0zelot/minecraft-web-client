@@ -1,7 +1,7 @@
 // Server dialogs for the stand-in game server (testGameServer.mjs), picked by the player's nick like the resource pack scenarios.
 // The server reports what the client sent back in its kick message, so the e2e tests read it on the disconnect screen:
-//   "Dialog: nightland:login {"version":1,"password":"tajne123","remember":1}"   (custom_click_action)
-//   "Polecenie: kup skyblock 20 Gracz"                                           (a command from a dialog)
+//   "Dialog: nightland:login {"version":1,"password":"secret123","remember":1}"   (custom_click_action)
+//   "Command: kup skyblock 20 Gracz"                                             (a command from a dialog)
 import nbt from 'prismarine-nbt'
 
 /**
@@ -111,7 +111,7 @@ export const runDialogScenario = (client, log = () => {}) => {
       payload = JSON.stringify(decodePayload(packet.payload))
     } catch (err) {
       // what a real server does with a payload it cannot read: disconnects
-      end(`Nieczytelny payload ${packet.id}: ${err.message}`)
+      end(`Unreadable payload ${packet.id}: ${err.message}`)
       return
     }
     if (packet.id === 'nightland:login' && heldFinish) {
@@ -126,7 +126,7 @@ export const runDialogScenario = (client, log = () => {}) => {
     end(`Dialog: ${packet.id}${payload === 'null' ? '' : ` ${payload}`}`)
   })
   for (const commandPacket of ['chat_command', 'chat_command_signed']) {
-    client.on(commandPacket, packet => end(`Polecenie: ${packet.command}`))
+    client.on(commandPacket, packet => end(`Command: ${packet.command}`))
   }
 
   let heldFinish = null

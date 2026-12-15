@@ -1,7 +1,7 @@
 // Server resource packs for the stand-in game server (testGameServer.mjs): a tiny real pack (pack.mcmeta + a 16×16 stone
 // texture), an HTTP server that serves it with and without CORS headers, and the scenarios the e2e tests pick by the player's nick.
 // The server reports what the client answered in its kick message, e.g.
-//   "Paczka zasobów: accepted → downloaded → successfully_loaded · pobrań: 1"
+//   "Resource pack: accepted → downloaded → successfully_loaded · downloads: 1"
 import http from 'node:http'
 import zlib from 'node:zlib'
 import crypto from 'node:crypto'
@@ -116,7 +116,7 @@ export const runPackScenario = (client, packServer, log = () => {}) => {
       promptMessage: scenario.prompt ? nbt.comp({ text: nbt.string(scenario.prompt), color: nbt.string('gold') }) : undefined,
     })
   }
-  const summary = () => `Paczka zasobów: ${statuses.join(' → ')} · pobrań: ${packServer.downloadsOf(scenario.route, client.username)}`
+  const summary = () => `Resource pack: ${statuses.join(' → ')} · downloads: ${packServer.downloadsOf(scenario.route, client.username)}`
 
   client.on('resource_pack_receive', packet => {
     const name = PACK_STATUS_NAMES[packet.result] ?? String(packet.result)

@@ -119,8 +119,8 @@ const add = (uuid: string, url: string, hash = '', forced = false, promptMessage
 describe('server pack manager', () => {
   it('asks, then reports accepted → downloaded → successfully_loaded, remembering the answer', async () => {
     const h = createHarness({ files })
-    h.manager.onAdd(add(UUID_A, URL_A, sha1('pack a'), false, { text: 'Paczka NightLand' }))
-    expect(h.prompts).toEqual([{ packs: [{ uuid: UUID_A, url: URL_A }], required: false, message: { text: 'Paczka NightLand' } }])
+    h.manager.onAdd(add(UUID_A, URL_A, sha1('pack a'), false, { text: 'NightLand pack' }))
+    expect(h.prompts).toEqual([{ packs: [{ uuid: UUID_A, url: URL_A }], required: false, message: { text: 'NightLand pack' } }])
     expect(h.sent).toEqual([])
     await h.answer('accept')
     await h.settle()

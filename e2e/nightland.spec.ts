@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // Runs against the built client (pnpm build) with the stand-in game server and our proxy, see playwright.config.ts.
 // The stand-in server kicks every player right after login with this reason (scripts/nightland/testGameServer.mjs):
-const KICK_REASON = 'NightLand test: logowanie przez proxy działa'
+const KICK_REASON = 'NightLand test: joining through the proxy works'
 const DISCLAIMER = 'NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.'
 
 test.beforeEach(async ({ page }) => {
@@ -124,8 +124,8 @@ test('reconnect joins again with the same nick', async ({ page }) => {
 })
 
 // Server resource packs: nicks starting with Pack_ make the stand-in server send its test pack (scripts/nightland/testResourcePacks.mjs)
-// and kick with the answers it got, e.g. "Paczka zasobów: accepted → downloaded → successfully_loaded · pobrań: 1".
-const PACK_LOADED = (downloads: number) => `Paczka zasobów: accepted → downloaded → successfully_loaded · pobrań: ${downloads}`
+// and kick with the answers it got, e.g. "Resource pack: accepted → downloaded → successfully_loaded · downloads: 1".
+const PACK_LOADED = (downloads: number) => `Resource pack: accepted → downloaded → successfully_loaded · downloads: ${downloads}`
 const REQUIRED_PACK_KICK = 'Musisz zaakceptować paczkę zasobów serwera, żeby grać na NightLand.'
 
 const join = async (page: import('@playwright/test').Page, nick: string) => {
@@ -186,7 +186,7 @@ test('resource pack from a host without CORS headers is downloaded through the p
 test('resource pack with a wrong SHA-1 is failed_download, not used, and the reason is on the disconnect screen', async ({ page }) => {
   await join(page, 'Pack_BadHash1')
   await page.getByTestId('resource-pack-prompt').getByRole('button', { name: 'Pobierz i użyj' }).click({ timeout: 60_000 })
-  await expect(page.getByTestId('server-message')).toHaveText('Paczka zasobów: accepted → failed_download · pobrań: 1', { timeout: 60_000 })
+  await expect(page.getByTestId('server-message')).toHaveText('Resource pack: accepted → failed_download · downloads: 1', { timeout: 60_000 })
   await expect(page.getByText(/^Nie udało się pobrać paczki zasobów serwera: Suma kontrolna SHA-1 pobranej paczki nie zgadza się/)).toBeVisible()
   expect(await packTextureApplied(page)).toBe(false)
 })
@@ -207,7 +207,7 @@ test('texts the server sends by key are Polish, and a key the client does not kn
 })
 
 // Server dialogs: nicks starting with Dialog_ make the stand-in server show its test dialogs (scripts/nightland/testDialogs.mjs) and kick
-// with what the client sent back: "Dialog: <id> <payload as JSON>" for custom_click_action, "Polecenie: <command>" for a command.
+// with what the client sent back: "Dialog: <id> <payload as JSON>" for custom_click_action, "Command: <command>" for a command.
 
 test('dialog in the configuration phase (login plugin): over the loading screen, Escape does not close it, dynamic/custom payload, waiting', async ({ page }) => {
   await join(page, 'Dialog_Login1')
@@ -225,12 +225,12 @@ test('dialog in the configuration phase (login plugin): over the loading screen,
   await expect(password).toBeFocused()
   await password.fill('x'.repeat(40))
   await expect(password).toHaveValue('x'.repeat(32)) // max_length
-  await password.fill('tajne123')
+  await password.fill('secret123')
   await expect(dialog.getByLabel('Zapamiętaj mnie')).toBeChecked()
   await dialog.getByRole('button', { name: 'Zaloguj' }).click()
   // after_action: wait_for_response
   await expect(page.getByTestId('dialog-waiting')).toBeVisible()
-  await expect(page.getByTestId('server-message')).toHaveText('Dialog: nightland:login {"version":1,"password":"tajne123","remember":1}', { timeout: 30_000 })
+  await expect(page.getByTestId('server-message')).toHaveText('Dialog: nightland:login {"version":1,"password":"secret123","remember":1}', { timeout: 30_000 })
   await expect(dialog).toHaveCount(0)
 })
 
@@ -247,7 +247,7 @@ test('dialog in play by registry index: inputs into dynamic/run_command', async 
   await expect(dialog.getByText('Ile: 20')).toBeVisible()
   await dialog.getByLabel('Tryb').selectOption('skyblock')
   await dialog.getByRole('button', { name: 'Kup' }).click()
-  await expect(page.getByTestId('server-message')).toHaveText('Polecenie: kup skyblock 20 Gracz', { timeout: 30_000 })
+  await expect(page.getByTestId('server-message')).toHaveText('Command: kup skyblock 20 Gracz', { timeout: 30_000 })
 })
 
 test('dialog show_dialog by id: item body, then Escape runs the notice action', async ({ page }) => {

@@ -16,7 +16,7 @@ import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
 import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
 import { dialogCustomPackets, runDialogScenario } from './testDialogs.mjs'
 
-export const DEFAULT_KICK_REASON = 'NightLand test: logowanie przez proxy działa'
+export const DEFAULT_KICK_REASON = 'NightLand test: joining through the proxy works'
 
 /** Kick reason for Text_ nicks: a key the client has a Polish text for, with a key it does not know as the argument */
 export const TEXT_KICK_REASON = {

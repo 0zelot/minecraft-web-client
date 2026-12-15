@@ -5,7 +5,7 @@ const readInt = (env, name, fallback, { min = 0, max = Number.MAX_SAFE_INTEGER }
   if (raw === undefined || raw === '') return fallback
   const value = Number(raw)
   if (!Number.isInteger(value) || value < min || value > max) {
-    throw new Error(`${name} musi być liczbą całkowitą z zakresu ${min}–${max}, jest: ${raw}`)
+    throw new Error(`${name} must be an integer from ${min} to ${max}, got: ${raw}`)
   }
   return value
 }
@@ -18,9 +18,9 @@ const readList = (env, name) => (env[name] ?? '')
 const readBool = (env, name, fallback) => {
   const raw = env[name]
   if (raw === undefined || raw === '') return fallback
-  if (/^(1|true|yes|tak)$/i.test(raw)) return true
-  if (/^(0|false|no|nie)$/i.test(raw)) return false
-  throw new Error(`${name} musi być true albo false, jest: ${raw}`)
+  if (/^(1|true|yes)$/i.test(raw)) return true
+  if (/^(0|false|no)$/i.test(raw)) return false
+  throw new Error(`${name} must be true or false, got: ${raw}`)
 }
 
 /**
@@ -30,7 +30,7 @@ const readBool = (env, name, fallback) => {
 /** @param {Record<string, string | undefined>} env */
 export const loadConfig = (env = process.env) => {
   const serverHost = env.MC_SERVER_HOST?.trim()
-  if (!serverHost) throw new Error('MC_SERVER_HOST nie jest ustawione')
+  if (!serverHost) throw new Error('MC_SERVER_HOST is not set')
   const serverPort = readInt(env, 'MC_SERVER_PORT', 25_565, { min: 1, max: 65_535 })
 
   // The one address the proxy dials. By default the same as MC_SERVER_HOST:MC_SERVER_PORT, which the client also writes into the
@@ -40,10 +40,10 @@ export const loadConfig = (env = process.env) => {
   const targetPort = readInt(env, 'MC_BACKEND_PORT', serverPort, { min: 1, max: 65_535 })
 
   const proxyProtocol = (env.PROXY_PROTOCOL?.trim() || 'v2').toLowerCase()
-  if (!['v1', 'v2', 'none'].includes(proxyProtocol)) throw new Error(`PROXY_PROTOCOL musi być v2, v1 albo none, jest: ${proxyProtocol}`)
+  if (!['v1', 'v2', 'none'].includes(proxyProtocol)) throw new Error(`PROXY_PROTOCOL must be v2, v1 or none, got: ${proxyProtocol}`)
 
   const wsPath = env.WS_PATH?.trim() || '/ws'
-  if (!wsPath.startsWith('/')) throw new Error(`WS_PATH musi zaczynać się od /, jest: ${wsPath}`)
+  if (!wsPath.startsWith('/')) throw new Error(`WS_PATH must start with /, got: ${wsPath}`)
 
   return {
     listenHost: env.LISTEN_HOST?.trim() || '127.0.0.1',

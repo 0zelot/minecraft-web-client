@@ -556,7 +556,7 @@ document.body.addEventListener('touchstart', (e) => {
 }, { passive: false })
 // #endregion
 
-// immediate game enter actions: reconnect after the "Połącz ponownie" button reloaded the page
+// immediate game enter actions: reconnect after the reconnect button reloaded the page
 const maybeEnterGame = () => {
   const waitForConfigLoad = (fn: () => void) => {
     let unsubscribe: () => void | undefined

@@ -6,15 +6,15 @@ let config
 try {
   config = loadConfig(process.env)
 } catch (err) {
-  console.error(`Błędna konfiguracja proxy: ${/** @type {Error} */ (err).message}`)
+  console.error(`Invalid proxy configuration: ${/** @type {Error} */ (err).message}`)
   process.exit(1)
 }
 
 if (config.proxyProtocol === 'none') {
-  console.warn('UWAGA: PROXY_PROTOCOL=none, serwer gry zobaczy adres proxy zamiast adresu gracza. Tylko do testów.')
+  console.warn('WARNING: PROXY_PROTOCOL=none, the game server sees the address of the proxy instead of the player. For tests only.')
 }
 if (config.allowLoopbackWithoutRealIp) {
-  console.warn('UWAGA: ALLOW_LOOPBACK_WITHOUT_REAL_IP=true, połączenia z localhost bez X-Real-IP są przyjmowane jako 127.0.0.1. Tylko do pracy lokalnej.')
+  console.warn('WARNING: ALLOW_LOOPBACK_WITHOUT_REAL_IP=true, connections from localhost without X-Real-IP are accepted as 127.0.0.1. For local development only.')
 }
 
 const proxy = createProxyServer(config)

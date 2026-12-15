@@ -6,7 +6,7 @@ import fs from 'fs'
 
 const physicsUtilSrcRoot = path.join(__dirname, 'node_modules/@nxg-org/mineflayer-physics-util/src')
 
-/** packages that ship the game's images: they are swapped for the open ones of assets/open while bundling (docs/zasoby.md) */
+/** packages that ship the game's images: they are swapped for the open ones of assets/open while bundling (docs/assets.md) */
 const GAME_ASSET_PACKAGES = ['mc-assets', 'minecraft-renderer', 'minecraft-inventory']
     .map(name => fs.realpathSync(path.dirname(require.resolve(`${name}/package.json`))))
 

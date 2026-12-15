@@ -45,15 +45,15 @@ describe('dialog types', () => {
   it('confirmation: yes / no buttons with actions', () => {
     const confirmation = dialog({
       type: 'confirmation',
-      title: { text: 'Na pewno?', color: 'red' },
-      yes: { label: 'Tak', action: { type: 'run_command', command: '/spawn' } },
-      no: { label: 'Nie', width: 100 },
+      title: { text: 'Sure?', color: 'red' },
+      yes: { label: 'Yes', action: { type: 'run_command', command: '/spawn' } },
+      no: { label: 'No', width: 100 },
     })
     expect(confirmation.type).toBe('confirmation')
     if (confirmation.type !== 'confirmation') return
-    expect(confirmation.title).toEqual({ text: 'Na pewno?', color: 'red' })
+    expect(confirmation.title).toEqual({ text: 'Sure?', color: 'red' })
     expect(confirmation.yes.action).toEqual({ type: 'run_command', command: '/spawn' })
-    expect(confirmation.no).toEqual({ label: 'Nie', width: 100, tooltip: undefined, action: undefined })
+    expect(confirmation.no).toEqual({ label: 'No', width: 100, tooltip: undefined, action: undefined })
   })
 
   it('multi_action: buttons, columns, exit action; needs at least one action', () => {
@@ -61,10 +61,10 @@ describe('dialog types', () => {
       type: 'multi_action',
       title: 'Menu',
       columns: 3,
-      actions: [{ label: 'A', tooltip: 'pierwszy' }, { label: 'B', action: { type: 'copy_to_clipboard', value: 'x' } }],
-      exit_action: { label: 'Wyjdź' },
+      actions: [{ label: 'A', tooltip: 'first' }, { label: 'B', action: { type: 'copy_to_clipboard', value: 'x' } }],
+      exit_action: { label: 'Leave' },
     })
-    expect(multi).toMatchObject({ type: 'multi_action', columns: 3, actions: [{ label: 'A', tooltip: 'pierwszy' }, { label: 'B' }], exitAction: { label: 'Wyjdź' } })
+    expect(multi).toMatchObject({ type: 'multi_action', columns: 3, actions: [{ label: 'A', tooltip: 'first' }, { label: 'B' }], exitAction: { label: 'Leave' } })
     expect(formatError({ type: 'multi_action', title: 'x', actions: [] })).toContain('no actions')
   })
 
@@ -93,7 +93,7 @@ describe('dialog types', () => {
 
 describe('dialog body', () => {
   it('plain_message: one element or a list', () => {
-    expect(dialog({ type: 'notice', title: 't', body: { type: 'plain_message', contents: 'Cześć' } }).body).toEqual([{ type: 'plain_message', contents: 'Cześć', width: 200 }])
+    expect(dialog({ type: 'notice', title: 't', body: { type: 'plain_message', contents: 'Hello' } }).body).toEqual([{ type: 'plain_message', contents: 'Hello', width: 200 }])
     expect(dialog({ type: 'notice', title: 't', body: [{ type: 'plain_message', contents: ['a', { text: 'b', bold: true }], width: 300 }] }).body)
       .toEqual([{ type: 'plain_message', contents: ['a', { text: 'b', bold: 1 }], width: 300 }]) // JSON booleans are bytes in NBT
   })
@@ -128,9 +128,9 @@ describe('dialog inputs', () => {
   })
 
   it('boolean: initial and texts for templates', () => {
-    const { inputs } = dialog({ type: 'notice', title: 't', inputs: [{ type: 'boolean', key: 'zgoda', label: 'Zgoda', initial: true, on_true: 'tak', on_false: 'nie' }, { type: 'boolean', key: 'b', label: 'B' }] })
+    const { inputs } = dialog({ type: 'notice', title: 't', inputs: [{ type: 'boolean', key: 'consent', label: 'Consent', initial: true, on_true: 'yes', on_false: 'no' }, { type: 'boolean', key: 'b', label: 'B' }] })
     expect(inputs).toEqual([
-      { type: 'boolean', key: 'zgoda', label: 'Zgoda', initial: true, onTrue: 'tak', onFalse: 'nie' },
+      { type: 'boolean', key: 'consent', label: 'Consent', initial: true, onTrue: 'yes', onFalse: 'no' },
       { type: 'boolean', key: 'b', label: 'B', initial: false, onTrue: 'true', onFalse: 'false' },
     ])
   })
@@ -143,9 +143,9 @@ describe('dialog inputs', () => {
   })
 
   it('number_range: initial in the middle by default, step above 0, initial inside the range', () => {
-    const { inputs } = dialog({ type: 'notice', title: 't', inputs: [{ type: 'number_range', key: 'ile', label: 'Ile', start: 0, end: 10 }, { type: 'number_range', key: 'k', label: 'K', start: 1, end: 64, step: 1, initial: 16, label_format: 'nl.count' }] })
+    const { inputs } = dialog({ type: 'notice', title: 't', inputs: [{ type: 'number_range', key: 'amount', label: 'Amount', start: 0, end: 10 }, { type: 'number_range', key: 'k', label: 'K', start: 1, end: 64, step: 1, initial: 16, label_format: 'nl.count' }] })
     expect(inputs).toEqual([
-      { type: 'number_range', key: 'ile', label: 'Ile', labelFormat: 'options.generic_value', width: 200, start: 0, end: 10, step: undefined, initial: 5 },
+      { type: 'number_range', key: 'amount', label: 'Amount', labelFormat: 'options.generic_value', width: 200, start: 0, end: 10, step: undefined, initial: 5 },
       { type: 'number_range', key: 'k', label: 'K', labelFormat: 'nl.count', width: 200, start: 1, end: 64, step: 1, initial: 16 },
     ])
     expect(formatError({ type: 'notice', title: 't', inputs: [{ type: 'number_range', key: 'a', label: 'a', start: 0, end: 1, step: 0 }] })).toContain('must be above 0')
@@ -159,13 +159,13 @@ describe('dialog inputs', () => {
 })
 
 describe('custom_click_action payload (VarInt length + nameless tag, as the server reads it)', () => {
-  const payload = jsonToNbt({ haslo: 'tajne', zapamietaj: true })
+  const payload = jsonToNbt({ password: 'secret', remember: true })
 
   it('encodes a nameless tag, TAG_End for none', () => {
     expect(encodeAnonymousTag(null)).toEqual(Buffer.from([0]))
     const encoded = encodeAnonymousTag({ type: 'string', value: 'ab' })
     expect([...encoded]).toEqual([8, 0, 2, 0x61, 0x62])
-    expect(nbtToJson(decodeAnonymousTag(encodeAnonymousTag(payload))!)).toEqual({ haslo: 'tajne', zapamietaj: 1 })
+    expect(nbtToJson(decodeAnonymousTag(encodeAnonymousTag(payload))!)).toEqual({ password: 'secret', remember: 1 })
   })
 
   it('is written with the length prefix in both states and reads back', () => {
@@ -184,7 +184,7 @@ describe('custom_click_action payload (VarInt length + nameless tag, as the serv
       const { data } = deserializer.parsePacketBuffer(buffer)
       expect(data.name).toBe('custom_click_action')
       expect(data.params.id).toBe('nightland:login')
-      expect(nbtToJson(decodeAnonymousTag(data.params.payload)!)).toEqual({ haslo: 'tajne', zapamietaj: 1 })
+      expect(nbtToJson(decodeAnonymousTag(data.params.payload)!)).toEqual({ password: 'secret', remember: 1 })
     }
   })
 
@@ -195,29 +195,29 @@ describe('custom_click_action payload (VarInt length + nameless tag, as the serv
 
 const loginDialog = () => dialog({
   type: 'multi_action',
-  title: 'Logowanie',
+  title: 'Login',
   can_close_with_escape: false,
   after_action: 'wait_for_response',
   inputs: [
-    { type: 'text', key: 'haslo', label: 'Hasło', max_length: 64 },
-    { type: 'boolean', key: 'zapamietaj', label: 'Zapamiętaj', initial: true, on_true: 'tak', on_false: 'nie' },
-    { type: 'single_option', key: 'serwer', label: 'Serwer', options: ['survival', { id: 'skyblock', initial: true }] },
-    { type: 'number_range', key: 'ile', label: 'Ile', start: 1, end: 10, step: 0.5, initial: 2.5 },
+    { type: 'text', key: 'password', label: 'Password', max_length: 64 },
+    { type: 'boolean', key: 'remember', label: 'Remember', initial: true, on_true: 'yes', on_false: 'no' },
+    { type: 'single_option', key: 'server', label: 'Server', options: ['survival', { id: 'skyblock', initial: true }] },
+    { type: 'number_range', key: 'amount', label: 'Amount', start: 1, end: 10, step: 0.5, initial: 2.5 },
   ],
   actions: [
-    { label: 'Zaloguj', action: { type: 'dynamic/custom', id: 'nightland:login', additions: { wersja: 2, serwer: 'nadpisane' } } },
-    { label: '/login', action: { type: 'dynamic/run_command', template: '/login $(haslo) $(zapamietaj) $(serwer) $(ile)' } },
-    { label: 'Pomoc', action: { type: 'open_url', url: 'https://nightland.pl/regulamin' } },
-    { label: 'Zły', action: { type: 'open_url', url: `${'javascript'}:alert(1)` } },
-    { label: 'Brak', action: { type: 'dynamic/run_command', template: 'say $(nieznane)' } },
-    { label: 'Czat', action: { type: 'suggest_command', command: '/msg ' } },
+    { label: 'Log in', action: { type: 'dynamic/custom', id: 'nightland:login', additions: { version: 2, server: 'overridden' } } },
+    { label: '/login', action: { type: 'dynamic/run_command', template: '/login $(password) $(remember) $(server) $(amount)' } },
+    { label: 'Help', action: { type: 'open_url', url: 'https://nightland.pl/regulamin' } },
+    { label: 'Bad', action: { type: 'open_url', url: `${'javascript'}:alert(1)` } },
+    { label: 'Missing', action: { type: 'dynamic/run_command', template: 'say $(unknown)' } },
+    { label: 'Chat', action: { type: 'suggest_command', command: '/msg ' } },
   ],
-  exit_action: { label: 'Wyjdź', action: { type: 'run_command', command: 'quit' } },
+  exit_action: { label: 'Leave', action: { type: 'run_command', command: 'quit' } },
 })
 
 describe('dialog actions', () => {
   it('starts inputs from their initial values', () => {
-    expect(initialInputValues(loginDialog())).toEqual({ haslo: '', zapamietaj: true, serwer: 'skyblock', ile: 2.5 })
+    expect(initialInputValues(loginDialog())).toEqual({ password: '', remember: true, server: 'skyblock', amount: 2.5 })
   })
 
   it('formats slider values as short floats', () => {
@@ -235,7 +235,7 @@ describe('dialog actions', () => {
     const fx = effects()
     const login = loginDialog()
     if (login.type !== 'multi_action') throw new Error('type')
-    const outcome = runButton(login, login.actions[0], { ...initialInputValues(login), haslo: 'tajne' }, fx)
+    const outcome = runButton(login, login.actions[0], { ...initialInputValues(login), password: 'secret' }, fx)
     expect(outcome).toEqual({ next: 'wait' })
     expect(fx.sendCustom).toHaveBeenCalledOnce()
     const [id, payload] = vi.mocked(fx.sendCustom).mock.calls[0]!
@@ -243,11 +243,11 @@ describe('dialog actions', () => {
     expect(payload).toEqual({
       type: 'compound',
       value: {
-        wersja: { type: 'int', value: 2 },
-        serwer: { type: 'string', value: 'skyblock' },
-        haslo: { type: 'string', value: 'tajne' },
-        zapamietaj: { type: 'byte', value: 1 },
-        ile: { type: 'float', value: 2.5 },
+        version: { type: 'int', value: 2 },
+        server: { type: 'string', value: 'skyblock' },
+        password: { type: 'string', value: 'secret' },
+        remember: { type: 'byte', value: 1 },
+        amount: { type: 'float', value: 2.5 },
       },
     })
   })
@@ -256,8 +256,8 @@ describe('dialog actions', () => {
     const fx = effects()
     const login = loginDialog()
     if (login.type !== 'multi_action') throw new Error('type')
-    runButton(login, login.actions[1], { ...initialInputValues(login), haslo: 'h4slo', zapamietaj: false }, fx)
-    expect(fx.runCommand).toHaveBeenCalledWith('login h4slo nie skyblock 2.5')
+    runButton(login, login.actions[1], { ...initialInputValues(login), password: 'p4ss', remember: false }, fx)
+    expect(fx.runCommand).toHaveBeenCalledWith('login p4ss no skyblock 2.5')
     expect(() => fillTemplate('$(x)', [], {})).toThrow(/\$\(x\)/)
   })
 
@@ -265,7 +265,7 @@ describe('dialog actions', () => {
     const fx = effects()
     const login = loginDialog()
     if (login.type !== 'multi_action') throw new Error('type')
-    expect(runButton(login, login.actions[4], initialInputValues(login), fx)).toEqual({ next: 'error', message: 'Szablon polecenia używa $(nieznane), a okno nie ma takiego pola.' })
+    expect(runButton(login, login.actions[4], initialInputValues(login), fx)).toEqual({ next: 'error', message: 'Szablon polecenia używa $(unknown), a okno nie ma takiego pola.' })
     expect(fx.runCommand).not.toHaveBeenCalled()
   })
 
@@ -339,12 +339,12 @@ describe('dialog registry', () => {
     const registry = createDialogRegistry()
     registry.onRegistryData({ id: 'minecraft:worldgen/biome', entries: [{ key: 'plains' }] })
     registry.onRegistryData(registryPacket({
-      'nightland:login': { type: 'notice', title: 'Logowanie' },
+      'nightland:login': { type: 'notice', title: 'Login' },
       'nightland:broken': { type: 'notice' },
       'nightland:empty': undefined,
     }))
     expect(registry.ids()).toEqual(['nightland:login', 'nightland:broken', 'nightland:empty'])
-    expect(registry.byIndex(0).title).toBe('Logowanie')
+    expect(registry.byIndex(0).title).toBe('Login')
     expect(registry.byId('nightland:login')).toBe(registry.byIndex(0))
     expect(() => registry.byIndex(1)).toThrow(DialogFormatError)
     expect(() => registry.byIndex(1)).toThrow('nightland:broken.title: missing text component')
@@ -399,10 +399,10 @@ describe('dialog registry', () => {
 
 describe('dialog text', () => {
   it('turns arrays and 1.21.5+ events into what the chat renderer reads', () => {
-    expect(normalizeComponent(['Witaj ', { text: 'graczu', color: 'gold' }])).toEqual({ text: 'Witaj ', extra: [{ text: 'graczu', color: 'gold' }] })
-    expect(normalizeComponent({ text: 'strona', click_event: { action: 'open_url', url: 'https://nightland.pl' } })).toEqual({ text: 'strona', clickEvent: { action: 'open_url', value: 'https://nightland.pl' } })
-    expect(componentToString({ translate: 'options.generic_value', with: ['Głośność', '50'] })).toBe('Głośność: 50')
-    expect(componentToString({ translate: 'nightland.unknown', fallback: 'Zapasowy' })).toBe('Zapasowy')
+    expect(normalizeComponent(['Hello ', { text: 'player', color: 'gold' }])).toEqual({ text: 'Hello ', extra: [{ text: 'player', color: 'gold' }] })
+    expect(normalizeComponent({ text: 'site', click_event: { action: 'open_url', url: 'https://nightland.pl' } })).toEqual({ text: 'site', clickEvent: { action: 'open_url', value: 'https://nightland.pl' } })
+    expect(componentToString({ translate: 'options.generic_value', with: ['Volume', '50'] })).toBe('Volume: 50')
+    expect(componentToString({ translate: 'nightland.unknown', fallback: 'Fallback' })).toBe('Fallback')
     expect(componentToString({ translate: 'gui.yes' })).toBe('Tak')
   })
 })

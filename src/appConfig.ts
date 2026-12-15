@@ -36,7 +36,7 @@ export type AppConfig = {
     wsProxyUrl: string
     authMode: 'offline'
   }
-  /** Footer link "Kod źródłowy" (the MIT fork this build comes from) */
+  /** Source code link of the footer (the MIT fork this build comes from) */
   sourceCodeUrl?: string
 
   appParams?: Record<string, any> // query string params

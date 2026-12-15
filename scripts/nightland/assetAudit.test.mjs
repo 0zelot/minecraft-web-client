@@ -108,8 +108,8 @@ test('manifest entries need hash, name, source, author and an open license', () 
   assert.ok(problems.some(p => p.includes('sha256')))
   assert.ok(problems.some(p => p.includes('"source"')))
   assert.ok(problems.some(p => p.includes('Mojang EULA')))
-  assert.ok(problems.some(p => p.includes('powtórzone')))
-  assert.deepEqual(validateManifest({}), ['assets-manifest.json: brak tablicy "assets"'])
+  assert.ok(problems.some(p => p.includes('duplicate')))
+  assert.deepEqual(validateManifest({}), ['assets-manifest.json: no "assets" array'])
 })
 
 test('collectMedia finds files by extension and by content, and skips wasm', () => {
@@ -134,7 +134,7 @@ test('the audit passes a clean build and reports every kind of violation', async
   write(clean, 'index.js', 'console.log("NightLand")')
   const ok = await auditBuild({ distDir: clean, manifest: { assets: [entry(BLUE)] }, reference })
   assert.deepEqual(ok.violations, [])
-  assert.match(formatReport(ok), /OK, brak naruszeń/)
+  assert.match(formatReport(ok), /OK, no violations/)
 
   const dirty = tmpDir()
   write(dirty, 'own.png', BLUE)
@@ -147,7 +147,7 @@ test('the audit passes a clean build and reports every kind of violation', async
   const forbidden = [{ sha256: sha256(Buffer.concat([Buffer.from([0, 1, 0, 0]), Buffer.alloc(64, 7)])), name: 'upstream assets/mojangles.ttf', what: 'font gry' }]
   const result = await auditBuild({
     distDir: dirty,
-    manifest: { assets: [entry(BLUE), entry(RED, { name: 'kamień' }), entry(Buffer.from('gone'), { name: 'usunięty' })] },
+    manifest: { assets: [entry(BLUE), entry(RED, { name: 'stone' }), entry(Buffer.from('gone'), { name: 'removed' })] },
     reference,
     forbidden,
   })
@@ -160,10 +160,10 @@ test('the audit passes a clean build and reports every kind of violation', async
     'mojang:stone.png',
     'unlisted:other.png',
   ])
-  assert.deepEqual(result.unused.map(e => e.name), ['usunięty'])
+  assert.deepEqual(result.unused.map(e => e.name), ['removed'])
   const report = formatReport(result)
-  assert.match(report, /6 naruszeń/)
-  assert.match(report, /Zasób z gry \(3\)/)
+  assert.match(report, /6 violations/)
+  assert.match(report, /Asset of the game \(3\)/)
   assert.match(report, /font gry/)
 })
 
@@ -172,7 +172,7 @@ test('pixel comparison catches a re-encoded copy of a reference image', async (t
   try {
     sharp = (await import('sharp')).default
   } catch {
-    t.skip('brak sharp')
+    t.skip('no sharp')
     return
   }
   const ref = tmpDir()
@@ -185,7 +185,7 @@ test('pixel comparison catches a re-encoded copy of a reference image', async (t
   const result = await auditBuild({ distDir: dist, manifest: { assets: [] }, reference, sharp })
   assert.equal(result.violations.length, 1)
   assert.equal(result.violations[0].kind, 'mojang')
-  assert.match(result.violations[0].detail, /te same piksele co mc-assets\/stone\.png/)
+  assert.match(result.violations[0].detail, /same pixels as mc-assets\/stone\.png/)
 })
 
 test('flat pictures (one colour, e.g. fully transparent) are no copy; reviewed third-party files pass', async (t) => {
@@ -193,7 +193,7 @@ test('flat pictures (one colour, e.g. fully transparent) are no copy; reviewed t
   try {
     sharp = (await import('sharp')).default
   } catch {
-    t.skip('brak sharp')
+    t.skip('no sharp')
     return
   }
   const raw = (pixels, width) => sharp(Buffer.from(pixels), { raw: { width, height: pixels.length / 4 / width, channels: 4 } }).png()
@@ -219,8 +219,8 @@ test('flat pictures (one colour, e.g. fully transparent) are no copy; reviewed t
 test('a manifest includes other manifests', () => {
   const dir = tmpDir()
   fs.mkdirSync(path.join(dir, 'open'))
-  fs.writeFileSync(path.join(dir, 'open/manifest.json'), JSON.stringify({ assets: [entry(RED, { name: 'z paczki' })] }))
+  fs.writeFileSync(path.join(dir, 'open/manifest.json'), JSON.stringify({ assets: [entry(RED, { name: 'from the pack' })] }))
   fs.writeFileSync(path.join(dir, 'main.json'), JSON.stringify({ include: ['open/manifest.json'], assets: [entry(BLUE)] }))
   const manifest = loadManifest(path.join(dir, 'main.json'))
-  assert.deepEqual(manifest.assets.map(a => a.name).sort(), [entry(BLUE).name, 'z paczki'].sort())
+  assert.deepEqual(manifest.assets.map(a => a.name).sort(), [entry(BLUE).name, 'from the pack'].sort())
 })

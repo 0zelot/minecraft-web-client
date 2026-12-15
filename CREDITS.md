@@ -1,71 +1,72 @@
-# NightLand: klient przeglądarkowy — autorzy i licencje
+# NightLand browser client: credits and licenses
 
-Nieoficjalny klient przeglądarkowy serwera NightLand (nightland.pl), kompatybilny z Minecraft: Java Edition.
+Unofficial browser client of the NightLand server (nightland.pl), compatible with Minecraft: Java Edition.
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
-Klient nie zawiera żadnych grafik, fontów, dźwięków ani tekstów z gry. Wszystkie zasoby w buildzie są wymienione
-(z sumą SHA-256, źródłem i licencją) w pliku `assets-manifest.json`, a build sprawdza to automatycznie
-(`docs/zasoby.md`).
+The client contains no graphics, fonts, sounds or texts of the game. Every asset in the build is listed (with its SHA-256,
+source and license) in `assets-manifest.json`, and the build checks that automatically (`docs/assets.md`).
 
-## Kod
+## Code
 
-- **minecraft-web-client** — zardoy i współtwórcy, wywodzi się z prismarine-web-client (PrismarineJS), licencja MIT
-  („Copyright (c) 2020 PrismarineJS”), https://github.com/zardoy/minecraft-web-client. Ten klient jest jego forkiem;
-  oryginalny plik `LICENSE` jest zachowany.
-- **NightLand** — zmiany w tym forku, licencja MIT: https://github.com/0zelot/minecraft-web-client
-- Biblioteki npm (mineflayer, minecraft-protocol, prismarine-*, three.js, React i inne) — licencje w ich paczkach;
-  licencje kodu dołączonego do buildu są w plikach `*.LICENSE.txt` obok skryptów.
+- **minecraft-web-client** — zardoy and contributors, derived from prismarine-web-client (PrismarineJS), MIT license
+  ("Copyright (c) 2020 PrismarineJS"), https://github.com/zardoy/minecraft-web-client. This client is a fork of it;
+  the original `LICENSE` file is kept.
+- **NightLand** — the changes of this fork, MIT license: https://github.com/0zelot/minecraft-web-client
+- npm libraries (mineflayer, minecraft-protocol, prismarine-*, three.js, React and others) — licenses in their packages;
+  the licenses of the code bundled into the build are in the `*.LICENSE.txt` files next to the scripts.
 
-## Dane gry
+## Game data
 
-Bez grafik, dźwięków i tekstów gry (te są podmieniane albo pomijane przy buildzie):
+Without the game's graphics, sounds and texts (those are replaced or left out by the build):
 
-- **minecraft-data** 3.117 — PrismarineJS, MIT: protokół, rejestry bloków, przedmiotów i mobów, kształty kolizji.
-  Plik tłumaczeń gry (`language.json`) nie trafia do buildu.
-- **mc-assets** 0.2.91 — zardoy, MIT: modele bloków i przedmiotów (JSON) i mapy tekstur. Obrazy tej paczki są w buildzie
-  zastępowane teksturami z `assets/open`.
-- **minecraft-renderer** 0.1.157 i **minecraft-inventory** 0.1.47 — zardoy, MIT: renderer świata i okna ekwipunku.
-  Ich obrazy są zastępowane tak samo.
+- **minecraft-data** 3.117 — PrismarineJS, MIT: protocol, registries of blocks, items and mobs, collision shapes.
+  The game's translation file (`language.json`) is not in the build.
+- **mc-assets** 0.2.91 — zardoy, MIT: block and item models (JSON) and texture maps. The images of this package are
+  replaced in the build by the textures of `assets/open`.
+- **minecraft-renderer** 0.1.157 and **minecraft-inventory** 0.1.47 — zardoy, MIT: world renderer and inventory windows.
+  Their images are replaced the same way.
 
-## Fonty
+## Fonts
 
-| Font | Autor | Licencja | Źródło |
+| Font | Author | License | Source |
 |---|---|---|---|
-| Departure Mono 1.500 (font gry, podzbiór: łacina z polskimi znakami) | Helena Zhang | SIL Open Font License 1.1 (`assets/fonts/DepartureMono-OFL.txt`) | https://github.com/rektdeckard/departure-mono |
-| pixelarticons (ikony) | Gerrit Halfmann | MIT | https://github.com/halfmage/pixelarticons |
-| lil-gui (ikony panelu debugowania) | George Michael Brower | MIT | https://github.com/georgealways/lil-gui |
+| Departure Mono 1.500 (game font, subset: Latin with Polish letters) | Helena Zhang | SIL Open Font License 1.1 (`assets/fonts/DepartureMono-OFL.txt`) | https://github.com/rektdeckard/departure-mono |
+| pixelarticons (icons) | Gerrit Halfmann | MIT | https://github.com/halfmage/pixelarticons |
+| lil-gui (debug panel icons) | George Michael Brower | MIT | https://github.com/georgealways/lil-gui |
 
-Interfejs NightLand używa fontów systemowych.
+The NightLand interface uses system fonts.
 
-## Grafiki
+## Graphics
 
-| Co | Autor | Licencja |
+| What | Author | License |
 |---|---|---|
-| Ikona strony (tymczasowa), grafiki okna książki, ikony przycisków pada | NightLand | CC0 1.0 |
+| Favicon, text logo and background of nightland.pl | NightLand | NightLand's own, used with the owner's permission; not covered by the MIT license of the code |
+| Book window graphics, gamepad button icons | NightLand | CC0 1.0 |
 
-## Tekstury gry
+## Game textures
 
-Tekstury bloków, przedmiotów, mobów i interfejsu gry pochodzą z dwóch otwartych paczek, a brakujące są rysowane kodem.
-Źródło i licencję każdego pliku podaje `assets/open/index.json`, a każdego kafelka atlasu `assets/open/atlas-parts/`.
-Pokrycie: `assets/open/README.md`.
+The textures of blocks, items, mobs and the game interface come from two open packs, and the missing ones are drawn by
+code. `assets/open/index.json` gives the source and license of every file, `assets/open/atlas-parts/` of every atlas tile.
+Coverage: `assets/open/README.md`.
 
-| Źródło | Autorzy | Licencja |
+| Source | Authors | License |
 |---|---|---|
 | [Pixel Perfection Community Edition](https://github.com/Athemis/PixelPerfectionCE) (commit 28e38cab) | XSSheep (Pixel Perfection); StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) (commit 4492ce6f) | współtwórcy VoxeLibre, w większości na podstawie Pixel Perfection (XSSheep) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); glazurowana terakota (MysticTempest), wiśnia (Nova_Wostra, EmoryNB, Wbjitscool), blok węgla drzewnego (blitzdoughnuts): CC BY-SA 4.0; ozdoby zbroi (Aeonix_Aeon): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Tekstury wygenerowane kodem (`scripts/nightland/textures/procedural.mjs`) | NightLand | CC0 1.0 |
+| [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) (commit 4492ce6f) | VoxeLibre contributors, mostly based on Pixel Perfection (XSSheep) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); glazed terracotta (MysticTempest), cherry (Nova_Wostra, EmoryNB, Wbjitscool), charcoal block (blitzdoughnuts): CC BY-SA 4.0; armour trims (Aeonix_Aeon): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Textures generated by code (`scripts/nightland/textures/procedural.mjs`) | NightLand | CC0 1.0 |
 
-Zmiany: zmiana rozmiaru, pierwsza klatka animacji, ułożenie w atlasy, pokolorowanie jaj spawnu i niektórych wariantów
-mobów. Atlasy (pliki złożone z wielu tekstur) są udostępniane na licencji CC BY-SA 4.0.
+Changes: resized, first frame of animations, arranged into atlases, spawn eggs and some mob variants recoloured. The atlases
+(files made of many textures) are shared under CC BY-SA 4.0.
 
-## Dźwięki
+## Sounds
 
-Klient nie ma własnych dźwięków. Gra jest cicha, chyba że paczka zasobów serwera zawiera dźwięki
-(`assets/<przestrzeń>/sounds.json` i pliki `.ogg`) albo serwer wysyła dźwięki jako adresy URL.
+The client has no sounds of its own. The game is silent unless the server's resource pack contains sounds
+(`assets/<namespace>/sounds.json` and `.ogg` files) or the server sends sounds as URLs.
 
-## Teksty
+## Texts
 
-Teksty interfejsu i komunikatów, które wysyła serwer (czat, wejścia i wyjścia graczy, śmierci, powody rozłączenia,
-błędy poleceń, tytuły okien), napisano dla NightLand po polsku (`src/nightland/lang`). Build nie zawiera pliku tłumaczeń
-gry. Nazwy przedmiotów, bloków, mobów i efektów pochodzą z danych `minecraft-data` (MIT) i są po angielsku.
+The texts of the interface and of the messages the server sends (chat, players joining and leaving, deaths, disconnect
+reasons, command errors, window titles) were written in Polish for NightLand (`src/nightland/lang`). The build has no
+translation file of the game. Names of items, blocks, mobs and effects come from the `minecraft-data` data (MIT) and are
+in English.

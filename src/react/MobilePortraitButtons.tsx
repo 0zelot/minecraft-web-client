@@ -64,7 +64,7 @@ export default () => {
         <Button
           icon={displayRotationEnabled ? pixelartIcons.sync : pixelartIcons.reload}
           style={btnStyle}
-          title={displayRotationEnabled ? 'Отключить альбомную вёрстку' : 'Повернуть в альбомный режим'}
+          title={displayRotationEnabled ? 'Wyłącz układ poziomy' : 'Obróć do układu poziomego'}
           onClick={() => {
             setDisplayRotationEnabled(!displayRotationEnabled)
           }}
@@ -74,7 +74,7 @@ export default () => {
         <Button
           icon={pixelartIcons.scale}
           style={btnStyle}
-          title='Полный экран'
+          title='Pełny ekran'
           onClick={async () => {
             try {
               await document.documentElement.requestFullscreen()

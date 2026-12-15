@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit of the build's media: see scripts/nightland/assetAudit.mjs and docs/zasoby.md.
+// Audit of the build's media: see scripts/nightland/assetAudit.mjs and docs/assets.md.
 //
 //   node scripts/nightland/auditAssets.mjs [--dist dist] [--manifest assets-manifest.json]
 //        [--report-only] [--all] [--json report.json] [--missing missing.json]
@@ -26,7 +26,7 @@ const distDir = path.resolve(root, option('--dist', 'dist'))
 const manifestPath = path.resolve(root, option('--manifest', 'assets-manifest.json'))
 
 if (!fs.existsSync(distDir)) {
-  console.error(`Brak katalogu buildu: ${distDir}. Najpierw uruchom pnpm build.`)
+  console.error(`No build directory: ${distDir}. Run pnpm build first.`)
   process.exit(2)
 }
 
@@ -43,7 +43,7 @@ for (const name of REFERENCE_PACKAGES) {
   try {
     sources.push({ dir: path.dirname(require.resolve(`${name}/package.json`)), label: name })
   } catch {
-    console.warn(`Uwaga: nie znaleziono paczki ${name}, pomijam ją jako wzorzec.`)
+    console.warn(`Note: package ${name} not found, it is skipped as a reference.`)
   }
 }
 
@@ -51,7 +51,7 @@ let sharp
 try {
   sharp = require('sharp')
 } catch {
-  console.warn('Uwaga: brak sharp, porównuję tylko bajty plików, bez pikseli.')
+  console.warn('Note: sharp is missing, only the bytes of the files are compared, not the pixels.')
 }
 
 const started = Date.now()
@@ -59,7 +59,7 @@ const reference = await collectReferenceHashes(sources, { sharp })
 const result = await auditBuild({ distDir, manifest, reference, forbidden, sharp, rootDir: root })
 
 console.log(formatReport(result, { limit: flag('--all') ? Infinity : 25 }))
-console.log(`\n(wzorzec: ${reference.bytesHashes.size} plików z ${sources.map(s => s.label).join(', ')} + ${forbidden.length} z listy upstreamu; ${((Date.now() - started) / 1000).toFixed(1)} s)`)
+console.log(`\n(reference: ${reference.bytesHashes.size} files of ${sources.map(s => s.label).join(', ')} + ${forbidden.length} of the upstream list; ${((Date.now() - started) / 1000).toFixed(1)} s)`)
 
 const jsonOut = option('--json')
 if (jsonOut) {
@@ -81,7 +81,7 @@ if (missingOut) {
     license: 'TODO',
   }))
   fs.writeFileSync(missingOut, JSON.stringify(skeleton, null, 2))
-  console.log(`Szkielety ${skeleton.length} brakujących wpisów: ${missingOut}`)
+  console.log(`Skeletons of ${skeleton.length} missing entries: ${missingOut}`)
 }
 
 if (result.violations.length && !flag('--report-only')) process.exit(1)

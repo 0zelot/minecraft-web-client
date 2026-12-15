@@ -35,7 +35,7 @@ const SINGLE_DIR = SLIM_BUILD ? 'single-slim' : 'single'
 if (SINGLE_FILE_BUILD) {
     // the upstream single file build (one HTML for offline singleplayer) does not work for NightLand: the game font and the mob
     // textures are separate files, there is no singleplayer, and the proxy (WS_PROXY_URL) is served next to the page
-    throw new Error('Build jednoplikowy (SINGLE_FILE_BUILD) nie jest obsługiwany w kliencie NightLand. Użyj pnpm build (docs/zasoby.md).')
+    throw new Error('The single file build (SINGLE_FILE_BUILD) is not supported by the NightLand client. Use pnpm build (docs/assets.md).')
 }
 
 if (SINGLE_FILE_BUILD) {
@@ -365,7 +365,7 @@ const appConfig = defineConfig({
                             }
                         }
 
-                        // no Mojang / Microsoft assets in the build (docs/zasoby.md): any violation fails the build, there is no switch to skip it
+                        // no Mojang / Microsoft assets in the build (docs/assets.md): any violation fails the build, there is no switch to skip it
                         childProcess.execSync('node scripts/nightland/auditAssets.mjs --dist dist', { stdio: 'inherit' })
                     })
                 }

@@ -1,7 +1,7 @@
 /**
  * Polish texts for translation keys that a server sends inside text components: chat formats, joins and leaves, deaths,
  * disconnect reasons, command errors and the results of common commands. Written for this client; the build ships no
- * language data of the game (see docs/zasoby.md, "Teksty").
+ * language data of the game (see docs/assets.md, "Game texts").
  *
  * `%s` takes the next argument, `%1$s` a numbered one (formatMessage in src/chatUtils.ts supports both). In death messages
  * %1$s is the one who died, %2$s the killer and %3$s the weapon. The present tense keeps the sentences gender-neutral.

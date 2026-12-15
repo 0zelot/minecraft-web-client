@@ -1,42 +1,42 @@
-name: Błąd
-description: Coś w kliencie nie działa albo działa źle
+name: Bug report
+description: Something in the client doesn't work or works badly
 labels: [bug]
 body:
   - type: textarea
     id: what-happened
     attributes:
-      label: Co się stało?
-      description: Opisz problem własnymi słowami. Co zrobiłeś, co zobaczyłeś i czego się spodziewałeś? Zrzuty ekranu i nagrania bardzo pomagają (przeciągnij je tutaj).
-      placeholder: "Po wejściu na serwer czat nie pokazuje wiadomości innych graczy. Wczoraj działało."
+      label: What happened?
+      description: Describe the problem in your own words. What did you do, what did you see, and what did you expect instead? Screenshots and videos help a lot (drag them in here).
+      placeholder: "After joining the server the chat doesn't show messages of other players. It worked yesterday."
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Jak to powtórzyć
-      description: Kroki, które prowadzą do problemu, jeśli je znasz.
+      label: How to make it happen again
+      description: The steps that lead to the problem, if you know them.
       placeholder: |
-        1. Wejdź na graj.nightland.pl i zagraj
-        2. Otwórz czat
+        1. Open graj.nightland.pl and join
+        2. Open the chat
         3. ...
   - type: dropdown
     id: how-often
     attributes:
-      label: Jak często się to zdarza?
+      label: How often does it happen?
       options:
-        - Za każdym razem
-        - Czasami
-        - Raz
+        - Every time
+        - Sometimes
+        - Happened once
   - type: input
     id: device
     attributes:
-      label: Urządzenie i przeglądarka
-      placeholder: "Chromebook, Chrome 131 / iPhone 13, Safari / laptop z Windows, Firefox"
+      label: Device and browser
+      placeholder: "Chromebook, Chrome 131 / iPhone 13, Safari / Windows laptop, Firefox"
     validations:
       required: true
   - type: textarea
     id: diagnostics
     attributes:
-      label: Komunikat błędu
-      description: Treść komunikatu z ekranu rozłączenia albo z konsoli przeglądarki (F12), jeśli jest.
+      label: Error message
+      description: The text of the disconnect screen or of the browser console (F12), if there is one.
       render: text

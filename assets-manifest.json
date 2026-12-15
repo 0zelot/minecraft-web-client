@@ -1,49 +1,49 @@
 {
-  "$comment": "Każdy obraz, font i dźwięk w buildzie (plik, data: URL, base64) musi tu mieć wpis: sha256 bajtów, nazwę, źródło, autora i licencję z listy dozwolonych. Sprawdza to scripts/nightland/auditAssets.mjs; opis w docs/zasoby.md.",
+  "$comment": "Every image, font and sound in the build (file, data: URL, base64) needs an entry here: sha256 of the bytes, name, source, author and one of the allowed licenses. Checked by scripts/nightland/auditAssets.mjs; see docs/assets.md.",
   "include": [
     "assets/open/manifest.json"
   ],
   "assets": [
     {
       "sha256": "23ff0b3e11412f1c55b2b30c81a26e333baacd2a4e59ceb48d0dc9c5f0c4faa0",
-      "name": "pixelarticons, font ikon (ttf)",
+      "name": "pixelarticons, icon font (ttf)",
       "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
       "author": "Gerrit Halfmann",
       "license": "MIT"
     },
     {
       "sha256": "001e34028a435d6d01160583beecb167b7bc188cbf151dbc72d4b1a760a03b89",
-      "name": "pixelarticons, font ikon (woff)",
+      "name": "pixelarticons, icon font (woff)",
       "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
       "author": "Gerrit Halfmann",
       "license": "MIT"
     },
     {
       "sha256": "efba46f9f6836a2e25bd3f5d4cbb40185f7894101fcd8bac253fc1d04cdb7f35",
-      "name": "pixelarticons, font ikon (woff2)",
+      "name": "pixelarticons, icon font (woff2)",
       "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
       "author": "Gerrit Halfmann",
       "license": "MIT"
     },
     {
       "sha256": "6ce4ec625ebf8ae516746200e75863e08390e416eeccb73e7f0447b85dc5d335",
-      "name": "lil-gui, font ikon panelu debugowania (woff2, osadzony w CSS)",
+      "name": "lil-gui, icon font of the debug panel (woff2, embedded in CSS)",
       "source": "https://github.com/georgealways/lil-gui (npm lil-gui 0.21.0)",
       "author": "George Michael Brower",
       "license": "MIT"
     },
     {
       "sha256": "ec0cedae2cab5895eaa483945c50b3865660e69f0decc55c9e66a40716311516",
-      "name": "lil-gui, font ikon panelu debugowania renderera (woff, osadzony w threeWorker.js)",
-      "source": "https://github.com/georgealways/lil-gui (starsza wersja wbudowana w minecraft-renderer)",
+      "name": "lil-gui, icon font of the renderer debug panel (woff, embedded in threeWorker.js)",
+      "source": "https://github.com/georgealways/lil-gui (older version bundled in minecraft-renderer)",
       "author": "George Michael Brower",
       "license": "MIT",
-      "notFromGame": "Font \"lil-gui\" z glifami dropdown, folder-closed, folder-open, check (sprawdzone fontTools). Leży w paczce minecraft-renderer, bo renderer bundluje lil-gui; nie pochodzi z gry."
+      "notFromGame": "Font \"lil-gui\" with the glyphs dropdown, folder-closed, folder-open, check (checked with fontTools). It is in the minecraft-renderer package because the renderer bundles lil-gui; it is not from the game."
     },
     {
       "sha256": "c802b3fea60ab11e9b668eaa745a69d0ab058caf493f06818a5f1d4165c8236e",
-      "name": "Departure Mono 1.500, font gry (podzbiór łaciński z polskimi znakami, woff2)",
-      "source": "https://github.com/rektdeckard/departure-mono (public/assets/DepartureMono-Regular.otf, commit 75152a3), podzbiór: fontTools",
+      "name": "Departure Mono 1.500, game font (Latin subset with Polish letters, woff2)",
+      "source": "https://github.com/rektdeckard/departure-mono (public/assets/DepartureMono-Regular.otf, commit 75152a3), subset with fontTools",
       "author": "Helena Zhang",
       "license": "OFL-1.1"
     },
@@ -70,86 +70,86 @@
     },
     {
       "sha256": "b7083558bada5bb8c71edc3777cb801185e9d81118df44027e5a6d2e4c2a35c6",
-      "name": "okno książki: book",
+      "name": "book window: book",
       "source": "src/react/book_icons/book.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "329031972f6f561a7aea16a06df87fa31a6c71edee0e6176b92f4d22d1cb8846",
-      "name": "okno książki: book-half",
+      "name": "book window: book-half",
       "source": "src/react/book_icons/book-half.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "e84aa6fb0c332fd972d7ba31083c7b04cf32aec3722587032779a4623de39342",
-      "name": "okno książki: notebook",
+      "name": "book window: notebook",
       "source": "src/react/book_icons/notebook.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "ca6263d9ff619c30f294f9ab8426dfe6101a596efeb57440361adb86b4cc5a1f",
-      "name": "okno książki: title",
+      "name": "book window: title",
       "source": "src/react/book_icons/title.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "91173de6da283c2dadddda3d0d5ba5a41dd70cd0113677cdc22a42fb7ebf875b",
-      "name": "okno książki: prev",
+      "name": "book window: prev",
       "source": "src/react/book_icons/prev.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "b79bb37a1f7dd7ec6c873512357f6d6e977608d37c4e5ae6fc0887cfd1f4592d",
-      "name": "okno książki: prev-click",
+      "name": "book window: prev-click",
       "source": "src/react/book_icons/prev-click.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "0c4787da19aa38cd2b072cb318082b569d24d58ef4ac714b07d28a8ee5c4dd22",
-      "name": "okno książki: next",
+      "name": "book window: next",
       "source": "src/react/book_icons/next.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "6ae6f51df5a45f93a452201cff04b3df4e8ebfc8d98970469d4324871bf7d5df",
-      "name": "okno książki: next-click",
+      "name": "book window: next-click",
       "source": "src/react/book_icons/next-click.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "0afc3787cd76096df2ecb9501081e5abd231c341907698a6ea5e640c69a494a3",
-      "name": "przycisk pada: cross",
+      "name": "gamepad button: cross",
       "source": "src/react/gamepad_icons/cross.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "56e794fca87e540d8d86c8c352f627794816e43842209f0663f98ee904032b90",
-      "name": "przycisk pada: circle",
+      "name": "gamepad button: circle",
       "source": "src/react/gamepad_icons/circle.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "9d3dbeb8faccfef86da0681acdd91a129348a7aaee8d3cdbd6a70bdc583823df",
-      "name": "przycisk pada: square",
+      "name": "gamepad button: square",
       "source": "src/react/gamepad_icons/square.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     },
     {
       "sha256": "335fc88bf2951d555ecbd4d804c830194ef0968efc868c02501ddd0a4dd64519",
-      "name": "przycisk pada: triangle",
+      "name": "gamepad button: triangle",
       "source": "src/react/gamepad_icons/triangle.svg",
-      "author": "NightLand (klient przeglądarkowy)",
+      "author": "NightLand (browser client)",
       "license": "CC0-1.0"
     }
   ]

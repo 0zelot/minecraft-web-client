@@ -25,11 +25,11 @@ export const FORBIDDEN_HOSTS = [
  * Finding one means the game's own text was bundled.
  */
 export const MOJANG_TEXT_FINGERPRINTS = [
-  { text: 'was squashed by a falling anvil', what: 'plik tłumaczeń gry (en_us.json)' },
-  { text: 'Unknown or incomplete command, see below for error', what: 'plik tłumaczeń gry (en_us.json)' },
-  { text: 'Ceci n\'est pas une pipe!', what: 'teksty powitalne gry (splashes.txt)' },
-  { text: 'As seen on TV!', what: 'teksty powitalne gry (splashes.txt)' },
-  { text: 'Copyright Mojang', what: 'napis z ekranu tytułowego gry' },
+  { text: 'was squashed by a falling anvil', what: 'translation file of the game (en_us.json)' },
+  { text: 'Unknown or incomplete command, see below for error', what: 'translation file of the game (en_us.json)' },
+  { text: 'Ceci n\'est pas une pipe!', what: 'splash texts of the game (splashes.txt)' },
+  { text: 'As seen on TV!', what: 'splash texts of the game (splashes.txt)' },
+  { text: 'Copyright Mojang', what: 'title screen text of the game' },
 ]
 
 /** Licenses an asset in the manifest may have (SPDX ids, plus NightLand's own graphics). */
@@ -197,7 +197,7 @@ export function collectMedia (dir, { maxGzipDepth = 2 } = {}) {
 
   const scanText = (text, where, depth) => {
     for (const host of findForbiddenHosts(text)) textProblems.push({ where, kind: 'host', detail: host })
-    for (const fp of findMojangText(text)) textProblems.push({ where, kind: 'mojang-text', detail: `${fp.what}: „${fp.text}”` })
+    for (const fp of findMojangText(text)) textProblems.push({ where, kind: 'mojang-text', detail: `${fp.what}: "${fp.text}"` })
     const { media, gzipTexts } = extractEmbedded(text)
     for (const m of media) items.push({ where: `${where} (${m.kind === 'data-url' ? `data:${m.mime}` : 'base64'} @${m.offset})`, type: m.type, bytes: m.bytes, embedded: true, weak: !!m.weak })
     if (depth < maxGzipDepth) {
@@ -303,25 +303,25 @@ export function loadManifest (file, seen = new Set()) {
 /** Problems of the manifest itself (fields, licenses, duplicates). */
 export function validateManifest (manifest) {
   const problems = []
-  if (!manifest || !Array.isArray(manifest.assets)) return ['assets-manifest.json: brak tablicy "assets"']
+  if (!manifest || !Array.isArray(manifest.assets)) return ['assets-manifest.json: no "assets" array']
   const seen = new Set()
   manifest.assets.forEach((entry, i) => {
     const at = `assets[${i}]${entry?.name ? ` (${entry.name})` : ''}`
     if (!entry || typeof entry !== 'object') {
-      problems.push(`${at}: wpis nie jest obiektem`)
+      problems.push(`${at}: the entry is not an object`)
       return
     }
-    if (!/^[0-9a-f]{64}$/.test(entry.sha256 ?? '')) problems.push(`${at}: brak poprawnego "sha256"`)
-    else if (seen.has(entry.sha256)) problems.push(`${at}: sha256 powtórzone`)
+    if (!/^[0-9a-f]{64}$/.test(entry.sha256 ?? '')) problems.push(`${at}: no valid "sha256"`)
+    else if (seen.has(entry.sha256)) problems.push(`${at}: duplicate sha256`)
     else seen.add(entry.sha256)
     for (const field of ['name', 'source', 'author', 'license']) {
-      if (typeof entry[field] !== 'string' || !entry[field].trim()) problems.push(`${at}: brak pola "${field}"`)
+      if (typeof entry[field] !== 'string' || !entry[field].trim()) problems.push(`${at}: no "${field}" field`)
     }
     if (entry.license && !ALLOWED_LICENSES.has(entry.license)) {
-      problems.push(`${at}: licencja "${entry.license}" spoza listy dozwolonych (${[...ALLOWED_LICENSES].join(', ')})`)
+      problems.push(`${at}: license "${entry.license}" is not one of the allowed (${[...ALLOWED_LICENSES].join(', ')})`)
     }
-    if (entry.parts !== undefined && typeof entry.parts !== 'string') problems.push(`${at}: "parts" musi być ścieżką do pliku z atrybucją części`)
-    if (entry.notFromGame !== undefined && (typeof entry.notFromGame !== 'string' || !entry.notFromGame.trim())) problems.push(`${at}: "notFromGame" musi wyjaśniać, skąd naprawdę jest plik`)
+    if (entry.parts !== undefined && typeof entry.parts !== 'string') problems.push(`${at}: "parts" must be the path of the file with the attribution of the parts`)
+    if (entry.notFromGame !== undefined && (typeof entry.notFromGame !== 'string' || !entry.notFromGame.trim())) problems.push(`${at}: "notFromGame" must explain where the file really comes from`)
   })
   return problems
 }
@@ -359,26 +359,26 @@ export async function auditBuild ({ distDir, manifest, reference, forbidden = []
     const reviewed = listed.get(hash)?.notFromGame
     const refOrigin = reviewed ? undefined : reference?.bytesHashes.get(hash)
     if (refOrigin) {
-      violations.push({ kind: 'mojang', where: item.where, detail: `identyczny z ${refOrigin}`, sha256: hash })
+      violations.push({ kind: 'mojang', where: item.where, detail: `identical to ${refOrigin}`, sha256: hash })
       continue
     }
     if (!reviewed && sharp && reference?.pixelHashes.size && PIXEL_TYPES.has(item.type)) {
       const px = await pixelHash(item.bytes, sharp)
       const pxOrigin = px && reference.pixelHashes.get(px)
       if (pxOrigin) {
-        violations.push({ kind: 'mojang', where: item.where, detail: `te same piksele co ${pxOrigin}`, sha256: hash })
+        violations.push({ kind: 'mojang', where: item.where, detail: `same pixels as ${pxOrigin}`, sha256: hash })
         continue
       }
     }
     const entry = listed.get(hash)
     if (!entry) {
       if (item.weak) continue // a base64 literal that only looks like media by a weak magic: not proven to be media
-      violations.push({ kind: 'unlisted', where: item.where, detail: `${item.type}, ${item.bytes.length} B, brak w assets-manifest.json`, sha256: hash })
+      violations.push({ kind: 'unlisted', where: item.where, detail: `${item.type}, ${item.bytes.length} B, not in assets-manifest.json`, sha256: hash })
       continue
     }
     if (entry.parts && rootDir) {
       const partsFile = path.join(rootDir, entry.parts)
-      if (!fs.existsSync(partsFile)) violations.push({ kind: 'manifest', where: item.where, detail: `brak pliku atrybucji części ${entry.parts}` })
+      if (!fs.existsSync(partsFile)) violations.push({ kind: 'manifest', where: item.where, detail: `missing attribution file of the parts ${entry.parts}` })
     }
   }
 
@@ -387,33 +387,33 @@ export async function auditBuild ({ distDir, manifest, reference, forbidden = []
 }
 
 const KIND_LABELS = {
-  manifest: 'Błąd manifestu',
-  host: 'Adres serwerów Mojanga',
-  'mojang-text': 'Tekst z gry',
-  mojang: 'Zasób z gry',
-  unlisted: 'Zasób spoza manifestu',
+  manifest: 'Manifest error',
+  host: 'Address of Mojang servers',
+  'mojang-text': 'Text of the game',
+  mojang: 'Asset of the game',
+  unlisted: 'Asset not in the manifest',
 }
 
 export function formatReport ({ violations, itemCount, unused }, { limit = Infinity } = {}) {
   const lines = []
-  lines.push(`Sprawdzone zasoby: ${itemCount}`)
+  lines.push(`Assets checked: ${itemCount}`)
   if (!violations.length) {
-    lines.push('Audyt zasobów: OK, brak naruszeń.')
+    lines.push('Asset audit: OK, no violations.')
   } else {
     const byKind = new Map()
     for (const v of violations) {
       if (!byKind.has(v.kind)) byKind.set(v.kind, [])
       byKind.get(v.kind).push(v)
     }
-    lines.push(`Audyt zasobów: ${violations.length} naruszeń.`)
+    lines.push(`Asset audit: ${violations.length} violations.`)
     for (const [kind, list] of byKind) {
       lines.push('', `${KIND_LABELS[kind] ?? kind} (${list.length}):`)
       for (const v of list.slice(0, limit)) lines.push(`  ${v.where}: ${v.detail}`)
-      if (list.length > limit) lines.push(`  … i ${list.length - limit} więcej (--all pokazuje wszystkie)`)
+      if (list.length > limit) lines.push(`  … and ${list.length - limit} more (--all shows all)`)
     }
   }
   if (unused.length) {
-    lines.push('', `Uwaga: ${unused.length} wpisów manifestu nie występuje w buildzie:`)
+    lines.push('', `Note: ${unused.length} manifest entries are not in the build:`)
     for (const entry of unused.slice(0, limit)) lines.push(`  ${entry.name} (${entry.sha256.slice(0, 12)}…)`)
   }
   return lines.join('\n')

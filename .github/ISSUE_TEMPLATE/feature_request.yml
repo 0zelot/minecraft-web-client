@@ -1,23 +1,23 @@
-name: Propozycja
-description: Zaproponuj coś nowego albo zmianę w działaniu klienta
+name: Feature request
+description: Suggest something new or a change to how the client works
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: Czego potrzebujesz?
-      description: Opisz funkcję albo zmianę.
+      label: What would you like?
+      description: Describe the feature or change.
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: Po co?
-      description: Jaki problem to rozwiązuje albo do czego tego użyjesz?
+      label: Why?
+      description: What problem does it solve for you, or what would you use it for?
     validations:
       required: true
   - type: textarea
     id: extra
     attributes:
-      label: Coś jeszcze
-      description: Linki, zrzuty ekranu, jak to robią inne klienty.
+      label: Anything else
+      description: Links, screenshots, how other clients do it.

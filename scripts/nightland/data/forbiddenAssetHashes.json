@@ -1,150 +1,150 @@
 {
-  "$comment": "Pliki z repozytorium upstream (zardoy/minecraft-web-client), które pochodzą z gry lub ją naśladują. Usunięte z NightLand; audyt odrzuca je, gdyby wróciły. Lista hashy SHA-256, bez samych plików.",
+  "$comment": "Files of the upstream repository (zardoy/minecraft-web-client) that come from the game or imitate it. Removed from NightLand; the audit rejects them if they come back. SHA-256 hashes only, without the files.",
   "files": [
     {
       "sha256": "6f21c09f7a73a82d4f69d4cce33ece5070f54f7e1c54d7343a0fb3649eecf383",
       "name": "upstream assets/background/christmas/panorama_0.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "2101fdfbaa1451e7856e0e47b0f371f87e6353be7c4bd45a19abcfe26ca45857",
       "name": "upstream assets/background/christmas/panorama_1.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "88bfc296ecd2ff49335c6f136ccc8c6e41bde8219aee13345e2234c687aeaf6e",
       "name": "upstream assets/background/christmas/panorama_2.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "53e67e787a4ffe184910fa32031d40770a257c831fa8babd6d59f71996edc2d5",
       "name": "upstream assets/background/christmas/panorama_3.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "1f5f66ca9156463a91bc84c5803c46336834e97565227897228a7a3e349b0a03",
       "name": "upstream assets/background/christmas/panorama_4.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "f2d6b6fd747c649913346abafcf48402f93552317ccfddbc76f92f617923dfb4",
       "name": "upstream assets/background/christmas/panorama_5.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "69ec74fd376a87c68ceaae9cf405e5cea7891c83a0c9a4fd0fb997edd9565f76",
       "name": "upstream assets/background/panorama_0.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "3ca25e3b647c9eb2b85ad5d4416d0c0dbd64b519315c290405fabf8449da99b4",
       "name": "upstream assets/background/panorama_1.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "9eb44c1cdaccd4dbe78aa4fd77ce5fd93d54137743c0fcc337bd88d788896cf9",
       "name": "upstream assets/background/panorama_2.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "3180c3e855b537e61945d57d14e9aa16b3bad2bda859c731a3fc14e5c8131c72",
       "name": "upstream assets/background/panorama_3.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "7497abd3fa8dd6781b86ecd6898af7ed5d3d1aa3c7051b9b9a9f3f351177dcfa",
       "name": "upstream assets/background/panorama_4.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "3257be0b9d7bc60d83c1f3c8032775ca89d35fe66139dfbf1ebbec69a805126b",
       "name": "upstream assets/background/panorama_5.webp",
-      "what": "panorama z ekranu tytułowego gry"
+      "what": "title screen panorama of the game"
     },
     {
       "sha256": "7181ce839914a7e9e4d5972cb6fdd78ee42f2096c453d38b5dee6035c4283f4d",
       "name": "upstream assets/button_click.mp3",
-      "what": "dźwięk kliknięcia przycisku z gry"
+      "what": "button click sound of the game"
     },
     {
       "sha256": "f499533ea289fe9f34b0917d630129b4805ae39b9491859eba496682cd2fd0c3",
       "name": "upstream assets/destroy_stage_0.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "0de13fe3603a953791dc229fbd78ff825845af57bfdb4137eddcc7ef9debce34",
       "name": "upstream assets/destroy_stage_1.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "3dad4672e2cd127105cc113bc7584785ae1d600a993e5e5261661d4805fe9b11",
       "name": "upstream assets/destroy_stage_2.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "47e37d00f3367c45b211e836c3299b7ddc2134ba3d34a857ce439daa7ac9630f",
       "name": "upstream assets/destroy_stage_3.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "2780617170f5b7c038420a1de9c3dac2e47d45b43e712b84a7cb3903faed6fa7",
       "name": "upstream assets/destroy_stage_4.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "a1594b011cc496d4a1a91ee27961dcc6c7d383f42ec50ccfd07e3d3658fac77e",
       "name": "upstream assets/destroy_stage_5.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "6f3ce9bb5ca0d56725266eea5d9e6cacf98dcda1eadd4893830386e6c8623c4c",
       "name": "upstream assets/destroy_stage_6.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "d3f13380bfd76bbf80a05481ff69d0c809c53f196d54b414bde35922be52de12",
       "name": "upstream assets/destroy_stage_7.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "0812dac1274ce5ea7eb354eb4496ad9a8cf5ca1f2c5a567229dded4e20102ef3",
       "name": "upstream assets/destroy_stage_8.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "1a04b1086d8f2dbad274ee92d3e5368e10b523fdfb4b046347b63dade0d84414",
       "name": "upstream assets/destroy_stage_9.png",
-      "what": "tekstura pękania bloku z gry"
+      "what": "block breaking texture of the game"
     },
     {
       "sha256": "6b5976e0bac7196e4259aff8125de132b7230c991ac934c0668f738a2d692a82",
       "name": "upstream assets/edition.png",
-      "what": "napis „Java Edition” z ekranu tytułowego"
+      "what": "\"Java Edition\" title screen text"
     },
     {
       "sha256": "d493cb54352fbb1c5890b8af0e0af62ff0140188b3f7d03451e31b81d766b9a8",
       "name": "upstream assets/gui.png",
-      "what": "GUI z gry (widgets/icons)"
+      "what": "GUI of the game (widgets/icons)"
     },
     {
       "sha256": "c3562ee1d28fc73f8062078df31e9db5a3bf882ffc9f819475068506e5e106ce",
       "name": "upstream assets/loading-bg.jpg",
-      "what": "tło ładowania z grafiką z gry"
+      "what": "loading background with artwork of the game"
     },
     {
       "sha256": "15bd526758e83c0f1c851f8a3758d61b96eebc76836f7720d1bc9fdf9bb6845a",
       "name": "upstream assets/minecraftia.woff",
-      "what": "font Minecraftia naśladujący font gry"
+      "what": "Minecraftia font imitating the font of the game"
     },
     {
       "sha256": "3d4cdf2752075d28c6ebf0ba44a61157ec6eb38f8db0ebdc3205aec056760be5",
       "name": "upstream assets/mojangles.ttf",
-      "what": "font gry (Mojangles)"
+      "what": "font of the game (Mojangles)"
     },
     {
       "sha256": "5b8c79dc320ce993fa8ed4f1cce5584e15f3cf4b19a9aaf6e61b2671ddccd317",
       "name": "upstream assets/storybook-bg.jpg",
-      "what": "tło storybooka ze zrzutem z gry"
+      "what": "storybook background with a screenshot of the game"
     }
   ]
 }
