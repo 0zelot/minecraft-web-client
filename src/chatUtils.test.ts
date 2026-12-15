@@ -82,3 +82,31 @@ test('isAllowedChatCharacter', () => {
     valid: true,
   })
 })
+
+const plain = (message) => formatMessage(message).map(part => part.text).join('')
+
+test('formatMessage: own Polish texts, numbered arguments', () => {
+  expect(plain({ translate: 'multiplayer.player.joined', with: [{ text: 'Gracz' }] })).toBe('Gracz dołącza do gry')
+  // the Polish text puts the killer (%2$s) first
+  expect(plain({ translate: 'death.attack.player', with: ['Ofiara', 'Zabójca'] })).toBe('Zabójca zabija Ofiara')
+  expect(plain({ translate: 'death.attack.player.item', with: ['A', 'B', { translate: 'item.minecraft.diamond_sword' }] })).toBe('B zabija A (broń: Diamond Sword)')
+})
+
+test('formatMessage: unknown keys keep what the server sent', () => {
+  // the component's own fallback first
+  expect(plain({ translate: 'nightland.unknown', fallback: 'Tekst %s', with: ['X'] })).toBe('Tekst X')
+  // otherwise the key and every argument
+  expect(plain({ translate: 'nightland.unknown', with: ['błąd', { text: '42' }] })).toBe('nightland.unknown [błąd, 42]')
+  expect(plain({ translate: 'nightland.unknown' })).toBe('nightland.unknown')
+  // the game's English texts are never used, even when the data has them
+  expect((globalThis as any).loadedData.language['menu.quit']).toBeTruthy()
+  expect(plain({ translate: 'menu.quit' })).toBe('menu.quit')
+})
+
+test('formatMessage: registry names and %%', () => {
+  expect(plain({ translate: 'block.minecraft.stone' })).toBe('Stone')
+  expect(plain({ translate: 'entity.minecraft.zombie' })).toBe('Zombie')
+  expect(plain({ translate: 'item.minecraft.not_in_registry' })).toBe('Not in registry')
+  expect(plain({ translate: 'advancements.story.mine_stone.title' })).toBe('Mine stone')
+  expect(plain({ translate: 'x', fallback: '%s%% gotowe', with: ['50'] })).toBe('50% gotowe')
+})

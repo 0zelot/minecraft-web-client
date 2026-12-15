@@ -3,7 +3,7 @@
 import { fromFormattedString, TextComponent } from '@xmcl/text-component'
 import type { IndexedData } from 'minecraft-data'
 import { versionToNumber } from 'minecraft-renderer/src/lib/utils'
-import { gameText } from './nightland/lang/game'
+import { translateKey, unknownKeyFormat } from './nightland/lang/game'
 
 export interface MessageFormatOptions {
   doShadow?: boolean
@@ -59,34 +59,26 @@ export const formatMessage = (message: MessageInput, mcData: IndexedData = globa
         ...styles
       })
     } else if (msg.translate) {
-      // our Polish texts first (src/nightland/lang/game.ts), then the language data, then the component's own fallback
-      const tText = gameText(msg.translate) ?? mcData?.language[msg.translate] ?? msg.fallback ?? msg.translate
+      const args = msg.with ?? []
+      // our Polish texts and registry names (src/nightland/lang/game.ts), then the component's own fallback, then the key with its arguments
+      const tText = translateKey(msg.translate, mcData) ?? msg.fallback ?? unknownKeyFormat(msg.translate, args.length)
 
-      if (msg.with) {
-        const splitted = tText.split(/%s|%\d+\$s/g)
-
-        let i = 0
-        for (const [j, part] of splitted.entries()) {
-          msglist.push({ text: part, ...styles })
-
-          if (j + 1 < splitted.length) {
-            if (msg.with[i]) {
-              const msgWith = msg.with[i]
-              if (typeof msgWith === 'string') {
-                readMsg({
-                  ...styles,
-                  text: msgWith
-                })
-              } else {
-                readMsg({
-                  ...styles,
-                  ...msgWith
-                })
-              }
-            }
-            i++
-          }
+      if (args.length) {
+        // %s takes the next argument, %2$s the second one (the Polish texts reorder them), %% is a percent sign
+        let next = 0
+        let last = 0
+        const pushArg = (index: number) => {
+          const arg = args[index]
+          if (arg === undefined || arg === null) return
+          readMsg(typeof arg === 'string' || typeof arg === 'number' ? { ...styles, text: String(arg) } : { ...styles, ...arg })
         }
+        for (const match of tText.matchAll(/%(?:(\d+)\$)?s|%%/g)) {
+          msglist.push({ text: tText.slice(last, match.index), ...styles })
+          if (match[0] === '%%') msglist.push({ text: '%', ...styles })
+          else pushArg(match[1] ? Number(match[1]) - 1 : next++)
+          last = match.index + match[0].length
+        }
+        msglist.push({ text: tText.slice(last), ...styles })
       } else {
         msglist.push({
           ...msg,

@@ -82,11 +82,9 @@ const dataTypeBundling2 = {
   }
 }
 const dataTypeBundling = {
-  language: process.env.SKIP_MC_DATA_LANGUAGE === 'true' ? {
+  // the game's own texts (en_us) are never bundled: the client has its own Polish texts (src/nightland/lang)
+  language: {
     raw: {}
-  } : {
-    ignoreRemoved: true,
-    ignoreChanges: true
   },
   blocks: {
     arrKey: 'name',
@@ -287,8 +285,6 @@ for (const [i, [version, dataSet]] of versionsArr.reverse().entries()) {
     const dataRaw = getRealData(dataType)
     let rawData = dataRaw
     if (config.raw) {
-      rawDataVersions[dataType] ??= {}
-      rawDataVersions[dataType][version] = rawData
       if (config.raw === true) {
         rawData = dataRaw
       } else {
@@ -301,6 +297,9 @@ for (const [i, [version, dataSet]] of versionsArr.reverse().entries()) {
           shapes: {}
         }
       }
+      // stored after the replacement above: storing the original data here bundled it even with `raw: {}` (en_us texts, recipes)
+      rawDataVersions[dataType] ??= {}
+      rawDataVersions[dataType][version] = rawData
     } else {
       if (!diffSources[dataType]) {
         diffSources[dataType] = new JsonOptimizer(config.arrKey, config.ignoreChanges, config.ignoreRemoved)

@@ -55,4 +55,6 @@ Klient nie ma własnych dźwięków. Gra jest cicha, chyba że paczka zasobów s
 
 ## Teksty
 
-Teksty interfejsu napisano dla NightLand po polsku (`src/nightland/lang`).
+Teksty interfejsu i komunikatów, które wysyła serwer (czat, wejścia i wyjścia graczy, śmierci, powody rozłączenia,
+błędy poleceń, tytuły okien), napisano dla NightLand po polsku (`src/nightland/lang`). Build nie zawiera pliku tłumaczeń
+gry. Nazwy przedmiotów, bloków, mobów i efektów pochodzą z danych `minecraft-data` (MIT) i są po angielsku.

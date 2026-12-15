@@ -3,6 +3,7 @@ import { restoreMinecraftData } from '../optimizeJson'
 // import minecraftInitialDataJson from '../../generated/minecraft-initial-data.json'
 import { toMajorVersion } from '../utils'
 import { importLargeData } from '../../generated/large-data-aliases'
+import { gameLanguagePl } from '../nightland/lang/game'
 
 const customResolver = () => {
   const resolver = Promise.withResolvers()
@@ -68,6 +69,8 @@ const possiblyGetFromCache = (version: string) => {
         allRestored[dataType] = data[version] ?? data[toMajorVersion(version)]
       }
     }
+    // the build has no language data of the game: mineflayer and prismarine-chat get our Polish texts instead
+    if ('language' in allRestored) allRestored['language'] = gameLanguagePl
     return allRestored
   }
   const data = inner()

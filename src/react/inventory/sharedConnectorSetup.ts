@@ -3,6 +3,7 @@ import { flat } from '@xmcl/text-component'
 import PItem from 'prismarine-item'
 import type { Item } from 'prismarine-item'
 import { renderSlot } from 'minecraft-renderer/src/three/renderSlot'
+import { messageToString } from '../../chatUtils'
 import { getItemModelName, getItemNameRaw, RenderItem } from '../../mineflayer/items'
 import { inventoryBundledConfig } from './inventoryTexturesConfig'
 
@@ -218,8 +219,8 @@ export function formatWindowTitle (rawTitle: any): string {
     }
     // Handle translate key: { translate: "container.chestDouble" }
     if (rawTitle.translate) {
-      const lang = (globalThis as any).loadedData?.language
-      return lang?.[rawTitle.translate] ?? rawTitle.translate
+      // our Polish texts (src/nightland/lang), with the title's arguments
+      return messageToString(rawTitle)
     }
     // Handle text key: { text: "Custom Name" }
     if (typeof rawTitle.text === 'string') {

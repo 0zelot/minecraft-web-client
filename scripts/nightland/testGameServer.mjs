@@ -3,17 +3,29 @@
 // reader of the PROXY protocol header (what `proxies.proxy-protocol: true` does in Paper / Purpur). It logs the player's address
 // from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
 // Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs), Dialog_ a server dialog one
-// (testDialogs.mjs).
+// (testDialogs.mjs), Text_ kick with a translated reason (TEXT_KICK_REASON).
 //
 //   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
 import fs from 'node:fs'
 import net from 'node:net'
 import mc from 'minecraft-protocol'
+import nbt from 'prismarine-nbt'
 import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
 import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
 import { dialogCustomPackets, runDialogScenario } from './testDialogs.mjs'
 
 export const DEFAULT_KICK_REASON = 'NightLand test: logowanie przez proxy działa'
+
+/** Kick reason for Text_ nicks: a key the client has a Polish text for, with a key it does not know as the argument */
+export const TEXT_KICK_REASON = {
+  translate: 'multiplayer.disconnect.banned.reason',
+  with: [{ translate: 'nightland.test.unknown_key', with: ['abc', '42'] }],
+}
+
+const textComponentNbt = (component) => nbt.comp({
+  translate: nbt.string(component.translate),
+  with: nbt.list(component.with.every(arg => typeof arg === 'string') ? nbt.string(component.with) : nbt.comp(component.with.map(arg => textComponentNbt(arg).value))),
+})
 
 export const configVersion = () => JSON.parse(fs.readFileSync(new URL('../../config.json', import.meta.url), 'utf8')).server.version
 
@@ -55,7 +67,12 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
   })
   // after configuration, in the play state: kick_disconnect, like a login plugin or a ban would
   gameServer.on('playerJoin', client => {
-    if (!client.scenario) client.end(kickReason)
+    if (client.scenario) return
+    if (client.username.startsWith('Text_')) {
+      client.end('', client._supportFeature('chatPacketsUseNbtComponents') ? textComponentNbt(TEXT_KICK_REASON) : JSON.stringify(TEXT_KICK_REASON))
+      return
+    }
+    client.end(kickReason)
   })
 
   const reader = net.createServer(socket => {

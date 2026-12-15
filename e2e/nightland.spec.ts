@@ -174,6 +174,12 @@ test('declining a required resource pack: the server kick reason is what the pla
   await expect(page.getByRole('button', { name: 'Połącz ponownie' })).toBeVisible()
 })
 
+test('texts the server sends by key are Polish, and a key the client does not know is shown with its arguments', async ({ page }) => {
+  // the stand-in server kicks Text_ nicks with {translate: multiplayer.disconnect.banned.reason, with: [{translate: <unknown key>, with: [abc, 42]}]}
+  await join(page, 'Text_Kick1')
+  await expect(page.getByTestId('server-message')).toHaveText('Masz bana na tym serwerze.\nPowód: nightland.test.unknown_key [abc, 42]', { timeout: 60_000 })
+})
+
 // Server dialogs: nicks starting with Dialog_ make the stand-in server show its test dialogs (scripts/nightland/testDialogs.mjs) and kick
 // with what the client sent back: "Dialog: <id> <payload as JSON>" for custom_click_action, "Polecenie: <command>" for a command.
 

@@ -133,7 +133,28 @@ a pliki gra bierze wyłącznie z paczki zasobów serwera:
 Bez takiej paczki gra jest cicha. Usunięte zostały skrypty, które pobierały dźwięki gry z serwerów Mojanga
 (`prepareSounds.mjs`, `embeddedSounds.mjs`, `downloadSoundsMap.mjs`, `uploadSound*.ts`), oraz dźwięk kliknięcia.
 
-## Tła, panoramy, logo
+## Teksty
+
+Build nie zawiera pliku tłumaczeń gry (`language.json` z `minecraft-data`): `scripts/makeOptimizedMcData.mjs` zapisuje
+dla każdej wersji pusty obiekt. Upstreamowy przełącznik `SKIP_MC_DATA_LANGUAGE` nie działał (skrypt zapisywał pełne dane
+przed podmianą), co przy okazji zmniejszyło dane gry w buildzie z 7,3 do 2,9 MB.
+
+Gdy serwer wysyła tekst z kluczem (`{"translate": "death.attack.player", "with": [...]}`), `formatMessage`
+(`src/chatUtils.ts`) szuka po kolei:
+
+1. własnych polskich tekstów: `src/nightland/lang/serverTexts.ts` (czat, gracze, śmierci, rozłączenia, błędy poleceń,
+   tytuły okien, wyniki częstych poleceń) i `src/nightland/lang/game.ts` (przyciski okien serwera);
+2. nazw z rejestru dla `item.minecraft.*`, `block.minecraft.*`, `entity.minecraft.*`, `effect.minecraft.*`,
+   `enchantment.minecraft.*`, `biome.minecraft.*` (z `minecraft-data`, po angielsku; nieznany identyfikator jest
+   rozpisywany, np. `Spruce trapdoor`) oraz tytułów osiągnięć z identyfikatora;
+3. tekstu zastępczego z komponentu (`fallback`);
+4. samego klucza **z argumentami**, np. `plugin.error [gracz, 42]`, żeby żaden komunikat serwera nie zniknął.
+
+Teksty obsługują `%s`, numerowane `%1$s` (polski szyk bywa inny niż w kluczu) i `%%`. Te same teksty dostaje mineflayer
+jako dane języka wersji (`src/shims/minecraftData.ts`), więc wiadomości w postaci zwykłego tekstu też są po polsku.
+
+Nowy klucz: dopisz go do `serverTexts.ts`, z tymi samymi numerami argumentów co w kluczu gry.
+
 
 Usunięte: panoramy ekranu tytułowego, tło ładowania, napis „Java Edition”, `gui.png`, tekstury pękania bloków
 z `assets/`, logo upstreamu (zastąpione tymczasową ikoną NightLand), teksty powitalne (splash). Trójwymiarowe tło menu
