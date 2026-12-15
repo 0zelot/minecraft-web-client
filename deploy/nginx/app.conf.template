@@ -1,0 +1,68 @@
+# The client and its two endpoints on the WebSocket proxy. Included by the site that entrypoint.sh writes;
+# ${PROXY_PORT} is filled in on start.
+
+root /usr/share/nginx/html;
+index index.html;
+charset utf-8;
+
+gzip on;
+gzip_vary on;
+gzip_min_length 1024;
+gzip_types text/plain text/css text/markdown application/javascript application/json application/manifest+json application/wasm image/svg+xml;
+
+include /etc/nginx/conf.d/nightland-realip.inc;
+
+location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+}
+
+# Game connection. The proxy only trusts X-Real-IP on connections from 127.0.0.1/::1, which is where nginx connects
+# from. proxy_set_header replaces whatever the browser sent under these names: the player's address is set, not appended.
+location = /ws {
+    proxy_pass http://127.0.0.1:${PROXY_PORT};
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_buffering off;
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+}
+
+# Server resource packs from hosts without CORS headers (RESOURCE_PACK_ALLOWED_HOSTS), streamed through
+location = /rp {
+    proxy_pass http://127.0.0.1:${PROXY_PORT};
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_buffering off;
+    proxy_read_timeout 120s;
+}
+
+# file names with a content hash: cached for good
+location /static/ {
+    include /etc/nginx/conf.d/nightland-headers.inc;
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    try_files $uri =404;
+}
+
+# CREDITS.md (the credits link of the footer) as UTF-8 text
+location ~* \.md$ {
+    types { }
+    default_type "text/markdown; charset=utf-8";
+    include /etc/nginx/conf.d/nightland-headers.inc;
+    add_header Cache-Control "no-cache" always;
+}
+
+# everything else (index.html, config.json, service-worker.js, workers, textures): revalidated on every load
+location / {
+    include /etc/nginx/conf.d/nightland-headers.inc;
+    add_header Cache-Control "no-cache" always;
+    try_files $uri $uri/ =404;
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the client's config.json from a base file and the MC_* / WS_* / AUTH_MODE / RESOURCE_PACK_PROXY_URL environment variables.
-// Used at build time (rsbuild.config.ts) and when the nginx container starts (deploy/client/entrypoint.sh),
+// Used at build time (rsbuild.config.ts) and when the nginx container starts (deploy/nginx/entrypoint.sh),
 // so one image serves any server: change .env and restart, no rebuild.
 //
 //   node scripts/nightland/writeConfig.mjs <base config.json> <output config.json>

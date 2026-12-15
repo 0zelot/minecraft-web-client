@@ -1,43 +1,29 @@
-# ---- Build Stage ----
-FROM node:18-alpine AS build
-# Without git installing the npm packages fails
-RUN apk add git
+# syntax=docker/dockerfile:1
+# NightLand browser client: the static build served by nginx, with /ws and /rp forwarded to the WebSocket proxy
+# (proxy/Dockerfile). See docs/deployment.md and docker-compose.yml.
+
+# ---- build: pnpm build (with the asset audit, which fails the build on any game asset) ----
+FROM node:22-bookworm-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY . /app
-# install pnpm with corepack
 RUN corepack enable
-# Build arguments
-ARG DOWNLOAD_SOUNDS=false
-ARG DISABLE_SERVICE_WORKER=false
-ARG CONFIG_JSON_SOURCE=REMOTE
-# TODO need flat --no-root-optional
-RUN node ./scripts/dockerPrepare.mjs
-RUN pnpm i
-# Download sounds if flag is enabled
-RUN if [ "$DOWNLOAD_SOUNDS" = "true" ] ; then node scripts/downloadSoundsMap.mjs ; fi
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
+RUN pnpm install --frozen-lockfile
+COPY . .
+# the client version shown on the connection status screen; .git is not in the build context, so pass it:
+#   RELEASE_TAG=$(git rev-parse --short HEAD) docker compose build
+ARG RELEASE_TAG=
+RUN if [ -n "$RELEASE_TAG" ]; then printf '{"latestTag":"%s","isCommit":true}\n' "$RELEASE_TAG" > assets/release.json; fi
+RUN pnpm build
 
-# TODO for development
-# EXPOSE 9090
-# VOLUME /app/src
-# VOLUME /app/renderer
-# ENTRYPOINT ["pnpm", "run", "run-all"]
-
-# only for prod
-RUN DISABLE_SERVICE_WORKER=$DISABLE_SERVICE_WORKER \
-    CONFIG_JSON_SOURCE=$CONFIG_JSON_SOURCE \
-    pnpm run build
-
-# ---- Run Stage ----
-FROM node:18-alpine
-RUN apk add git
-WORKDIR /app
-# Copy build artifacts from the build stage
-COPY --from=build /app/dist /app/dist
-COPY server.js /app/server.js
-# Install express
-RUN npm i -g pnpm@10.8.0
-RUN npm init -yp
-RUN pnpm i express github:zardoy/prismarinejs-net-browserify compression cors
-EXPOSE 8080
-VOLUME /app/public
-ENTRYPOINT ["node", "server.js", "--prod"]
+# ---- runtime: nginx; config.json and the site are written from the environment on every start ----
+FROM nginx:1.27-alpine
+# node runs scripts/nightland/writeConfig.mjs on start (the same validation as the build)
+RUN apk add --no-cache nodejs && rm /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/dist/config.json /opt/nightland/config.base.json
+COPY scripts/nightland/writeConfig.mjs /opt/nightland/writeConfig.mjs
+COPY deploy/nginx/ /etc/nginx/nightland/
+RUN mv /etc/nginx/nightland/entrypoint.sh /docker-entrypoint.d/40-nightland.sh && chmod +x /docker-entrypoint.d/40-nightland.sh
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- "http://127.0.0.1:${HTTP_PORT:-80}/healthz" || exit 1

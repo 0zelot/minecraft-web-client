@@ -54,3 +54,34 @@ jobs:
           path: |
             test-results/
             playwright-report/
+
+  # the deployment images (docs/deployment.md): the client image runs pnpm build, so the asset audit runs in it too
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the client image
+        run: docker build --build-arg RELEASE_TAG="${GITHUB_SHA::7}" -t nightland-web-client:ci .
+      - name: Build the proxy image
+        run: docker build -t nightland-ws-proxy:ci proxy
+      - name: Smoke test
+        run: |
+          docker run -d --name web --network host -e TLS=off -e HTTP_PORT=8088 -e PROXY_PORT=8090 \
+            -e MC_SERVER_HOST=play.example.org -e MC_SERVER_PORT=25570 nightland-web-client:ci
+          docker run -d --name ws-proxy --network host -e LISTEN_HOST=127.0.0.1 -e LISTEN_PORT=8090 \
+            -e MC_SERVER_HOST=play.example.org -e MC_BACKEND_HOST=127.0.0.1 -e MC_BACKEND_PORT=25566 \
+            -e ALLOWED_ORIGINS=http://127.0.0.1:8088 nightland-ws-proxy:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8088/healthz && curl -fs http://127.0.0.1:8090/healthz && break; sleep 1; done
+          echo
+          # config.json is written from the environment on start
+          curl -fs http://127.0.0.1:8088/config.json | jq -e '.server.host == "play.example.org" and .server.port == 25570'
+          curl -fs http://127.0.0.1:8088/ | grep -q '<div id="react-root"'
+          curl -fsI http://127.0.0.1:8088/CREDITS.md | grep -qi '^content-type: text/markdown'
+          # a WebSocket upgrade on /ws reaches the proxy through nginx, which refuses a foreign origin
+          test "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+            -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H 'Origin: https://evil.example' \
+            http://127.0.0.1:8088/ws)" = 403
+      - name: Container logs
+        if: always()
+        run: docker logs web; docker logs ws-proxy

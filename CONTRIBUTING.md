@@ -45,7 +45,7 @@ To start the main web app and playground, run `pnpm run-all`. Note is doesn't st
 
 ## Browser Smoke Tests (Playwright)
 
-Smoke tests are in the `e2e` folder. Install the browser once with `pnpm exec playwright install chromium`, then run `pnpm test:e2e` while `pnpm prod-start` is running (or point them at the dev server with `E2E_BASE_URL=http://localhost:3000 pnpm test:e2e`). A failed test leaves a screenshot and a trace in `test-results/` (`pnpm exec playwright show-trace <trace.zip>`). Usually you don't need to run these until you get issues on the CI.
+Smoke tests are in the `e2e` folder. Install the browser once with `pnpm exec playwright install chromium`, then run `pnpm build && pnpm test:e2e`: Playwright starts the stand-in game server, the WebSocket proxy and `dist/` itself (`playwright.config.ts`). With `E2E_BASE_URL` set it starts none of them, e.g. to test a deployment (`docker compose`) whose backend is the stand-in server (`node scripts/nightland/testGameServer.mjs --port 25566`). A failed test leaves a screenshot and a trace in `test-results/` (`pnpm exec playwright show-trace <trace.zip>`). Usually you don't need to run these until you get issues on the CI.
 
 ## Unit Tests
 

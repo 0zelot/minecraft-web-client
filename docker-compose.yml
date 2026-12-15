@@ -1,0 +1,53 @@
+# NightLand browser client: nginx with the client (web) + the WebSocket proxy (ws-proxy), and optionally
+# certbot (--profile letsencrypt) and HAProxy for Java players (--profile haproxy). Settings: .env (from .env.example).
+# Guide: docs/deployment.md
+#
+# Every service uses the host's network: nginx reaches the proxy on 127.0.0.1 (the only address the proxy trusts
+# X-Real-IP from), sees the players' real addresses, and the proxy reaches Purpur on the host's loopback.
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        RELEASE_TAG: ${RELEASE_TAG:-}
+    image: nightland-web-client
+    network_mode: host
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PROXY_PORT: ${PROXY_PORT:-8080}
+    volumes:
+      - ${LETSENCRYPT_DIR:-./deploy/data/letsencrypt}:/etc/letsencrypt:ro
+      - ${ACME_DIR:-./deploy/data/acme}:/var/www/acme:ro
+
+  ws-proxy:
+    build: ./proxy
+    image: nightland-ws-proxy
+    network_mode: host
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LISTEN_HOST: 127.0.0.1
+      LISTEN_PORT: ${PROXY_PORT:-8080}
+
+  certbot:
+    image: certbot/certbot:v3.1.0
+    profiles: [letsencrypt]
+    restart: unless-stopped
+    volumes:
+      - ${LETSENCRYPT_DIR:-./deploy/data/letsencrypt}:/etc/letsencrypt
+      - ${ACME_DIR:-./deploy/data/acme}:/var/www/acme
+    # renews the certificates that are due, twice a day; web reloads nginx twice a day to pick them up
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/acme --quiet; sleep 12h & wait $${!}; done"]
+
+  haproxy:
+    image: haproxy:3.0-alpine
+    profiles: [haproxy]
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HAPROXY_BIND: ${HAPROXY_BIND:-:25565}
+      HAPROXY_BACKEND: ${HAPROXY_BACKEND:-127.0.0.1:25566}
+    volumes:
+      - ./deploy/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
