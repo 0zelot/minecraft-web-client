@@ -93,8 +93,8 @@ export const onGameLoad = () => {
       }
       showModal({ reactType: `player_win:${isImplemented ? mappedType : 'chest'}` })
     } else {
-      displayClientChat(`[client error] cannot open unimplemented window ${(win as any).id} (${win.type}). Slots: ${win.slots.map(item => getItemName(item as any)).filter(Boolean).join(', ')}`)
-      displayClientChat('You can help us fix it! Open a pull request adding support for it on https://github.com/zardoy/minecraft-inventory')
+      displayClientChat(`[błąd klienta] ten klient nie obsługuje jeszcze okna ${(win as any).id} (${win.type}). Przedmioty: ${win.slots.map(item => getItemName(item as any)).filter(Boolean).join(', ')}`)
+      displayClientChat('Zgłoś to na Discordzie NightLand.')
       bot.currentWindow?.['close']()
     }
   })
@@ -299,7 +299,7 @@ export const getItemRecipes = (itemName: string): RecipeGuide[] => {
     if ('ingredients' in recipe && recipe.ingredients) {
       const grid: Array<InventoryItemStack | null> = Array.from({ length: 9 }, () => null)
       for (const [i, id] of recipe.ingredients.slice(0, 9).entries()) { grid[i] = idToItemStack(id as number | null | undefined) }
-      guides.push({ type: 'crafting', title: resultData.displayName, description: 'Shapeless', ingredients: grid, result: resultStack })
+      guides.push({ type: 'crafting', title: resultData.displayName, description: 'Dowolny układ', ingredients: grid, result: resultStack })
     }
   }
 

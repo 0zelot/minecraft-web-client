@@ -1,0 +1,687 @@
+diff --git a/src/components/InventoryOverlay/InventoryOverlay.tsx b/src/components/InventoryOverlay/InventoryOverlay.tsx
+index c291e9206207f5680543212640b8c2cbe7fb1f5d..486c5772457c8489493950b195d4677ff259df27 100644
+--- a/src/components/InventoryOverlay/InventoryOverlay.tsx
++++ b/src/components/InventoryOverlay/InventoryOverlay.tsx
+@@ -365,7 +365,7 @@ export function InventoryOverlay({
+             onMouseDown={(e) => e.stopPropagation()}
+             onMouseEnter={() => setSettingsHovered(true)}
+             onMouseLeave={() => setSettingsHovered(false)}
+-            title="Settings"
++            title="Ustawienia"
+             style={{
+               position: 'absolute',
+               top: 4,
+diff --git a/src/components/InventoryWindow/AnvilCost.tsx b/src/components/InventoryWindow/AnvilCost.tsx
+index 0ae1b3c6eed6caf64bc76cadcee9808e5ced5067..e87b1edc8ab4eb9f1b36a2945b2b881718f14e28 100644
+--- a/src/components/InventoryWindow/AnvilCost.tsx
++++ b/src/components/InventoryWindow/AnvilCost.tsx
+@@ -17,7 +17,7 @@ export function AnvilCost({ properties, backgroundWidth }: AnvilCostProps) {
+   if (!hasResult) return null
+ 
+   const tooExpensive = cost >= 40
+-  const label = tooExpensive ? 'Too Expensive!' : `Enchantment Cost: ${cost}`
++  const label = tooExpensive ? 'Za drogie!' : `Koszt w poziomach: ${cost}`
+   const color = tooExpensive ? '#FF6060' : '#80FF20'
+ 
+   return (
+diff --git a/src/components/InventoryWindow/BeaconEffects.tsx b/src/components/InventoryWindow/BeaconEffects.tsx
+index 3399f95091273b4bb64468f1e22707f22e1760ec..0bf55f296555c4a71518cc90daf373c4a3ee8d66 100644
+--- a/src/components/InventoryWindow/BeaconEffects.tsx
++++ b/src/components/InventoryWindow/BeaconEffects.tsx
+@@ -27,12 +27,12 @@ const EFFECTS = {
+ } as const
+ 
+ const EFFECT_INFO: Record<number, { name: string; sprite: string }> = {
+-  [EFFECTS.SPEED]: { name: 'Speed', sprite: 'speed' },
+-  [EFFECTS.HASTE]: { name: 'Haste', sprite: 'haste' },
+-  [EFFECTS.RESISTANCE]: { name: 'Resistance', sprite: 'resistance' },
+-  [EFFECTS.JUMP_BOOST]: { name: 'Jump Boost', sprite: 'jump_boost' },
+-  [EFFECTS.STRENGTH]: { name: 'Strength', sprite: 'strength' },
+-  [EFFECTS.REGENERATION]: { name: 'Regeneration', sprite: 'regeneration' },
++  [EFFECTS.SPEED]: { name: 'Szybkość', sprite: 'speed' },
++  [EFFECTS.HASTE]: { name: 'Pośpiech', sprite: 'haste' },
++  [EFFECTS.RESISTANCE]: { name: 'Odporność', sprite: 'resistance' },
++  [EFFECTS.JUMP_BOOST]: { name: 'Wyższe skoki', sprite: 'jump_boost' },
++  [EFFECTS.STRENGTH]: { name: 'Siła', sprite: 'strength' },
++  [EFFECTS.REGENERATION]: { name: 'Regeneracja', sprite: 'regeneration' },
+ }
+ 
+ // Primary buttons: 3 tiers of effects
+@@ -205,8 +205,8 @@ export function BeaconEffects({ properties }: BeaconEffectsProps) {
+   return (
+     <>
+       {/* Labels */}
+-      <span style={labelStyle(62)}>Primary Power</span>
+-      <span style={labelStyle(169)}>Secondary Power</span>
++      <span style={labelStyle(62)}>Moc główna</span>
++      <span style={labelStyle(169)}>Moc dodatkowa</span>
+ 
+       {/* Payment item indicators (decorative icons showing valid payment items) */}
+       {PAYMENT_ITEMS.map(({ src, x }) => (
+@@ -257,7 +257,7 @@ export function BeaconEffects({ properties }: BeaconEffectsProps) {
+         selectedSecondary === selectedPrimary,
+         false,
+         'secondary-upgrade',
+-        `${EFFECT_INFO[selectedPrimary]?.name ?? 'Effect'} II`,
++        `${EFFECT_INFO[selectedPrimary]?.name ?? 'Efekt'} II`,
+       )}
+ 
+       {/* Confirm button */}
+@@ -265,7 +265,7 @@ export function BeaconEffects({ properties }: BeaconEffectsProps) {
+         onClick={handleConfirm}
+         onMouseEnter={() => setHoveredButton('confirm')}
+         onMouseLeave={() => setHoveredButton(null)}
+-        title="Done"
++        title="Gotowe"
+         style={{
+           position: 'absolute',
+           left: 164 * scale,
+@@ -308,7 +308,7 @@ export function BeaconEffects({ properties }: BeaconEffectsProps) {
+         onClick={handleCancel}
+         onMouseEnter={() => setHoveredButton('cancel')}
+         onMouseLeave={() => setHoveredButton(null)}
+-        title="Cancel"
++        title="Anuluj"
+         style={{
+           position: 'absolute',
+           left: 190 * scale,
+diff --git a/src/components/InventoryWindow/EnchantmentOptions.tsx b/src/components/InventoryWindow/EnchantmentOptions.tsx
+index c3aeac1ba6de7eca59ece3ebbb6957e0300dd7f2..940e9c03d0a14785d2c6bf82511f76d8a74770c9 100644
+--- a/src/components/InventoryWindow/EnchantmentOptions.tsx
++++ b/src/components/InventoryWindow/EnchantmentOptions.tsx
+@@ -101,16 +101,16 @@ function buildEnchantRowTooltipItem(opts: {
+   const { level, name, levelSuffix, slot, requireLapis, blockReason } = opts
+   const lore: string[] = []
+   if (level > 0) {
+-    lore.push(`Level cost: ${level}`)
++    lore.push(`Koszt w poziomach: ${level}`)
+     if (requireLapis) lore.push(`Lapis: ${lapisCostForEnchantRow(slot)}`)
+   } else {
+-    lore.push('No enchantment available')
++    lore.push('Brak dostępnego zaklęcia')
+   }
+   if (blockReason) lore.push(blockReason)
+   return {
+     type: 0,
+     count: 1,
+-    displayName: level > 0 ? `${name}${levelSuffix}` : 'Enchant',
++    displayName: level > 0 ? `${name}${levelSuffix}` : 'Zaklinanie',
+     lore,
+   }
+ }
+@@ -133,7 +133,7 @@ export function EnchantmentOptions({
+ 
+   const getName = (id: number): string => {
+     if (id < 0) return '???'
+-    return resolveEnchantmentName?.(id) ?? ENCHANTMENT_NAMES[id] ?? `Enchant #${id}`
++    return resolveEnchantmentName?.(id) ?? ENCHANTMENT_NAMES[id] ?? `Zaklęcie #${id}`
+   }
+ 
+   const getSlotSprite = (disabled: boolean, hovered: boolean) => {
+diff --git a/src/components/InventoryWindow/HotbarExtras.tsx b/src/components/InventoryWindow/HotbarExtras.tsx
+index ea5b9db3d1d3be520e09e8d4377e594de2033543..596b39ef373cfd07c9e59ec17b405e71138eca09 100644
+--- a/src/components/InventoryWindow/HotbarExtras.tsx
++++ b/src/components/InventoryWindow/HotbarExtras.tsx
+@@ -139,7 +139,7 @@ export function HotbarExtras({ showOffhand, container, offhandItem }: HotbarExtr
+       {container && (
+         <div
+           className="mc-inv-hotbar-open-inv"
+-          title="Open inventory"
++          title="Otwórz ekwipunek"
+           style={{
+             position: 'absolute',
+             left: (182 + GAP) * scale,
+diff --git a/src/components/JEI/JEI.tsx b/src/components/JEI/JEI.tsx
+index 943e98ddb47a8f9ad72ff7d1a2bfdbd6bd5f274a..c7137ec531c5ac2991227590a7179763a3dea3cc 100644
+--- a/src/components/JEI/JEI.tsx
++++ b/src/components/JEI/JEI.tsx
+@@ -246,7 +246,7 @@ export function JEI({
+         fontFamily: "'Minecraftia', 'Minecraft', monospace",
+       }}
+     >
+-      Show All {baseList.length} {baseList.length === 1 ? 'item' : 'items'}
++      Pokaż wszystkie ({baseList.length})
+     </button>
+   ) : null
+ 
+@@ -278,7 +278,7 @@ export function JEI({
+           type="text"
+           value={search}
+           onChange={handleSearchChange}
+-          placeholder="Search items…"
++          placeholder="Szukaj przedmiotów…"
+           className={styles.searchInput}
+           style={{
+             width: '100%',
+@@ -308,7 +308,7 @@ export function JEI({
+             className={styles.pageBtn}
+             onClick={() => setPage((p) => (p > 0 ? p - 1 : Math.max(0, totalPages - 1)))}
+             style={{ fontSize: 6 * scale, padding: `${scale}px ${2 * scale}px` }}
+-            title="Previous page"
++            title="Poprzednia strona"
+           >
+             ◀
+           </button>
+@@ -319,7 +319,7 @@ export function JEI({
+             className={styles.pageBtn}
+             onClick={() => setPage((p) => (p < totalPages - 1 ? p + 1 : 0))}
+             style={{ fontSize: 6 * scale, padding: `${scale}px ${2 * scale}px` }}
+-            title="Next page"
++            title="Następna strona"
+           >
+             ▶
+           </button>
+@@ -327,7 +327,7 @@ export function JEI({
+             className={[styles.pageBtn, showFavorites ? styles.pageBtnActive : ''].join(' ')}
+             onClick={() => { setShowFavorites((v) => !v); setPage(0) }}
+             style={{ fontSize: 6 * scale, padding: `${scale}px ${2 * scale}px` }}
+-            title={showFavorites ? 'Show all items' : 'Show favorites (F to toggle)'}
++            title={showFavorites ? 'Pokaż wszystkie przedmioty' : 'Pokaż ulubione (przełączasz klawiszem F)'}
+           >
+             <StarIcon size={Math.max(1, Math.round(6 * scale))} />
+           </button>
+diff --git a/src/components/Notes/Notes.tsx b/src/components/Notes/Notes.tsx
+index d2d42ebb508e56702b116260a6c7e6ed5fd31487..b11e0ce01dda6c5c0cb26e0b8ea090e9fca86224 100644
+--- a/src/components/Notes/Notes.tsx
++++ b/src/components/Notes/Notes.tsx
+@@ -215,7 +215,7 @@ export function Notes({
+               if (e.code === 'Enter') { e.preventDefault(); addNote() }
+               if (e.code === 'Escape') { setShowInput(false); setDraft('') }
+             }}
+-            placeholder="Add task…"
++            placeholder="Dodaj zadanie…"
+             style={{
+               flex: 1,
+               minWidth: 0,
+@@ -243,7 +243,7 @@ export function Notes({
+                 setShowInput(false)
+                 setDraft('')
+               }}
+-              title="Hide"
++              title="Ukryj"
+               style={{
+                 background: '#5a3a3a',
+                 color: '#ccc',
+diff --git a/src/components/RecipeGuide/RecipeInventoryView.tsx b/src/components/RecipeGuide/RecipeInventoryView.tsx
+index ab6f8ad8ba471971c8ec2ce50cf7bc10a8f2b23d..ad1d6441a302b6b55b825775a0c7e6bfa8e45c66 100644
+--- a/src/components/RecipeGuide/RecipeInventoryView.tsx
++++ b/src/components/RecipeGuide/RecipeInventoryView.tsx
+@@ -110,7 +110,7 @@ export function RecipeInventoryView({
+     hoveredItemRef.current = {
+       type: item.type,
+       name: item.name ?? '',
+-      displayName: item.displayName ?? item.name ?? `Item #${item.type}`,
++      displayName: item.displayName ?? item.name ?? `Przedmiot #${item.type}`,
+       count: item.count,
+       metadata: item.metadata,
+     }
+@@ -122,7 +122,7 @@ export function RecipeInventoryView({
+         {
+           type: item.type,
+           name: item.name ?? '',
+-          displayName: item.displayName ?? item.name ?? `Item #${item.type}`,
++          displayName: item.displayName ?? item.name ?? `Przedmiot #${item.type}`,
+           count: item.count,
+           metadata: item.metadata,
+         },
+@@ -235,12 +235,12 @@ export function RecipeInventoryView({
+         }}
+       >
+         <NavBtn scale={scale} onClick={onBack}>
+-          {isMultiFrame ? '◀ Back' : '✕ Close'}
++          {isMultiFrame ? '◀ Wróć' : '✕ Zamknij'}
+         </NavBtn>
+ 
+         {/* Mode label */}
+         <span style={{ color: '#505050', flex: 1 }}>
+-          {frame.mode === 'recipes' ? 'Recipes for' : 'Usages of'}{' '}
++          {frame.mode === 'recipes' ? 'Jak zrobić:' : 'Do czego służy:'}{' '}
+           <span style={{ color: '#205090' }}>{frame.item.displayName}</span>
+           {navStack.length > 1 && (
+             <span style={{ color: '#aaa', marginLeft: 4 * scale }}>
+diff --git a/src/components/Slot/Slot.tsx b/src/components/Slot/Slot.tsx
+index 8a5e2305badd7964a539e6b056af50f457613469..73e623c1fe969448e4735061f24e27079f9e9a53 100644
+--- a/src/components/Slot/Slot.tsx
++++ b/src/components/Slot/Slot.tsx
+@@ -468,8 +468,8 @@ export function Slot({
+       aria-label={
+         label ??
+         (item
+-          ? `Slot ${index}: ${item.displayName ?? item.name ?? item.type} ×${item.count}`
+-          : `Slot ${index} (empty)`)
++          ? `Pole ${index}: ${item.displayName ?? item.name ?? item.type} ×${item.count}`
++          : `Pole ${index} (puste)`)
+       }
+     >
+       {item && (
+diff --git a/src/components/Tooltip/ItemTooltipBody.tsx b/src/components/Tooltip/ItemTooltipBody.tsx
+index c7f1e3477667a66c445f462b1021b39558965c4d..02a3980fbaae88854b26c13780c070e888a9813d 100644
+--- a/src/components/Tooltip/ItemTooltipBody.tsx
++++ b/src/components/Tooltip/ItemTooltipBody.tsx
+@@ -14,7 +14,7 @@ function formatEnchantment(e: { name: string; level: number }): string {
+ }
+ 
+ export function getItemTooltipDisplayName(item: ItemStack): string {
+-  return item.displayName ?? (item.name ? item.name.replace(/_/g, ' ') : `Item #${item.type}`)
++  return item.displayName ?? (item.name ? item.name.replace(/_/g, ' ') : `Przedmiot #${item.type}`)
+ }
+ 
+ /** Item name, enchantments, lore, durability, and type id — shared by desktop tooltip and mobile menu. */
+diff --git a/src/registry/inventories.ts b/src/registry/inventories.ts
+index 174f4eccb422d5ffcad64222d581213af48a1652..ded7bb0572cfe53581678c43df1a345a896e3394 100644
+--- a/src/registry/inventories.ts
++++ b/src/registry/inventories.ts
+@@ -95,7 +95,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   player: {
+     name: 'player',
+     aliases: ['inventory'],
+-    title: 'Inventory',
++    title: 'Ekwipunek',
+     backgroundTexture: '1.21.11/textures/gui/container/inventory.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -107,20 +107,20 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+       // Crafting 2x2 (1-4)
+       ...gridSlots(2, 2, 98, 18, 'crafting'),
+       // Armor head-to-feet (5-8)
+-      { x: 8, y: 8, group: 'armor', label: 'Head' },
+-      { x: 8, y: 26, group: 'armor', label: 'Chest' },
+-      { x: 8, y: 44, group: 'armor', label: 'Legs' },
+-      { x: 8, y: 62, group: 'armor', label: 'Feet' },
++      { x: 8, y: 8, group: 'armor', label: 'Głowa' },
++      { x: 8, y: 26, group: 'armor', label: 'Tułów' },
++      { x: 8, y: 44, group: 'armor', label: 'Nogi' },
++      { x: 8, y: 62, group: 'armor', label: 'Stopy' },
+       // Player inventory 9-35, hotbar 36-44
+       ...playerInv(84),
+       // Offhand (45) — must come after playerInv so auto-index lands at 45
+-      { x: 77, y: 62, group: 'offhand', label: 'Offhand' },
++      { x: 77, y: 62, group: 'offhand', label: 'Druga ręka' },
+     ],
+   },
+ 
+   chest: {
+     name: 'chest',
+-    title: 'Chest',
++    title: 'Skrzynia',
+     backgroundTexture: '1.21.11/textures/gui/container/shulker_box.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -139,7 +139,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   // Slot formula: container at y=18, player at y = N*18+30  (13px frame into player section).
+   generic_9x1: {
+     name: 'generic_9x1',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 132, // 1*18 + 114
+@@ -152,7 +152,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   generic_9x2: {
+     name: 'generic_9x2',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 150, // 2*18 + 114
+@@ -165,7 +165,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   generic_9x3: {
+     name: 'generic_9x3',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 168, // 3*18 + 114
+@@ -179,7 +179,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   generic_9x4: {
+     name: 'generic_9x4',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 186, // 4*18 + 114
+@@ -192,7 +192,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   generic_9x5: {
+     name: 'generic_9x5',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 204, // 5*18 + 114
+@@ -205,7 +205,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   generic_9x6: {
+     name: 'generic_9x6',
+-    title: 'Container',
++    title: 'Pojemnik',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 222, // full 6-row texture, no stitching needed (N*18+114 = 222)
+@@ -219,7 +219,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   large_chest: {
+     name: 'large_chest',
+-    title: 'Large Chest',
++    title: 'Duża skrzynia',
+     backgroundTexture: '1.21.11/textures/gui/container/generic_54.png',
+     backgroundWidth: 176,
+     backgroundHeight: 222,
+@@ -234,7 +234,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   crafting_table: {
+     name: 'crafting_table',
+     aliases: ['crafting', 'crafting3x3'],
+-    title: 'Crafting',
++    title: 'Wytwarzanie',
+     backgroundTexture: '1.21.11/textures/gui/container/crafting_table.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -247,7 +247,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   furnace: {
+     name: 'furnace',
+-    title: 'Furnace',
++    title: 'Piec',
+     backgroundTexture: '1.21.11/textures/gui/container/furnace.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -287,7 +287,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   blast_furnace: {
+     name: 'blast_furnace',
+-    title: 'Blast Furnace',
++    title: 'Piec hutniczy',
+     backgroundTexture: '1.21.11/textures/gui/container/blast_furnace.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -327,7 +327,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   smoker: {
+     name: 'smoker',
+-    title: 'Smoker',
++    title: 'Wędzarnia',
+     backgroundTexture: '1.21.11/textures/gui/container/smoker.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -367,7 +367,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   brewing_stand: {
+     name: 'brewing_stand',
+-    title: 'Brewing Stand',
++    title: 'Statyw alchemiczny',
+     backgroundTexture: '1.21.11/textures/gui/container/brewing_stand.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -396,9 +396,9 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+       },
+     ],
+     slots: [
+-      { x: 56, y: 51, group: 'bottle', label: 'Left' },
+-      { x: 79, y: 58, group: 'bottle', label: 'Center' },
+-      { x: 102, y: 51, group: 'bottle', label: 'Right' },
++      { x: 56, y: 51, group: 'bottle', label: 'Lewa' },
++      { x: 79, y: 58, group: 'bottle', label: 'Środek' },
++      { x: 102, y: 51, group: 'bottle', label: 'Prawa' },
+       { x: 79, y: 17, group: 'ingredient' },
+       { x: 17, y: 17, group: 'fuel', fuelSlot: true },
+       ...playerInv(84),
+@@ -407,7 +407,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   anvil: {
+     name: 'anvil',
+-    title: 'Repair & Name',
++    title: 'Naprawa i nazwa',
+     backgroundTexture: '1.21.11/textures/gui/container/anvil.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -425,7 +425,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   grindstone: {
+     name: 'grindstone',
+-    title: 'Repair & Disenchant',
++    title: 'Naprawa i odczarowanie',
+     backgroundTexture: '1.21.11/textures/gui/container/grindstone.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -440,7 +440,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   enchanting_table: {
+     name: 'enchanting_table',
+     aliases: ['enchantment'],
+-    title: 'Enchant',
++    title: 'Zaklinanie',
+     backgroundTexture: '1.21.11/textures/gui/container/enchanting_table.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -458,7 +458,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+     },
+     slots: [
+       { x: 15, y: 47, group: 'enchant' },
+-      { x: 35, y: 47, group: 'lapis', label: 'Lapis Lazuli' },
++      { x: 35, y: 47, group: 'lapis', label: 'Lazuryt' },
+       ...playerInv(84),
+     ],
+   },
+@@ -466,7 +466,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   smithing_table: {
+     name: 'smithing_table',
+     aliases: ['smithing'],
+-    title: 'Upgrade Gear',
++    title: 'Ulepszanie',
+     backgroundTexture: '1.21.11/textures/gui/container/smithing.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -475,9 +475,9 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+       y: 13,
+     },
+     slots: [
+-      { x: 8, y: 48, group: 'template', label: 'Template' },
+-      { x: 26, y: 48, group: 'input', label: 'Base' },
+-      { x: 44, y: 48, group: 'addition', label: 'Material' },
++      { x: 8, y: 48, group: 'template', label: 'Szablon' },
++      { x: 26, y: 48, group: 'input', label: 'Przedmiot' },
++      { x: 44, y: 48, group: 'addition', label: 'Materiał' },
+       { x: 98, y: 48, group: 'result', resultSlot: true },
+       ...playerInv(84),
+     ],
+@@ -485,7 +485,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   smithing_table_legacy: {
+     name: 'smithing_table_legacy',
+-    title: 'Upgrade Gear',
++    title: 'Ulepszanie',
+     backgroundTexture: '1.16.4/textures/gui/container/smithing.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -494,8 +494,8 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+       y: 13,
+     },
+     slots: [
+-      { x: 27, y: 47, group: 'input', label: 'Base' },
+-      { x: 76, y: 47, group: 'addition', label: 'Material' },
++      { x: 27, y: 47, group: 'input', label: 'Przedmiot' },
++      { x: 76, y: 47, group: 'addition', label: 'Materiał' },
+       { x: 134, y: 47, group: 'result', resultSlot: true },
+       ...playerInv(84),
+     ],
+@@ -503,7 +503,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   hopper: {
+     name: 'hopper',
+-    title: 'Item Hopper',
++    title: 'Lej',
+     backgroundTexture: '1.21.11/textures/gui/container/hopper.png',
+     backgroundWidth: 176,
+     backgroundHeight: 133,
+@@ -518,7 +518,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+     name: 'dispenser',
+     /** wiki `generic_3x3`; same 3×3 + player layout as dropper */
+     aliases: ['generic_3x3'],
+-    title: 'Dispenser',
++    title: 'Dozownik',
+     backgroundTexture: '1.21.11/textures/gui/container/dispenser.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -530,7 +530,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   dropper: {
+     name: 'dropper',
+-    title: 'Dropper',
++    title: 'Podajnik',
+     backgroundTexture: '1.21.11/textures/gui/container/dispenser.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -552,7 +552,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+       secondaryEffect: { dataSlot: 2, description: 'Secondary effect (encoded: 0=none, registry_id+1)' },
+     },
+     slots: [
+-      { x: 136, y: 110, group: 'payment', label: 'Payment' },
++      { x: 136, y: 110, group: 'payment', label: 'Zapłata' },
+       ...playerInv(137, 36),
+     ],
+   },
+@@ -560,22 +560,22 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   horse: {
+     name: 'horse',
+     aliases: ['EntityHorse'],
+-    title: 'Horse',
++    title: 'Koń',
+     backgroundTexture: '1.21.11/textures/gui/container/horse.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+     entityDisplay: { x: 26, y: 18, width: 52, height: 52 },
+     entityPlaceholder: 'horse',
+     slots: [
+-      { x: 8, y: 18, group: 'saddle', label: 'Saddle' },
+-      { x: 8, y: 36, group: 'armor', label: 'Horse Armor' },
++      { x: 8, y: 18, group: 'saddle', label: 'Siodło' },
++      { x: 8, y: 36, group: 'armor', label: 'Zbroja' },
+       ...playerInv(84),
+     ],
+   },
+ 
+   donkey: {
+     name: 'donkey',
+-    title: 'Donkey',
++    title: 'Osioł',
+     backgroundTexture: '1.21.11/textures/gui/container/horse.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -583,7 +583,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+     entityPlaceholder: 'horse',
+     slots: [
+       // Saddle (0); slot 1 (horse armor) is absent for donkeys — gap is intentional
+-      { x: 8, y: 18, group: 'saddle', label: 'Saddle' },
++      { x: 8, y: 18, group: 'saddle', label: 'Siodło' },
+       // Chest items start at index 2; explicit index jumps the counter over the gap
+       ...gridSlots(5, 3, 80, 18, 'chest').map((s, i) => i === 0 ? { ...s, index: 2 } : s),
+       ...playerInv(84),
+@@ -592,14 +592,14 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   llama: {
+     name: 'llama',
+-    title: 'Llama',
++    title: 'Lama',
+     backgroundTexture: '1.21.11/textures/gui/container/horse.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+     entityDisplay: { x: 26, y: 18, width: 52, height: 52 },
+     entityPlaceholder: 'llama',
+     slots: [
+-      { x: 8, y: 18, group: 'saddle', label: 'Carpet' },
++      { x: 8, y: 18, group: 'saddle', label: 'Dywan' },
+       ...gridSlots(5, 3, 80, 18, 'chest').map((s, i) => i === 0 ? { ...s, index: 2 } : s),
+       ...playerInv(84),
+     ],
+@@ -608,7 +608,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   villager: {
+     name: 'villager',
+     aliases: ['merchant'],
+-    title: 'Villager',
++    title: 'Handel',
+     backgroundTexture: '1.14/textures/gui/container/villager2.png',
+     backgroundWidth: 276,
+     backgroundHeight: 166,
+@@ -623,7 +623,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   shulker_box: {
+     name: 'shulker_box',
+-    title: 'Shulker Box',
++    title: 'Shulker',
+     backgroundTexture: '1.21.11/textures/gui/container/shulker_box.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -635,7 +635,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   barrel: {
+     name: 'barrel',
+-    title: 'Barrel',
++    title: 'Beczka',
+     backgroundTexture: '1.21.11/textures/gui/container/shulker_box.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -648,13 +648,13 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   cartography_table: {
+     name: 'cartography_table',
+     aliases: ['cartography'],
+-    title: 'Cartography Table',
++    title: 'Stół kartografa',
+     backgroundTexture: '1.21.11/textures/gui/container/cartography_table.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+     slots: [
+-      { x: 15, y: 15, group: 'input', label: 'Map' },
+-      { x: 15, y: 52, group: 'input', label: 'Paper/Map' },
++      { x: 15, y: 15, group: 'input', label: 'Mapa' },
++      { x: 15, y: 52, group: 'input', label: 'Papier / mapa' },
+       { x: 145, y: 39, group: 'result', resultSlot: true },
+       ...playerInv(84),
+     ],
+@@ -662,14 +662,14 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   loom: {
+     name: 'loom',
+-    title: 'Loom',
++    title: 'Krosno',
+     backgroundTexture: '1.21.11/textures/gui/container/loom.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+     slots: [
+-      { x: 13, y: 26, group: 'input', label: 'Banner' },
+-      { x: 33, y: 26, group: 'input', label: 'Dye' },
+-      { x: 23, y: 45, group: 'input', label: 'Pattern' },
++      { x: 13, y: 26, group: 'input', label: 'Sztandar' },
++      { x: 33, y: 26, group: 'input', label: 'Barwnik' },
++      { x: 23, y: 45, group: 'input', label: 'Wzór' },
+       { x: 143, y: 58, group: 'result', resultSlot: true },
+       ...playerInv(84),
+     ],
+@@ -677,7 +677,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   stonecutter: {
+     name: 'stonecutter',
+-    title: 'Stonecutter',
++    title: 'Przecinarka',
+     backgroundTexture: '1.21.11/textures/gui/container/stonecutter.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -691,7 +691,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+   crafter: {
+     name: 'crafter',
+     aliases: ['crafter_3x3'],
+-    title: 'Crafter',
++    title: 'Konstruktor',
+     backgroundTexture: '1.21.11/textures/gui/container/crafter.png',
+     backgroundWidth: 176,
+     backgroundHeight: 166,
+@@ -704,7 +704,7 @@ export const inventoryDefinitions = makeInventoryDefinitions({
+ 
+   creative: {
+     name: 'creative',
+-    title: 'Creative Inventory',
++    title: 'Tryb kreatywny',
+     backgroundTexture: '1.21.11/textures/gui/container/creative_inventory/tab_items.png',
+     backgroundWidth: 195,
+     backgroundHeight: 136,

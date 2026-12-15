@@ -170,6 +170,8 @@ export const Inventory = () => {
               renderEntity={inventoryPlayerModelEnabled ? renderEntity : undefined}
               enableNotes={inventoryNotesEnabled}
               onOpenSettings={() => openOptionsMenu('inventory')}
+              // the library's version label in the corner is not for players
+              noWatermark
             />
           </InventoryProvider>
         </ScaleProvider>

@@ -24,6 +24,9 @@ overrides:
   valtio: 1.13.2
 
 patchedDependencies:
+  minecraft-inventory@0.1.47:
+    hash: 2a5042e002fdbb6946a1364af6b8296ca2073fe6b6b70016cb7a944558c8c3a8
+    path: patches/minecraft-inventory@0.1.47.patch
   minecraft-protocol:
     hash: 09462c5aa19586a0c2b55f33724cda3e415281669f5b11f7d3c8470e9eea7b99
     path: patches/minecraft-protocol@1.68.0.patch
@@ -157,7 +160,7 @@ importers:
         version: 3.117.0
       minecraft-inventory:
         specifier: ^0.1.47
-        version: 0.1.47(@xmcl/text-component@2.1.3)(mc-assets@0.2.91)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.1.47(patch_hash=2a5042e002fdbb6946a1364af6b8296ca2073fe6b6b70016cb7a944558c8c3a8)(@xmcl/text-component@2.1.3)(mc-assets@0.2.91)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       minecraft-protocol:
         specifier: github:PrismarineJS/node-minecraft-protocol#master
         version: https://codeload.github.com/PrismarineJS/node-minecraft-protocol/tar.gz/dacf62ef40cc559429537a303ac246ee9cede175(patch_hash=09462c5aa19586a0c2b55f33724cda3e415281669f5b11f7d3c8470e9eea7b99)(encoding@0.1.13)
@@ -14637,7 +14640,7 @@ snapshots:
 
   minecraft-folder-path@1.2.0: {}
 
-  minecraft-inventory@0.1.47(@xmcl/text-component@2.1.3)(mc-assets@0.2.91)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  minecraft-inventory@0.1.47(patch_hash=2a5042e002fdbb6946a1364af6b8296ca2073fe6b6b70016cb7a944558c8c3a8)(@xmcl/text-component@2.1.3)(mc-assets@0.2.91)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       '@xmcl/text-component': 2.1.3
       react: 18.3.1
