@@ -24,17 +24,29 @@ export default () => {
   }
 
   useEffect(() => {
-    bot.on('bossBarCreated', (bossBar) => {
+    // servers often send their boss bars right after the join, before this overlay mounts: start from what mineflayer already has
+    // (bot.bossBars is a getter of its boss_bar plugin, missing from its typings)
+    const known: unknown[] = (bot as unknown as { bossBars?: unknown[] }).bossBars ?? []
+    for (const bossBar of known) addBossBar(bossBar as BossBarType)
+    const onCreated = (bossBar) => {
       addBossBar(bossBar as BossBarType)
-    })
-    bot.on('bossBarUpdated', (bossBar) => {
+    }
+    const onUpdated = (bossBar) => {
       if (!bossBar) return
       addBossBar(bossBar as BossBarType)
-    })
-    bot.on('bossBarDeleted', (bossBar) => {
+    }
+    const onDeleted = (bossBar) => {
       if (!bossBar) return
       removeBossBar(bossBar as BossBarType)
-    })
+    }
+    bot.on('bossBarCreated', onCreated)
+    bot.on('bossBarUpdated', onUpdated)
+    bot.on('bossBarDeleted', onDeleted)
+    return () => {
+      bot.off('bossBarCreated', onCreated)
+      bot.off('bossBarUpdated', onUpdated)
+      bot.off('bossBarDeleted', onDeleted)
+    }
   }, [])
 
   return (
