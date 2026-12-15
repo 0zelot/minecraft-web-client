@@ -16,7 +16,7 @@
 
   align-items: center;
   padding: 6px calc(6px + env(safe-area-inset-right) / 2) 6px calc(6px + env(safe-area-inset-left) / 2);
-  font-family: minecraft, mojangles, monospace;
+  font-family: 'NightLand Pixel', monospace;
   /* one line box for text and icons: they centre on the same axis */
   line-height: 1;
   color: var(--settings-text);

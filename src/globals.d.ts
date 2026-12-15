@@ -72,5 +72,9 @@ declare module '*.zip?url' {
   const url: string
   export default url
 }
+declare module '*.woff2?url' {
+  const url: string
+  export default url
+}
 
 declare interface Window extends Record<string, any> { }

@@ -1,11 +1,6 @@
-import { loadSound } from '../basicSounds'
-import buttonClickMp3 from '../../assets/button_click.mp3'
 import { ButtonProvider } from './Button'
 
-void loadSound('button_click.mp3', buttonClickMp3)
-
+// no click sound: the game's own sound may not be in the build, and NightLand has none of its own yet
 export default ({ children }) => {
-  return <ButtonProvider onClick={() => {
-    window.playSound('button_click.mp3')
-  }}>{children}</ButtonProvider>
+  return <ButtonProvider onClick={() => {}}>{children}</ButtonProvider>
 }

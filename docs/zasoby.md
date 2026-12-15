@@ -54,3 +54,34 @@ Dozwolone licencje: `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `CC-BY-SA-3.0`, `CC-BY-
 Wpis dotyczy konkretnych bajtów, więc po zmianie pliku trzeba zaktualizować `sha256`.
 
 Wpisy, których nie ma już w buildzie, audyt wypisuje jako ostrzeżenie (nie błąd), żeby manifest nie puchł.
+
+## Fonty
+
+Font gry (czat, HUD, ekwipunek, napisy na tabliczkach): **Departure Mono** 1.500, Helena Zhang, SIL OFL 1.1
+(`assets/fonts/DepartureMono.woff2`, licencja obok). To podzbiór: łacina z polskimi znakami i podstawowa
+interpunkcja, 8 KB. Rejestruje go `src/nightland/fonts.ts` pod nazwą `NightLand Pixel`, a dodatkowo pod nazwami
+`mojangles` i `minecraft`, o które prosi kod renderera (tabliczki, nazwy graczy). To tylko nazwy w CSS: plik jest ten sam.
+
+Ekrany NightLand (start, stany połączenia, okna serwera) używają fontów systemowych.
+
+## Dźwięki
+
+Klient nie zawiera żadnych dźwięków. Nazwy zdarzeń dźwiękowych pochodzą z danych protokołu (`minecraft-data`),
+a pliki gra bierze wyłącznie z paczki zasobów serwera:
+
+- `assets/<przestrzeń>/sounds.json` w każdej przestrzeni nazw paczki (np. `minecraft`, `nightland`), w zwykłym formacie
+  (wpisy jako napisy albo obiekty z `name`, `volume`, `weight`, `attenuation_distance`, `type: "event"`);
+- pliki `assets/<przestrzeń>/sounds/<ścieżka>.ogg`;
+- dźwięki podane jako adres `https://…` (rozszerzenie: `timeout` w ms).
+
+Bez takiej paczki gra jest cicha. Usunięte zostały skrypty, które pobierały dźwięki gry z serwerów Mojanga
+(`prepareSounds.mjs`, `embeddedSounds.mjs`, `downloadSoundsMap.mjs`, `uploadSound*.ts`), oraz dźwięk kliknięcia.
+
+## Tła, panoramy, logo
+
+Usunięte: panoramy ekranu tytułowego, tło ładowania, napis „Java Edition”, `gui.png`, tekstury pękania bloków
+z `assets/`, logo upstreamu (zastąpione tymczasową ikoną NightLand), teksty powitalne (splash). Trójwymiarowe tło menu
+renderera jest wyłączone: ekrany NightLand mają własne tło.
+
+Mapy źródeł w buildzie produkcyjnym nie zawierają treści źródeł (`nosources-source-map`): śledzenie błędów dalej
+wskazuje pliki i linie, a mapy nie powielają każdego modułu, także obrazków z zależności, które nie trafiły do kodu.

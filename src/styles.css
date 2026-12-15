@@ -108,7 +108,7 @@ body {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  font-family: minecraft, mojangles, monospace;
+  font-family: 'NightLand Pixel', monospace;
   z-index: -5;
   touch-action: none;
 }
@@ -169,15 +169,7 @@ body {
   border: var(--border);
 }
 
-@font-face {
-  font-family: minecraft;
-  src: url(../assets/minecraftia.woff);
-}
-
-@font-face {
-  font-family: mojangles;
-  src: url(../assets/mojangles.ttf?inline);
-}
+/* The game font (Departure Mono) is registered from src/nightland/fonts.ts, under 'NightLand Pixel', mojangles and minecraft. */
 
 #ui-root {
   position: fixed;

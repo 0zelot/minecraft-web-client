@@ -119,7 +119,7 @@
   width: 100%;
   height: 100%;
   white-space: pre-wrap;
-  font-family: minecraft;
+  font-family: 'NightLand Pixel', monospace;
   font-size: 10px;
   padding: 10px;
 }
@@ -135,7 +135,7 @@
   border: none;
   outline: none;
   resize: none;
-  font-family: minecraft;
+  font-family: 'NightLand Pixel', monospace;
   font-size: 10px;
   background-color: transparent;
   box-shadow: none;
@@ -168,7 +168,7 @@
 
 .inside Button.controlPrev {
   position: absolute !important;
-  background-image: url('./book_icons/prev.webp');
+  background-image: url('./book_icons/prev.svg');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -178,11 +178,11 @@
   padding: 4%;
 }
 .inside Button.controlPrev:active {
-  background-image: url('./book_icons/prev-click.webp') !important;
+  background-image: url('./book_icons/prev-click.svg') !important;
 }
 .inside Button.controlNext {
   position: absolute !important;
-  background-image: url('./book_icons/next.webp') !important;
+  background-image: url('./book_icons/next.svg') !important;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -192,7 +192,7 @@
   padding: 4%;
 }
 .inside Button.controlNext:active {
-  background-image: url('./book_icons/next-click.webp') !important;
+  background-image: url('./book_icons/next-click.svg') !important;
 }
 
 .actions {
@@ -207,7 +207,7 @@
 
 .actions button {
   cursor: pointer;
-  font-family: minecraft;
+  font-family: 'NightLand Pixel', monospace;
   width: 45%;
 }
 

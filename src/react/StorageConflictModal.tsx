@@ -36,7 +36,7 @@ export default () => {
         padding: '20px',
         margin: '10px',
         color: '#FFFFFF',
-        fontFamily: 'minecraft, monospace',
+        fontFamily: '"NightLand Pixel", monospace',
         textAlign: 'center',
         zIndex: 1000,
         position: 'fixed',

@@ -5,7 +5,7 @@ import PrismarineBlock from 'prismarine-block'
 import PrismarineItem from 'prismarine-item'
 import { miscUiState } from './globalState'
 import { options } from './optionsStorage'
-import { downloadSoundsIfNeeded } from './sounds/botSoundSystem'
+import { GAME_FONT_FAMILY } from './nightland/fonts'
 
 export type ConnectOptions = {
   /** player nickname (offline mode) */
@@ -40,7 +40,7 @@ export const downloadAllMinecraftData = async (reporter?: AssetDownloadReporter)
 }
 
 const loadFonts = async () => {
-  const FONT_FAMILY = 'mojangles'
+  const FONT_FAMILY = GAME_FONT_FAMILY
   if (!document.fonts.check(`1em ${FONT_FAMILY}`)) {
     // todo instead re-render signs on load
     await document.fonts.load(`1em ${FONT_FAMILY}`).catch(() => {
@@ -50,11 +50,8 @@ const loadFonts = async () => {
 }
 
 export const downloadOtherGameData = async (reporter?: AssetDownloadReporter) => {
+  // no sound files to download: sounds come only from the server's resource pack (src/sounds/soundsMap.ts)
   reporter?.('fonts', false)
-  reporter?.('sounds', false)
-
-  await Promise.all([
-    loadFonts().then(() => reporter?.('fonts', true)),
-    downloadSoundsIfNeeded().then(() => reporter?.('sounds', true))
-  ])
+  await loadFonts()
+  reporter?.('fonts', true)
 }

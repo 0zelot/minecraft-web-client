@@ -84,7 +84,7 @@ const FullscreenTime = () => {
         borderRadius: '2px',
         fontSize: 8,
         color: 'white',
-        fontFamily: 'minecraft, mojangles, monospace',
+        fontFamily: '"NightLand Pixel", monospace',
         zIndex: 1,
         pointerEvents: 'none'
       }}

@@ -1,9 +1,9 @@
 import { AllKeyCodes } from 'contro-max'
 import { useState, useEffect } from 'react'
-import triangle from './ps_icons/playstation_triangle_console_controller_gamepad_icon.svg'
-import square from './ps_icons/playstation_square_console_controller_gamepad_icon.svg'
-import circle from './ps_icons/circle_playstation_console_controller_gamepad_icon.svg'
-import cross from './ps_icons/cross_playstation_console_controller_gamepad_icon.svg'
+import triangle from './gamepad_icons/triangle.svg'
+import square from './gamepad_icons/square.svg'
+import circle from './gamepad_icons/circle.svg'
+import cross from './gamepad_icons/cross.svg'
 import { parseBindingName } from './parseKeybindingName'
 
 

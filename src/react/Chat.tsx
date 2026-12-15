@@ -151,7 +151,7 @@ const ChatBase = ({
         fontSize: '9px',
         color: 'white',
         textShadow: '1px 1px 0px #3f3f3f',
-        fontFamily: 'mojangles, minecraft, monospace',
+        fontFamily: '"NightLand Pixel", monospace',
         padding: '2px 4px',
         borderRadius: '2px',
         width: '100%',

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 720" shape-rendering="crispEdges">
+  <!-- NightLand, CC0: a single page with a stitched binding -->
+  <rect x="0" y="0" width="584" height="720" rx="20" fill="#4a2f1c"/>
+  <rect x="10" y="10" width="564" height="700" rx="14" fill="#7a3b26"/>
+  <rect x="30" y="26" width="526" height="668" fill="#f6eedb"/>
+  <rect x="30" y="26" width="526" height="8" fill="#e6d9bb"/>
+  <g fill="#b23a2b">
+    <rect x="40" y="50" width="8" height="18"/><rect x="40" y="98" width="8" height="18"/><rect x="40" y="146" width="8" height="18"/>
+    <rect x="40" y="194" width="8" height="18"/><rect x="40" y="242" width="8" height="18"/><rect x="40" y="290" width="8" height="18"/>
+    <rect x="40" y="338" width="8" height="18"/><rect x="40" y="386" width="8" height="18"/><rect x="40" y="434" width="8" height="18"/>
+    <rect x="40" y="482" width="8" height="18"/><rect x="40" y="530" width="8" height="18"/><rect x="40" y="578" width="8" height="18"/>
+    <rect x="40" y="626" width="8" height="18"/>
+  </g>
+</svg>

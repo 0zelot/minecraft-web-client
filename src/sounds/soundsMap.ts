@@ -1,28 +1,13 @@
 import fs from 'fs'
 import path from 'path'
-import { versionsMapToMajor, versionToMajor, versionToNumber } from 'minecraft-renderer/src/lib/utils'
 
 import { stopAllSounds } from '../basicSounds'
 import { musicSystem } from './musicSystem'
 import { computeEffectiveVolume, DEFAULT_ATTENUATION_DISTANCE } from './soundAttenuation'
-import { parseSoundMapVariant, type SoundEntry } from './soundMapFormat'
-import { getEmbeddedSoundUrl } from './embeddedSounds'
 
-interface SoundMeta {
-  format: string
-  baseUrl: string
-}
-
-interface SoundData {
-  volume: number
-  path: string
-}
-
-interface SoundMapData {
-  allSoundsMap: Record<string, Record<string, string>>
-  soundsLegacyMap: Record<string, string[]>
-  soundsMeta: SoundMeta
-}
+// NightLand ships no sound files (none of the game's sounds may be in the build). The sound system knows only the names of
+// the sound events (protocol data from minecraft-data), and plays a sound only when the server's resource pack has it in
+// its assets/minecraft/sounds.json. Without such a pack the game is silent, apart from sounds the server sends as URLs.
 
 interface BlockSoundMap {
   [blockName: string]: string
@@ -30,202 +15,114 @@ interface BlockSoundMap {
 
 interface ResourcePackSoundEntry {
   name: string
+  type?: 'file' | 'event'
   stream?: boolean
   volume?: number
+  weight?: number
+  /** NightLand extension: load timeout for sounds given as URLs */
   timeout?: number
   attenuation_distance?: number
 }
 
 interface ResourcePackSound {
-  category: string
-  sounds: ResourcePackSoundEntry[]
+  category?: string
+  /** an entry is either a file name or an object */
+  sounds: Array<ResourcePackSoundEntry | string>
 }
 
 interface ResourcePackSoundsJson {
   [soundId: string]: ResourcePackSound
 }
 
+/** registry id (0-based, the order of the sound_event registry) → sound event name */
+export type SoundNames = Record<number, string>
+
+/**
+ * minecraft-data's sounds of a version → registry ids. Its ids start at 0 in older versions and at 1 (registry id + 1) in
+ * newer ones; both lists start with the first registry entry, so the smallest id is registry id 0.
+ */
+export function soundNamesFromMcData (sounds: Record<string, { id: number, name: string }> | Array<{ id: number, name: string }> | undefined): SoundNames {
+  const list = Object.values(sounds ?? {})
+  if (!list.length) return {}
+  const first = Math.min(...list.map(s => s.id))
+  const names: SoundNames = {}
+  for (const { id, name } of list) names[id - first] = name
+  return names
+}
+
 export class SoundMap {
-  private readonly soundsPerName: Record<string, SoundEntry[]>
-  soundsIdToName: Record<string, string>
-  private readonly existingResourcePackPaths: Set<string>
+  /** registry id → name, for sound packets that send an id */
+  readonly soundsIdToName: Record<string, string>
+  private readonly knownNames: Set<string>
   private activeResourcePackBasePath: string | undefined
-  private activeResourcePackSoundsJson: ResourcePackSoundsJson | undefined
-  noVersionIdMapping = false
+  /** sound event (namespaced unless minecraft) → its sounds.json entry */
+  private activeResourcePackSounds = new Map<string, ResourcePackSound>()
 
-  constructor (
-    private readonly soundData: SoundMapData,
-    private readonly version: string
-  ) {
-    // First try exact version match
-    let soundsMap = soundData.allSoundsMap[this.version]
-
-    if (!soundsMap) {
-      // If no exact match, try major version
-      const allSoundsMajor = versionsMapToMajor(soundData.allSoundsMap)
-      soundsMap = allSoundsMajor[versionToMajor(version)]
-
-      if (!soundsMap) {
-        // If still no match, use first available mapping
-        soundsMap = Object.values(allSoundsMajor)[0]
-      }
-
-      this.noVersionIdMapping = true
-    }
-
-    // Create both mappings
+  constructor (soundNames: SoundNames) {
     this.soundsIdToName = {}
-    this.soundsPerName = {}
-
-    for (const [id, soundsStr] of Object.entries(soundsMap)) {
-      const sounds = soundsStr.split(',').map(s => parseSoundMapVariant(s))
-
-      const [idPart, namePart] = id.split(';')
-      this.soundsIdToName[idPart] = namePart
-
-      this.soundsPerName[namePart] = sounds
-    }
+    for (const [id, name] of Object.entries(soundNames)) this.soundsIdToName[id] = name
+    this.knownNames = new Set(Object.values(soundNames))
   }
 
+  /** Reads the sounds.json of every namespace of the pack (the one with sounds; see getActiveResourcepackBasePath). */
   async updateActiveResourcePackBasePath (basePath: string | undefined) {
     this.activeResourcePackBasePath = basePath
-    if (!basePath) {
-      this.activeResourcePackSoundsJson = undefined
-      return
-    }
-
-    let soundsJsonContent: string | undefined
-    try {
-      const soundsJsonPath = path.join(basePath, 'assets/minecraft/sounds.json')
-      soundsJsonContent = await fs.promises.readFile(soundsJsonPath, 'utf8')
-    } catch (err) {}
-    try {
-      if (soundsJsonContent) {
-        this.activeResourcePackSoundsJson = JSON.parse(soundsJsonContent)
+    this.activeResourcePackSounds = new Map()
+    if (!basePath) return
+    const namespaces = await fs.promises.readdir(path.join(basePath, 'assets')).catch(() => [] as string[])
+    for (const namespace of namespaces) {
+      let content: string
+      try {
+        content = await fs.promises.readFile(path.join(basePath, 'assets', namespace, 'sounds.json'), 'utf8')
+      } catch {
+        continue
       }
-    } catch (err) {
-      console.warn('Failed to parse sounds.json from resourcepack', err)
-      this.activeResourcePackSoundsJson = undefined
+      try {
+        const json = JSON.parse(content) as ResourcePackSoundsJson
+        for (const [event, sound] of Object.entries(json)) {
+          if (!Array.isArray(sound?.sounds)) continue
+          this.activeResourcePackSounds.set(namespace === 'minecraft' ? event : `${namespace}:${event}`, sound)
+        }
+      } catch (err) {
+        console.warn(`[sounds] assets/${namespace}/sounds.json of the server resource pack cannot be read`, err)
+      }
     }
   }
 
-  async updateExistingResourcePackPaths () {
-    if (!this.activeResourcePackBasePath) return
-    // todo support sounds.js from resource pack
-    const soundsBasePath = path.join(this.activeResourcePackBasePath, 'assets/minecraft/sounds')
-    // scan recursively for sounds files
-    const scan = async (dir: string) => {
-      const entries = await fs.promises.readdir(dir, { withFileTypes: true })
-      for (const entry of entries) {
-        const entryPath = path.join(dir, entry.name)
-        if (entry.isDirectory()) {
-          await scan(entryPath)
-        } else if (entry.isFile() && entry.name.endsWith('.ogg')) {
-          const relativePath = path.relative(soundsBasePath, entryPath)
-          this.existingResourcePackPaths.add(relativePath)
-        }
-      }
-    }
+  /** a playable URL for a sound event, from the server's resource pack only */
+  async getSoundUrl (soundKey: string, volume = 1, depth = 0): Promise<{ url: string; volume: number; attenuationDistance: number; timeout?: number } | undefined> {
+    const key = soundKey.replace(/^minecraft:/, '')
+    const event = this.activeResourcePackSounds.get(key)
+    const basePath = this.activeResourcePackBasePath
+    if (!event?.sounds.length || !basePath || depth > 4) return undefined
 
-    await scan(soundsBasePath)
-  }
-
-  async getSoundUrl (soundKey: string, volume = 1): Promise<{ url: string; volume: number; attenuationDistance: number; timeout?: number } | undefined> {
-    const effectiveVolume = (soundEntryVolume: number) => computeEffectiveVolume(soundEntryVolume, volume)
-
-    // First check resource pack sounds.json
-    if (this.activeResourcePackSoundsJson && soundKey in this.activeResourcePackSoundsJson) {
-      const rpSound = this.activeResourcePackSoundsJson[soundKey]
-      // Pick a random sound from the resource pack
-      const sound = rpSound.sounds[Math.floor(Math.random() * rpSound.sounds.length)]
-      const soundVolume = sound.volume ?? 1
-      const attenuationDistance = sound.attenuation_distance ?? DEFAULT_ATTENUATION_DISTANCE
-
-      if (this.activeResourcePackBasePath) {
-        const tryFormat = async (format: string) => {
-          try {
-            if (sound.name.startsWith('http://') || sound.name.startsWith('https://')) {
-              return {
-                url: sound.name,
-                volume: effectiveVolume(soundVolume),
-                attenuationDistance,
-                timeout: sound.timeout
-              }
-            }
-            const resourcePackPath = path.join(this.activeResourcePackBasePath!, `/assets/minecraft/sounds/${sound.name}.${format}`)
-            const fileData = await fs.promises.readFile(resourcePackPath)
-            return {
-              url: `data:audio/${format};base64,${fileData.toString('base64')}`,
-              volume: effectiveVolume(soundVolume),
-              attenuationDistance
-            }
-          } catch (err) {
-            return null
-          }
-        }
-
-        const result = await tryFormat(this.soundData.soundsMeta.format)
-        if (result) return result
-
-        if (this.soundData.soundsMeta.format !== 'ogg') {
-          const oggResult = await tryFormat('ogg')
-          if (oggResult) return oggResult
-        }
-      }
-    }
-
-    // Fall back to vanilla sounds if no resource pack sound found
-    const sounds = this.soundsPerName[soundKey]
-    if (!sounds?.length) return undefined
-
-    // Pick a random sound based on weights
-    const totalWeight = sounds.reduce((sum, s) => sum + s.weight, 0)
+    const entries = event.sounds.map(entry => (typeof entry === 'string' ? { name: entry } : entry))
+    const totalWeight = entries.reduce((sum, entry) => sum + (entry.weight ?? 1), 0)
     let random = Math.random() * totalWeight
-    const sound = sounds.find(s => {
-      random -= s.weight
+    const entry = entries.find(e => {
+      random -= e.weight ?? 1
       return random <= 0
-    }) ?? sounds[0]
+    }) ?? entries[0]
+    const entryVolume = computeEffectiveVolume(entry.volume ?? 1, volume)
+    const attenuationDistance = entry.attenuation_distance ?? DEFAULT_ATTENUATION_DISTANCE
 
-    const embeddedUrl = getEmbeddedSoundUrl(sound.file)
-    if (embeddedUrl) {
-      return {
-        url: embeddedUrl,
-        volume: effectiveVolume(sound.volume),
-        attenuationDistance: sound.attenuationDistance
-      }
+    if (entry.type === 'event') return this.getSoundUrl(entry.name, volume * (entry.volume ?? 1), depth + 1)
+    if (/^https?:\/\//.test(entry.name)) {
+      return { url: entry.name, volume: entryVolume, attenuationDistance, timeout: entry.timeout }
     }
-
-    const versionedSound = this.getVersionedSound(sound.file)
-
-    const url = this.soundData.soundsMeta.baseUrl.replace(/\/$/, '') +
-      (versionedSound ? `/${versionedSound}` : '') +
-      '/minecraft/sounds/' +
-      sound.file +
-      '.' +
-      this.soundData.soundsMeta.format
-
-    return {
-      url,
-      volume: effectiveVolume(sound.volume),
-      attenuationDistance: sound.attenuationDistance
+    const [namespace, file] = entry.name.includes(':') ? entry.name.split(':', 2) : ['minecraft', entry.name]
+    try {
+      const data = await fs.promises.readFile(path.join(basePath, 'assets', namespace, 'sounds', `${file}.ogg`))
+      return { url: `data:audio/ogg;base64,${data.toString('base64')}`, volume: entryVolume, attenuationDistance }
+    } catch {
+      return undefined
     }
-  }
-
-  private getVersionedSound (item: string): string | undefined {
-    const verNumber = versionToNumber(this.version)
-    const entries = Object.entries(this.soundData.soundsLegacyMap)
-    for (const [itemsVer, items] of entries) {
-      if (items.includes(item) && verNumber <= versionToNumber(itemsVer)) {
-        return itemsVer
-      }
-    }
-    return undefined
   }
 
   getBlockSound (blockName: string, category: string, fallback: string): string {
     const mappedName = blockSoundAliases[blockName] ?? blockName
     const key = `block.${mappedName}.${category}`
-    return this.soundsPerName[key] ? key : fallback
+    return this.knownNames.has(key) ? key : fallback
   }
 
   getStepSound (blockName: string): string {
@@ -242,18 +139,10 @@ export class SoundMap {
   }
 }
 
-export function createSoundMap (version: string): SoundMap | null {
-  const globalObject = window as {
-    allSoundsMap?: Record<string, Record<string, string>>,
-    allSoundsVersionedMap?: Record<string, string[]>,
-    allSoundsMeta?: { format: string, baseUrl: string }
-  }
-  if (!globalObject.allSoundsMap) return null
-  return new SoundMap({
-    allSoundsMap: globalObject.allSoundsMap,
-    soundsLegacyMap: globalObject.allSoundsVersionedMap ?? {},
-    soundsMeta: globalObject.allSoundsMeta!
-  }, version)
+export function createSoundMap (sounds = (globalThis as { loadedData?: { sounds?: Parameters<typeof soundNamesFromMcData>[0] } }).loadedData?.sounds): SoundMap | null {
+  const names = soundNamesFromMcData(sounds)
+  if (!Object.keys(names).length) return null
+  return new SoundMap(names)
 }
 
 // Block name mappings for sound effects

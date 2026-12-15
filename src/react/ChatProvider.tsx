@@ -22,7 +22,7 @@ const TypingIndicatorOverlay = () => {
     fontSize: '9px',
     color: 'white',
     textShadow: '1px 1px 0px #3f3f3f',
-    fontFamily: 'mojangles, minecraft, monospace',
+    fontFamily: '"NightLand Pixel", monospace',
     padding: '2px 4px',
     /* Portal to body so we're above hotbar (z-index 8). Below modals (12). When modals open, --has-modals-z becomes -1 */
     zIndex: 'var(--has-modals-z, 11)',

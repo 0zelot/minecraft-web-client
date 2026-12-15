@@ -2,15 +2,11 @@ import { Vec3 } from 'vec3'
 import { subscribe } from 'valtio'
 import {
   AppViewer,
-  getInitialPlayerState,
-  MENU_BACKGROUND_MC_VERSION,
-  menuBackgroundOptionsFromStorage,
-  type MenuBackgroundOptions
+  getInitialPlayerState
 } from 'minecraft-renderer/src'
 import { generateGuiAtlas } from 'minecraft-renderer/src/lib/guiRenderer'
 import { BotEvents, type EntityMovedMetadata } from 'mineflayer'
 import { activeModalStack, miscUiState } from './globalState'
-import { options } from './optionsStorage'
 import { watchOptionsAfterWorldViewInit } from './watchOptions'
 import { updateLightRemeshBlockKey } from './mineflayer/updateLightRemeshKey'
 import { buildEntityRenderHints } from './boatRenderHints'
@@ -30,27 +26,14 @@ appViewer.onWorldStart = () => {
   }
 }
 
-const prepareMenuBackgroundAssets = async (opts: MenuBackgroundOptions) => {
-  if (!opts.useMinecraftTextures) return
-  const { loadMinecraftData } = await import('./connect')
-  await loadMinecraftData(MENU_BACKGROUND_MC_VERSION)
-  appViewer.resourcesManager.currentConfig = {
-    version: MENU_BACKGROUND_MC_VERSION,
-    texturesVersion: options.useVersionsTextures || undefined,
-    noInventoryGui: true
-  }
-  await appViewer.resourcesManager.updateAssetsData({})
-}
-
 const initialMenuStart = async () => {
   if (appViewer.currentDisplay === 'world') {
     appViewer.resetBackend(true)
   }
   const demo = new URLSearchParams(window.location.search).get('demo')
   if (!demo) {
-    const menuBackgroundOpts = menuBackgroundOptionsFromStorage(options)
-    await prepareMenuBackgroundAssets(menuBackgroundOpts)
-    appViewer.startMenuBackground(menuBackgroundOpts)
+    // NightLand: no 3D scene behind the menus. The start and status screens have their own background, the classic scene
+    // shows the game's panorama and the v2 one loads the game's textures before connecting.
     return
   }
 

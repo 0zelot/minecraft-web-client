@@ -2,6 +2,7 @@
 import './importsWorkaround'
 import './styles.css'
 import './nightland/theme.css'
+import { registerGameFonts } from './nightland/fonts'
 import './nightland/lang'
 import './testCrasher'
 import './globals'
@@ -77,6 +78,8 @@ import { isPlayground } from './playgroundIntegration'
 import { appLoadBackend } from './appViewerLoad'
 import { getCameraMovementMode, shouldSnapCameraOnMount } from './cameraMovementMode'
 import { getServerTarget, resolveWsProxyUrl } from './nightland/serverConfig'
+
+registerGameFonts()
 
 window.debug = debug
 

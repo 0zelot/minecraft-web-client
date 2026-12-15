@@ -13,7 +13,7 @@
   /* above the settings and other screens it is opened from */
   z-index: 14;
   padding: 8px calc(8px + env(safe-area-inset-right) / 2) 8px calc(8px + env(safe-area-inset-left) / 2);
-  font-family: minecraft, mojangles, monospace;
+  font-family: 'NightLand Pixel', monospace;
   line-height: 1;
   color: var(--settings-text);
   text-shadow: 1px 1px #000;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 145" shape-rendering="crispEdges">
+  <!-- NightLand, CC0: page arrow -->
+  <g transform="translate(256 0) scale(-1 1)">
+    <polygon fill="#1b3049" points="20,64 160,64 160,24 248,84 160,144 160,104 20,104"/>
+    <polygon fill="#3d6e9f" points="12,56 152,56 152,16 240,76 152,136 152,96 12,96"/>
+  </g>
+</svg>

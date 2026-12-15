@@ -180,7 +180,7 @@ body.rotated .chat-messages-wrapper.display-mobile.chat-opened {
   margin: 0px;
   line-height: 100%;
   text-shadow: 1px 1px 0px #3f3f3f;
-  font-family: mojangles, minecraft, monospace;
+  font-family: 'NightLand Pixel', monospace;
   max-height: var(--chatHeight);
 }
 

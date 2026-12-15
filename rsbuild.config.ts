@@ -17,7 +17,6 @@ import { genLargeDataAliases } from './scripts/genLargeDataAliases'
 import { compressSingleFile } from './scripts/compressSingleFile.mjs'
 import { pngDataUrlsToWebp } from './scripts/webpImages.mjs'
 // @ts-ignore
-import { buildEmbeddedSounds } from './scripts/embeddedSounds.mjs'
 import sharp from 'sharp'
 import supportedVersions from './src/supportedVersions.mjs'
 import { startWsServer } from './scripts/wsServer'
@@ -150,8 +149,10 @@ const appConfig = defineConfig({
             'sharp'
         ],
         sourceMap: {
-            js: 'source-map',
-            css: true,
+            // production maps carry no source text: stack traces still map to files and lines, but the maps do not
+            // repeat every bundled module (some dependencies carry images of the game that tree shaking drops)
+            js: dev ? 'source-map' : 'nosources-source-map',
+            css: dev,
         },
         minify: {
             // js: false,
@@ -256,14 +257,14 @@ const appConfig = defineConfig({
                     genLargeDataAliases(SINGLE_FILE_BUILD || process.env.ALWAYS_COMPRESS_LARGE_DATA !== 'false')
                     fs.mkdirSync('./dist', { recursive: true })
                     fsExtra.copySync('./node_modules/mc-assets/dist/other-textures/latest/entity', './dist/textures/entity')
-                    fsExtra.copySync('./assets/background', './dist/background')
                     fs.copyFileSync('./assets/favicon.png', './dist/favicon.png')
                     fs.copyFileSync('./assets/playground.html', './dist/playground.html')
                     fs.copyFileSync('./assets/manifest.json', './dist/manifest.json')
+                    // linked from the footer of every screen ("Autorzy i licencje"), with the license it points to
+                    fs.copyFileSync('./CREDITS.md', './dist/CREDITS.md')
+                    fs.copyFileSync('./LICENSE', './dist/LICENSE.txt')
                     fs.copyFileSync('./assets/config.html', './dist/config.html')
                     fs.copyFileSync('./assets/debug-inputs.html', './dist/debug-inputs.html')
-                    fs.copyFileSync('./assets/loading-bg.jpg', './dist/loading-bg.jpg')
-                    fs.copyFileSync('./assets/mojangles.ttf', './dist/mojangles.ttf')
                     if (fs.existsSync('./assets/release.json')) {
                         fs.copyFileSync('./assets/release.json', './dist/release.json')
                     }
@@ -271,10 +272,6 @@ const appConfig = defineConfig({
                     if (configSource === 'REMOTE') {
                         fs.writeFileSync('./dist/config.json', JSON.stringify(configJson, undefined, 2), 'utf8')
                     }
-                    if (fs.existsSync('./generated/sounds.js')) {
-                        fs.copyFileSync('./generated/sounds.js', './dist/sounds.js')
-                    }
-                    // childProcess.execSync('./scripts/prepareSounds.mjs', { stdio: 'inherit' })
                     // childProcess.execSync('tsx ./scripts/genMcDataTypes.ts', { stdio: 'inherit' })
                     // childProcess.execSync('tsx ./scripts/genPixelartTypes.ts', { stdio: 'inherit' })
                     const rendererRoot = path.dirname(require.resolve('minecraft-renderer/package.json'))
@@ -327,11 +324,7 @@ const appConfig = defineConfig({
 
                             const resizedImage = (await (sharp('./assets/favicon.png') as any).resize(64).toBuffer()).toString('base64')
                             html = html.replace('favicon.png', `data:image/png;base64,${resizedImage}`)
-                            html = html.replace('src="./loading-bg.jpg"', `src="data:image/png;base64,${fs.readFileSync('./assets/loading-bg.jpg', 'base64')}"`)
                             html += '<script id="mesher-worker-code">' + fs.readFileSync('./dist/mesher.js', 'utf8') + '</script>'
-                            // basic sounds (hurt, steps, place / break, one music track), read by src/sounds/embeddedSounds.ts
-                            const embeddedSounds = await buildEmbeddedSounds()
-                            if (embeddedSounds) html += `<script type="application/json" id="embedded-sounds">${embeddedSounds}</script>`
                             // slim build: the PNG atlases as lossless WebP (about -0.6 MB)
                             if (SLIM_BUILD) {
                                 const webp = await pngDataUrlsToWebp(html)

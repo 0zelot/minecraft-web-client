@@ -1,5 +1,5 @@
 import { Vec3 } from 'vec3'
-import { versionToNumber, loadScript } from 'minecraft-renderer/src/lib/utils'
+import { versionToNumber } from 'minecraft-renderer/src/lib/utils'
 import { getThreeJsRendererMethods } from 'minecraft-renderer/src/three/threeJsMethods'
 import type { Block } from 'prismarine-block'
 import { subscribeKey } from 'valtio/utils'
@@ -7,13 +7,10 @@ import { miscUiState } from '../globalState'
 import { options } from '../optionsStorage'
 import { loadOrPlaySound } from '../basicSounds'
 import { getActiveResourcepackBasePath, resourcePackState } from '../resourcePack'
-import { showNotification } from '../react/NotificationProvider'
-import { pixelartIcons } from '../react/PixelartIcon'
 import { watchUnloadForCleanup } from '../gameUnload'
 import { createSoundMap, SoundMap } from './soundsMap'
 import { isWaterBlock, UNDERWATER_ENTER_SOUND, UNDERWATER_EXIT_SOUND, WaterSoundTracker } from './waterSounds'
 import { musicSystem } from './musicSystem'
-import { loadEmbeddedSounds } from './embeddedSounds'
 import './customSoundSystem'
 
 let soundMap: SoundMap | undefined
@@ -34,12 +31,9 @@ subscribeKey(miscUiState, 'gameLoaded', async () => {
   }
 
   console.log(`Loading sounds for version ${bot.version}. Resourcepack state: ${JSON.stringify(resourcePackState)}`)
-  soundMap = createSoundMap(bot.version) ?? undefined
+  soundMap = createSoundMap() ?? undefined
   globalThis.soundMap = soundMap
   if (!soundMap) return
-  if (soundMap.noVersionIdMapping) {
-    showNotification('No exact sound ID mappings for this version', undefined, false, pixelartIcons['warning-box'])
-  }
   void updateResourcePack()
   startMusicSystem()
 
@@ -330,18 +324,6 @@ subscribeKey(miscUiState, 'gameLoaded', () => {
 subscribeKey(resourcePackState, 'appliedVersion', async () => {
   await updateResourcePack()
 })
-
-export const downloadSoundsIfNeeded = async () => {
-  if (!window.allSoundsMap) {
-    // single file builds: the small inline sound pack, there is no sounds.js next to the page
-    if (loadEmbeddedSounds()) return
-    try {
-      await loadScript('./sounds.js')
-    } catch (err) {
-      console.warn('Sounds map was not generated. Sounds will not be played.')
-    }
-  }
-}
 
 export const lastPlayedSounds = {
   lastClientPlayed: [] as string[],

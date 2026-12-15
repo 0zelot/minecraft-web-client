@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- NightLand, CC0: gamepad face button -->
+  <circle cx="32" cy="32" r="30" fill="#1d2633" stroke="#0b1018" stroke-width="2"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#e57f7f" stroke-width="5"/>
+</svg>

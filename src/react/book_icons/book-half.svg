@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 899" shape-rendering="crispEdges">
+  <!-- NightLand, CC0: the left half of the open book -->
+  <rect x="0" y="0" width="760" height="899" rx="24" fill="#4a2f1c"/>
+  <rect x="12" y="12" width="740" height="875" rx="16" fill="#6b4429"/>
+  <rect x="36" y="30" width="674" height="840" fill="#f6eedb"/>
+  <rect x="36" y="30" width="674" height="10" fill="#e6d9bb"/>
+  <rect x="698" y="30" width="12" height="840" fill="#e3d4b2"/>
+</svg>

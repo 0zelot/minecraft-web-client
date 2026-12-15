@@ -53,11 +53,11 @@
 
 .debug-btn {
   font-size: 8px;
-  font-family: minecraft, mojangles, monospace;
+  font-family: 'NightLand Pixel', monospace;
 }
 
 .tab-btn {
-  font-family: pixelarticons, mojangles, monospace;
+  font-family: pixelarticons, 'NightLand Pixel', monospace;
   font-size: 8px;
 }
 

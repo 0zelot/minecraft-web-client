@@ -2,17 +2,21 @@
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url("../assets/storybook-bg.jpg");
-    background-size: cover;
-    background-position: center;
+    background: linear-gradient(160deg, #0d1724, #1b2a3d);
 }
 
+/* Departure Mono (SIL OFL 1.1), as in the client; see src/nightland/fonts.ts */
 @font-face {
-    font-family: minecraft;
-    src: url(../assets/minecraftia.woff);
+    font-family: 'NightLand Pixel';
+    src: url(../assets/fonts/DepartureMono.woff2) format('woff2');
 }
 
 @font-face {
     font-family: mojangles;
-    src: url(../assets/mojangles.ttf);
+    src: url(../assets/fonts/DepartureMono.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: minecraft;
+    src: url(../assets/fonts/DepartureMono.woff2) format('woff2');
 }
