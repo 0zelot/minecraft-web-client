@@ -226,6 +226,9 @@ const ChatBase = ({
     chatInput.current.value = newValue
     onMainInputChange()
     setTimeout(() => {
+      // keys typed since then already put the caret where it belongs; moving it now would
+      // send the start of a quickly typed message to its end
+      if (chatInput.current.value !== newValue) return
       const pos = cursorPos ?? newValue.length
       chatInput.current.setSelectionRange(pos, pos)
     }, 0)
