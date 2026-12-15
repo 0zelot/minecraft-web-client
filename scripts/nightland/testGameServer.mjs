@@ -4,7 +4,7 @@
 // from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
 // Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs), Dialog_ a server dialog one
 // (testDialogs.mjs), Text_ kick with a translated reason (TEXT_KICK_REASON), Play_ spawn in an empty world and stay (screens such as
-// the pause menu).
+// the pause menu), World_ spawn in a small world with blocks, items, mobs, chat and a login dialog (testWorld.mjs).
 //
 //   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
 import fs from 'node:fs'
@@ -15,6 +15,7 @@ import nbt from 'prismarine-nbt'
 import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
 import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
 import { dialogCustomPackets, runDialogScenario } from './testDialogs.mjs'
+import { runWorldScenario } from './testWorld.mjs'
 
 export const DEFAULT_KICK_REASON = 'NightLand test: joining through the proxy works'
 
@@ -75,6 +76,10 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
       client.write('login', { ...minecraftData(version).loginPacket, entityId: client.id, enforcesSecureChat: false })
       client.write('position', { teleportId: 1, x: 0.5, y: 80, z: 0.5, dx: 0, dy: 0, dz: 0, yaw: 0, pitch: 0, flags: {} })
       addLog(`${client.username}: spawned`)
+      return
+    }
+    if (client.username.startsWith('World_')) {
+      runWorldScenario(client, { version, log: addLog })
       return
     }
     if (client.username.startsWith('Text_')) {

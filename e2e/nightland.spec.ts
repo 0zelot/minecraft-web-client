@@ -319,3 +319,76 @@ test('dialog JSON preview (?dialogPreview): every example renders, buttons show 
   await expect(preview.getByTestId('dialog-preview-error')).toHaveText('Błędny format okna (dialog.inputs[0].key): "a b" is not a valid key (letters, digits, _ . -)')
   await expectDisclaimerReadable(page)
 })
+
+// World_ nicks spawn in a small world of the stand-in server (scripts/nightland/testWorld.mjs): blocks, items, mobs, a boss bar,
+// a login dialog like the NightLand login plugin's, chat and commands that open the other screens a player meets
+test('in the world as a player: login dialog, boss bar, chat, inventory, a chest, death and respawn, all in Polish', async ({ page }) => {
+  test.setTimeout(150_000)
+  await join(page, 'World_E2E')
+  await page.waitForFunction(() => (window as any).bot?.entity?.position !== undefined, undefined, { timeout: 60_000, polling: 500 })
+  // the chunks arrived: the ground and the row of blocks are where the server put them
+  await page.waitForFunction(() => {
+    const { bot } = window as any
+    const at = (x: number, y: number, z: number) => bot.blockAt(bot.entity.position.offset(x - bot.entity.position.x, y - bot.entity.position.y, z - bot.entity.position.z))?.name
+    return at(0, 62, 0) === 'grass_block' && at(-12, 63, 4) === 'stone'
+  }, undefined, { timeout: 30_000, polling: 500 })
+
+  // the server's login dialog: a wrong password, then the right one
+  const password = page.getByLabel('Hasło')
+  await expect(password).toBeVisible({ timeout: 15_000 })
+  await password.fill('zle-haslo')
+  await page.getByRole('button', { name: 'Zaloguj' }).click()
+  await expect(page.locator('#chat-messages')).toContainText('Złe hasło.')
+  await page.getByLabel('Hasło').fill('secret123')
+  await page.getByRole('button', { name: 'Zaloguj' }).click()
+  await expect(page.locator('#chat-messages')).toContainText('Zalogowano. Miłej gry!')
+  await expect(page.getByLabel('Hasło')).toBeHidden()
+
+  // the boss bar was sent right after the join, before the HUD was up
+  await expect(page.locator('.bossbar-title')).toHaveText('Wydarzenie: test')
+  expect(await page.evaluate(() => (window as any).bot.inventory.items().map(item => item.name).slice(0, 3))).toEqual(['golden_apple', 'diamond_sword', 'iron_pickaxe'])
+
+  // chat: a message goes to the server and comes back
+  await page.keyboard.press('KeyT')
+  await page.keyboard.type('Cześć wszystkim!')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#chat-messages')).toContainText('<World_E2E> Cześć wszystkim!')
+
+  // the inventory with its item list, in Polish
+  await page.keyboard.press('KeyE')
+  await expect(page.getByPlaceholder('Szukaj przedmiotów…')).toBeVisible()
+  await expect(page.getByText('INV 0.1.47')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.getByPlaceholder('Szukaj przedmiotów…')).toBeHidden()
+
+  // a chest opened by the server, with its title and contents
+  const command = async (text: string) => {
+    await page.keyboard.press('KeyT')
+    await page.keyboard.type(text)
+    await page.keyboard.press('Enter')
+  }
+  await command('/chest')
+  await expect(page.getByText('Skrzynia testowa')).toBeVisible()
+  await expect(page.getByLabel(/^Pole 0: /)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('Skrzynia testowa')).toBeHidden()
+
+  // death and respawn
+  await command('/die')
+  await expect(page.getByRole('heading', { name: 'Zginąłeś!' })).toBeVisible()
+  await expectDisclaimerReadable(page)
+  await page.getByText('Odrodź się').click()
+  await expect(page.getByRole('heading', { name: 'Zginąłeś!' })).toBeHidden()
+  await page.waitForFunction(() => (window as any).bot.health === 20, undefined, { timeout: 15_000 })
+})
+
+test('keybindings screen in Polish', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => (window as any).showModal({ reactType: 'keybindings' }))
+  await expect(page.getByText('Klawisze', { exact: true })).toBeVisible()
+  await expect(page.getByText('Do przodu', { exact: true })).toBeVisible()
+  await expect(page.getByText('Lewy Shift', { exact: true }).first()).toBeVisible()
+  for (const english of ['Forward', 'Toggle Sneak Or Down', 'Keybindings', 'Left Shift']) {
+    await expect(page.getByText(english, { exact: true })).toHaveCount(0)
+  }
+})
