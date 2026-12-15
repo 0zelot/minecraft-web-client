@@ -11,12 +11,10 @@
 
 .logo {
   width: min(420px, 80vw);
-  aspect-ratio: 4 / 1;
+  /* the nightland.pl logo is 1556x300 */
+  aspect-ratio: 1556 / 300;
   background: var(--nl-logo-image, none) center / contain no-repeat;
-}
-
-.logo:not([style]) {
-  min-height: 48px;
+  filter: drop-shadow(0 4px 18px rgba(74, 74, 230, 0.35));
 }
 
 .tagline {

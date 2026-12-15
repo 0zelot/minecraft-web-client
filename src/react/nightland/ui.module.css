@@ -17,7 +17,7 @@
   position: fixed;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(15, 22, 33, 0.55) 0%, rgba(15, 22, 33, 0.85) 70%, var(--nl-bg) 100%),
+    linear-gradient(180deg, rgba(2, 7, 15, 0.15) 0%, rgba(7, 15, 28, 0.45) 60%, rgba(7, 15, 28, 0.9) 100%),
     var(--nl-background-image, none) center / cover no-repeat;
   pointer-events: none;
 }

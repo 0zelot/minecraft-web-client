@@ -2,20 +2,21 @@
    Colours are variables so UI mods can restyle the whole screen without overriding every rule. */
 
 .root {
-  --settings-bg: rgba(12, 12, 16, 0.88);
-  --settings-rail-bg: rgba(0, 0, 0, 0.35);
-  --settings-border: rgba(255, 255, 255, 0.14);
-  --settings-row-hover: rgba(255, 255, 255, 0.06);
+  /* NightLand palette (src/nightland/theme.css) */
+  --settings-bg: rgba(7, 15, 28, 0.92);
+  --settings-rail-bg: rgba(2, 7, 15, 0.45);
+  --settings-border: rgba(115, 156, 200, 0.22);
+  --settings-row-hover: rgba(115, 156, 200, 0.08);
   --settings-text: #fff;
-  --settings-muted: #a8a8a8;
-  --settings-accent: #6cc349;
-  --settings-accent-bg: #3b7a26;
-  --settings-control-bg: #2b2b2b;
-  --settings-control-border: #5c5c5c;
+  --settings-muted: #9aa7b8;
+  --settings-accent: #739cc8;
+  --settings-accent-bg: #375a7f;
+  --settings-control-bg: #0c1729;
+  --settings-control-border: rgba(115, 156, 200, 0.35);
   --settings-danger: #ff6b6b;
 
   align-items: center;
-  padding: 6px calc(6px + env(safe-area-inset-right) / 2) 6px calc(6px + env(safe-area-inset-left) / 2);
+  padding: 6px calc(6px + env(safe-area-inset-right) / 2) calc(6px + var(--nl-footer-height, 0px) / var(--guiScale, 1)) calc(6px + env(safe-area-inset-left) / 2);
   font-family: 'NightLand Pixel', monospace;
   /* one line box for text and icons: they centre on the same axis */
   line-height: 1;
@@ -67,12 +68,12 @@
   max-width: 200px;
   height: 16px;
   margin-left: auto;
-  background: #000;
+  background: var(--settings-control-bg);
   border: 1px solid var(--settings-control-border);
 }
 
 .search:focus-within {
-  border-color: #fff;
+  border-color: var(--settings-accent);
 }
 
 .searchIcon {
@@ -267,7 +268,7 @@
   width: 5px;
   height: 5px;
   padding: 0;
-  background: rgb(77, 160, 255);
+  background: var(--settings-accent);
   border: none;
   cursor: pointer;
 }
@@ -364,8 +365,8 @@
   left: 3px;
   width: 14px;
   height: 12px;
-  background: #8b8b8b;
-  box-shadow: inset -1px -1px #555, inset 1px 1px #c6c6c6;
+  background: #4b6382;
+  box-shadow: inset -1px -1px #2c3b50, inset 1px 1px #8fa9c8;
   transition: left 0.12s ease-out;
 }
 
@@ -391,7 +392,7 @@
 .pickerValue:not(:disabled):hover,
 .pickerArrow:focus-visible,
 .pickerValue:focus-visible {
-  border-color: #fff;
+  border-color: var(--settings-accent);
 }
 
 .switch:disabled,

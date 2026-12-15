@@ -4,6 +4,9 @@ import { useEffect } from 'react'
 import { appReplacableResources } from '../generated/resources'
 import { BASE_HOTBAR_HEIGHT } from './HotbarRenderApp'
 
+/** GUI atlases drawn by CSS (button.module.css, slider.module.css) until a resource pack supplies them (body.nl-pack-widgets) */
+export const FLAT_BY_DEFAULT = new Set(['--widgets-gui-atlas'])
+
 export default ({ children }): React.ReactElement => {
   useEffect(() => {
     if (document.getElementById('hud-vars-style')) return
@@ -12,6 +15,8 @@ export default ({ children }): React.ReactElement => {
     const css = /* css */`
       html {
         ${Object.values(appReplacableResources).filter(r => r.cssVar).map(r => {
+      // NightLand: buttons and sliders are flat in the NightLand colours unless the server's resource pack has its own widgets
+      if (FLAT_BY_DEFAULT.has(r.cssVar!)) return `${r.cssVar}: none;`
       const repeat = r.cssVarRepeat ?? 1
       return `${r.cssVar}: ${repeatArr(`url('${r.content}')`, repeat).join(', ')};`
     }).join('\n')}

@@ -28,3 +28,18 @@
 .meta a:focus-visible {
   text-decoration: underline;
 }
+
+/* over a menu of the game: pinned to the bottom of the window, on a dark band so it stays readable over the game */
+.overScreen {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, var(--nl-overlay) 45%);
+  padding-top: var(--nl-space-3);
+  pointer-events: none;
+}
+
+.overScreen a {
+  pointer-events: auto;
+}

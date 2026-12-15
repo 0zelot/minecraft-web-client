@@ -353,6 +353,8 @@ const updateAllReplacableTextures = async () => {
     } else {
       document.body.style.setProperty(varName, '')
     }
+    // the pack's own button and slider textures replace the flat NightLand ones (button.module.css, slider.module.css)
+    if (varName === '--widgets-gui-atlas') document.body.classList.toggle('nl-pack-widgets', !!path)
   }
   const setCustomPicture = async (key: string, path: string | null) => {
     let contents = resourcesContentOriginal[key]

@@ -3,12 +3,14 @@
 // reader of the PROXY protocol header (what `proxies.proxy-protocol: true` does in Paper / Purpur). It logs the player's address
 // from the header like the server log would and kicks the player after the configuration phase with `kickReason`.
 // Nicks starting with Pack_ run a server resource pack scenario instead (testResourcePacks.mjs), Dialog_ a server dialog one
-// (testDialogs.mjs), Text_ kick with a translated reason (TEXT_KICK_REASON).
+// (testDialogs.mjs), Text_ kick with a translated reason (TEXT_KICK_REASON), Play_ spawn in an empty world and stay (screens such as
+// the pause menu).
 //
 //   node scripts/nightland/testGameServer.mjs [--port 25566] [--version 26.1] [--kick "reason"]
 import fs from 'node:fs'
 import net from 'node:net'
 import mc from 'minecraft-protocol'
+import minecraftData from 'minecraft-data'
 import nbt from 'prismarine-nbt'
 import { parseProxyHeader } from '../../proxy/src/proxyProtocol.js'
 import { runPackScenario, startPackHttpServer } from './testResourcePacks.mjs'
@@ -68,6 +70,13 @@ export const startTestGameServer = async ({ version = configVersion(), kickReaso
   // after configuration, in the play state: kick_disconnect, like a login plugin or a ban would
   gameServer.on('playerJoin', client => {
     if (client.scenario) return
+    if (client.username.startsWith('Play_')) {
+      // the game's own login packet for this version, then a position: the client spawns in an empty world and stays
+      client.write('login', { ...minecraftData(version).loginPacket, entityId: client.id, enforcesSecureChat: false })
+      client.write('position', { teleportId: 1, x: 0.5, y: 80, z: 0.5, dx: 0, dy: 0, dz: 0, yaw: 0, pitch: 0, flags: {} })
+      addLog(`${client.username}: spawned`)
+      return
+    }
     if (client.username.startsWith('Text_')) {
       client.end('', client._supportFeature('chatPacketsUseNbtComponents') ? textComponentNbt(TEXT_KICK_REASON) : JSON.stringify(TEXT_KICK_REASON))
       return

@@ -63,6 +63,13 @@ export const pl: Record<string, string> = {
   'Close all and return to the game': 'Zamknij wszystko i wróć do gry',
   'Reconnect immediately (reload page)': 'Połącz ponownie (odświeża stronę)',
   'Chat opened': 'Czat otwarty',
+  'Loading world chunks': 'Wczytywanie świata',
+  'Processing GUI textures': 'Przygotowywanie tekstur interfejsu',
+  'Point at a setting to see what it does. Type to search.': 'Wskaż ustawienie, aby zobaczyć, co robi. Pisz, aby wyszukać.',
+  'Tap a setting to see what it does.': 'Dotknij ustawienia, aby zobaczyć, co robi.',
+  'Modern': 'Nowoczesne',
+  'Classic': 'Klasyczne',
+  'Buttons': 'Przyciski',
 
   // voice chat (only when a server offers it)
   'Voice Chat': 'Czat głosowy',

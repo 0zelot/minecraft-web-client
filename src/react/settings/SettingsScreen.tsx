@@ -24,6 +24,7 @@ import {
 import { optionsMeta } from '../../defaultOptions'
 import PixelartIcon from '../PixelartIcon'
 import FlatButton from '../ui/FlatButton'
+import { ScreenFooter } from '../nightland/Footer'
 import { withInjectableUi } from '../extendableSystem'
 import { ActionRow, getItemDescription, getItemText, isOptionChanged, KeyRow, OptionRow, SectionHeader, SettingInfo, SettingInfoContext, SettingsView, SettingsViewContext } from './SettingsControls'
 import styles from './settings.module.css'
@@ -251,6 +252,7 @@ const SettingsScreenBase = ({ group = 'main', onClose, active = true }: Props) =
 
   return <SettingsViewContext.Provider value={openView}><SettingInfoContext.Provider value={setInfo}>
     <div className='backdrop' style={active ? undefined : { visibility: 'hidden' }} />
+    {active && <ScreenFooter />}
     <div className={`fullscreen ${styles.root} settings-screen`} style={active ? undefined : { visibility: 'hidden' }}>
       <div className={styles.panel}>
         <div className={styles.header}>

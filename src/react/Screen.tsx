@@ -1,4 +1,5 @@
 import { withInjectableUi } from './extendableSystem'
+import { ScreenFooter } from './nightland/Footer'
 
 interface Props {
   title: JSX.Element | string
@@ -26,6 +27,7 @@ const ScreenBase = ({ title, children, backdrop = true, style, className = '', t
           {children}
         </div>
       </div>
+      <ScreenFooter />
     </>
   )
 }

@@ -2,6 +2,7 @@
 import './importsWorkaround'
 import './styles.css'
 import './nightland/theme.css'
+import './nightland/brand'
 import { registerGameFonts } from './nightland/fonts'
 import './nightland/lang'
 import './testCrasher'

@@ -4,6 +4,7 @@ interface CssExports {
   disclaimer: string;
   footer: string;
   meta: string;
+  overScreen: string;
 }
 declare const cssExports: CssExports;
 export default cssExports;

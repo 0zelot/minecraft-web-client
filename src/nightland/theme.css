@@ -1,30 +1,35 @@
 /*
  * NightLand design tokens. Every screen of the client takes its colors, radii, shadows and fonts from here.
- * Values follow nightland.pl (theme-color #375a7f, dark night look); see docs in README.md.
+ * Values follow nightland.pl: primary #375a7f / #739cc8, the night shades #02070f, #070f1c, #0c1729 and the
+ * #161a3d → #4a4ae6 / #8f99ff gradient. Logo and background: the files of nightland.pl, stored in assets/nightland.
  */
 :root {
   --nl-color-primary: #375a7f;
   --nl-color-primary-hover: #44709e;
   --nl-color-primary-active: #2c4865;
-  --nl-color-accent: #f39c12;
+  --nl-color-primary-light: #739cc8;
+  --nl-gradient: linear-gradient(135deg, #161a3d 0%, #4a4ae6 100%);
+  --nl-color-accent: #8f99ff;
   --nl-color-success: #00bc8c;
   --nl-color-danger: #e74c3c;
   --nl-color-warning: #f39c12;
   --nl-color-info: #3498db;
 
-  --nl-bg: #0f1621;
-  --nl-bg-elevated: #172231;
-  --nl-surface: rgba(23, 34, 49, 0.92);
-  --nl-surface-strong: rgba(15, 22, 33, 0.96);
-  --nl-border: rgba(255, 255, 255, 0.12);
-  --nl-overlay: rgba(6, 10, 16, 0.72);
+  --nl-bg: #070f1c;
+  --nl-bg-elevated: #0c1729;
+  --nl-surface: rgba(12, 23, 41, 0.88);
+  --nl-surface-strong: rgba(7, 15, 28, 0.96);
+  --nl-border: rgba(115, 156, 200, 0.2);
+  --nl-overlay: rgba(2, 7, 15, 0.72);
 
   --nl-text: #ecf0f6;
   --nl-text-muted: #9aa7b8;
   --nl-text-on-primary: #ffffff;
-  --nl-link: #6fa8dc;
+  --nl-link: #739cc8;
 
-  --nl-font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* --nl-logo-image and --nl-background-image: set by src/nightland/brand.ts */
+
+  --nl-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
   --nl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --nl-font-size: 15px;
 
@@ -33,7 +38,7 @@
   --nl-radius-lg: 14px;
   --nl-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   --nl-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --nl-focus-ring: 0 0 0 3px rgba(111, 168, 220, 0.45);
+  --nl-focus-ring: 0 0 0 3px rgba(115, 156, 200, 0.45);
 
   --nl-space-1: 4px;
   --nl-space-2: 8px;

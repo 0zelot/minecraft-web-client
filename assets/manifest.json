@@ -6,11 +6,11 @@
     "icons": [
         {
             "src": "favicon.png",
-            "sizes": "512x512",
+            "sizes": "300x300",
             "type": "image/png"
         }
     ],
-    "background_color": "#0f1621",
+    "background_color": "#070f1c",
     "theme_color": "#375a7f",
     "lang": "pl-PL",
     "orientation": "landscape",

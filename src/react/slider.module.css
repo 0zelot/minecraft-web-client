@@ -1,5 +1,9 @@
 .slider-container {
     --txrV: -46px;
+    /* NightLand flat look while --widgets-gui-atlas is none (see button.module.css) */
+    --nl-slider-bg: #070f1c;
+    outline: 1px solid rgba(115, 156, 200, 0.35);
+    outline-offset: -1px;
     position: relative;
     width: 150px;
     height: 20px;
@@ -12,6 +16,8 @@
 
 .slider-thumb {
     --txrV: -66px;
+    --nl-slider-fill: #739cc8;
+    --nl-slider-bg: var(--nl-slider-fill);
     pointer-events: none;
     width: 8px;
     height: 20px;
@@ -23,6 +29,11 @@
 
 .slider-container:hover .slider:not(:disabled)~.slider-thumb {
     --txrV: -86px;
+    --nl-slider-fill: #ecf0f6;
+}
+
+:global(.nl-pack-widgets) .slider-container {
+    outline: none;
 }
 
 .slider-container::after,
@@ -34,7 +45,7 @@
     left: 0;
     width: 50%;
     height: 20px;
-    background: var(--widgets-gui-atlas);
+    background: var(--widgets-gui-atlas), var(--nl-slider-bg);
     background-size: 256px;
     background-position-y: var(--txrV);
     z-index: -1;
@@ -49,7 +60,7 @@
     left: 50%;
     width: 50%;
     height: 20px;
-    background: var(--widgets-gui-atlas);
+    background: var(--widgets-gui-atlas), var(--nl-slider-bg);
     background-size: 256px;
     background-position-x: calc(-200px + 100%);
     background-position-y: var(--txrV);

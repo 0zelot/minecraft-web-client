@@ -26,6 +26,9 @@
     display: flex;
     justify-content: center;
     z-index: 12;
+    /* keep the NightLand footer (src/react/nightland/Footer.tsx, unscaled) free */
+    box-sizing: border-box;
+    padding-bottom: calc(var(--nl-footer-height, 0px) / var(--guiScale, 1));
     /* Account for GUI scaling */
     width: calc(100dvw / var(--guiScale, 1));
     height: calc(100dvh / var(--guiScale, 1));
@@ -62,11 +65,6 @@ body.rotated .fullscreen {
     margin-top: calc(35px * var(--scale));
 }
 
-.scaled-content-container .dirt-bg {
-    image-rendering: pixelated;
-    background-size: calc(32px * var(--scale));
-    transform: none;
-}
 
 @media screen and (max-height: 426px) {
     .fullscreen:not(.small-content) {

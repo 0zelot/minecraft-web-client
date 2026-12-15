@@ -1,6 +1,9 @@
 .button {
   --scale: 1;
   --txrV: 66px;
+  /* NightLand flat look, used while --widgets-gui-atlas is none (no widgets in the server's resource pack) */
+  --nl-button-bg: #0c1729;
+  --nl-button-border: rgba(115, 156, 200, 0.45);
   position: relative;
   width: 200px;
   min-height: calc(20px * var(--scale));
@@ -22,6 +25,8 @@
   .button:hover,
   .button:focus-visible {
     --txrV: 86px;
+    --nl-button-bg: #375a7f;
+    --nl-button-border: #739cc8;
   }
 }
 
@@ -29,13 +34,27 @@
 @media (hover: none) {
   .button:active {
     --txrV: 86px;
+    --nl-button-bg: #375a7f;
+    --nl-button-border: #739cc8;
   }
 }
 
 .button:disabled {
   --txrV: 46px;
+  --nl-button-bg: rgba(12, 23, 41, 0.6);
+  --nl-button-border: rgba(115, 156, 200, 0.15);
   color: #A0A0A0;
   text-shadow: 1px 1px #111;
+}
+
+/* the border of the flat look; the pack's textures have their own */
+.button {
+  outline: 1px solid var(--nl-button-border);
+  outline-offset: -1px;
+}
+
+:global(.nl-pack-widgets) .button {
+  outline: none;
 }
 
 .button::before,
@@ -46,7 +65,7 @@
   top: 0;
   width: 50%;
   height: calc(20px * var(--scale));
-  background: var(--widgets-gui-atlas), rgb(114, 114, 114);
+  background: var(--widgets-gui-atlas), var(--nl-button-bg);
   background-size: calc(256px * var(--scale));
   background-position-y: calc(var(--txrV) * -1 * var(--scale));
   z-index: -1;

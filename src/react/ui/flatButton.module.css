@@ -1,6 +1,7 @@
 .button {
-  --flat-bg: #2b2b2b;
-  --flat-border: #5c5c5c;
+  /* NightLand palette (src/nightland/theme.css) */
+  --flat-bg: #0c1729;
+  --flat-border: rgba(115, 156, 200, 0.45);
   --flat-color: #fff;
 
   display: inline-flex;
@@ -24,12 +25,12 @@
 
 .button:not(:disabled):hover,
 .button:focus-visible {
-  --flat-border: #fff;
-  --flat-bg: #383838;
+  --flat-border: #739cc8;
+  --flat-bg: #375a7f;
 }
 
 .button:not(:disabled):active {
-  --flat-bg: #222;
+  --flat-bg: #2c4865;
 }
 
 .button:disabled {
@@ -39,13 +40,13 @@
 }
 
 .primary {
-  --flat-bg: #3b7a26;
-  --flat-border: #6cc349;
+  --flat-bg: #375a7f;
+  --flat-border: #739cc8;
 }
 
 .primary:not(:disabled):hover,
 .primary:focus-visible {
-  --flat-bg: #4a9330;
+  --flat-bg: #44709e;
 }
 
 .danger {

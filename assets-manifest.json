@@ -48,11 +48,25 @@
       "license": "OFL-1.1"
     },
     {
-      "sha256": "b20df85d0439783f38d7f7315edc109b05424a7f719f846400a532a9f852627b",
-      "name": "ikona strony (tymczasowa: księżyc i gwiazdy)",
-      "source": "assets/src/favicon.svg → assets/favicon.png",
-      "author": "NightLand (klient przeglądarkowy)",
-      "license": "CC0-1.0"
+      "sha256": "d9189d2817e0ff344fb14b96c3053e53dacf74ecf85afdc19006a9584757dd49",
+      "name": "NightLand favicon (page and app icon)",
+      "source": "nightland.pl favicon.png, downloaded 2026-12-15 and stored as assets/favicon.png",
+      "author": "NightLand",
+      "license": "LicenseRef-NightLand"
+    },
+    {
+      "sha256": "43680ba0b87986e08e7082838737955d0b136f564bd81dcb5a1c5e416e228962",
+      "name": "NightLand.pl text logo (start screen)",
+      "source": "nightland.pl logo_text (served as .webp, the file is a PNG), downloaded 2026-12-15 and stored as assets/nightland/logo_text.png",
+      "author": "NightLand",
+      "license": "LicenseRef-NightLand"
+    },
+    {
+      "sha256": "91e856943a1595cf6c245e31fce833f13a2d1c1938dda64f179fa373d59186c4",
+      "name": "NightLand background (start screen, menus)",
+      "source": "nightland.pl background.webp, downloaded 2026-12-15 and stored as assets/nightland/background.webp",
+      "author": "NightLand",
+      "license": "LicenseRef-NightLand"
     },
     {
       "sha256": "b7083558bada5bb8c71edc3777cb801185e9d81118df44027e5a6d2e4c2a35c6",

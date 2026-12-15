@@ -15,7 +15,12 @@ test.beforeEach(async ({ page }) => {
 
 test('start screen: Polish UI, links, disclaimer, nothing loaded from other hosts', async ({ page }) => {
   const hosts = new Set<string>()
+  const brandImages = new Map<string, number>()
   page.on('request', request => hosts.add(new URL(request.url()).host))
+  page.on('response', response => {
+    const brandImage = /\/static\/image\/(logo_text|background)\./.exec(response.url())
+    if (brandImage) brandImages.set(brandImage[1], response.status())
+  })
   await page.goto('/')
   await expect(page.getByLabel('Twój nick')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Graj' })).toBeEnabled()
@@ -34,6 +39,8 @@ test('start screen: Polish UI, links, disclaimer, nothing loaded from other host
   await expect(page.getByText(/singleplayer|multiplayer|proxy/i)).toHaveCount(0)
   await page.waitForLoadState('networkidle')
   expect([...hosts]).toEqual([new URL(page.url()).host])
+  // the nightland.pl logo and background are bundled files (src/nightland/brand.ts), not links to the site
+  expect(Object.fromEntries(brandImages)).toEqual({ logo_text: 200, background: 200 })
 })
 
 /** the disclaimer must be readable: on top (not under a backdrop or a window over the screen) and in a light color. A window over a screen
@@ -50,6 +57,25 @@ const expectDisclaimerReadable = async (page: import('@playwright/test').Page) =
   }))
   expect(readable).toBe(true)
 }
+
+test('in game: the pause menu has the NightLand links and flat buttons, the disclaimer is on top', async ({ page }) => {
+  await page.goto('/')
+  // Play_ nicks spawn in an empty world instead of being kicked (scripts/nightland/testGameServer.mjs)
+  await page.getByLabel('Twój nick').fill('Play_Tester')
+  await page.getByRole('button', { name: 'Graj' }).click()
+  await page.waitForFunction(() => (window as any).bot?.entity?.position !== undefined, undefined, { timeout: 60_000, polling: 500 })
+  await page.evaluate(() => (window as any).showModal({ reactType: 'pause-screen' }))
+
+  await expect(page.getByRole('button', { name: 'Wróć do gry' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ustawienia' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Rozłącz' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Discord' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sklep' })).toBeVisible()
+  // no game texture behind the buttons unless a server resource pack brings one
+  const atlas = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--widgets-gui-atlas').trim())
+  expect(atlas).toBe('none')
+  await expectDisclaimerReadable(page)
+})
 
 test('nickname validation messages', async ({ page }) => {
   await page.goto('/')
