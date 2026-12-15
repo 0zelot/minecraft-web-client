@@ -34,10 +34,10 @@ browserfs.configure({
       options: fallbackMountablePoints,
     }, async (e2) => {
       if (e2) {
-        showNotification('Unknown FS error, cannot continue', e2.message, true)
+        showNotification('Nieznany błąd pamięci przeglądarki, nie można kontynuować', e2.message, true)
         throw e2
       }
-      showNotification('Failed to access device storage', `Check you have free space. ${e.message}`, true)
+      showNotification('Brak dostępu do pamięci urządzenia', `Sprawdź, czy jest wolne miejsce. ${e.message}`, true)
       miscUiState.fsReady = true
     })
     return

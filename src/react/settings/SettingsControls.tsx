@@ -122,7 +122,7 @@ export const ChoicePicker = ({ choices, value, onChange, disabled, title, arrows
     onChange(choices[labels.indexOf(picked)][0])
   }
   return <div className={`${styles.picker} settings-picker`} role='group' aria-labelledby={labelId}>
-    {arrows && <button type='button' className={styles.pickerArrow} disabled={disabled} aria-label='Previous' onClick={() => step(-1)}>
+    {arrows && <button type='button' className={styles.pickerArrow} disabled={disabled} aria-label='Poprzednia wartość' onClick={() => step(-1)}>
       <PixelartIcon iconName='chevron-left' />
     </button>}
     <button
@@ -133,7 +133,7 @@ export const ChoicePicker = ({ choices, value, onChange, disabled, title, arrows
       onClick={() => { void openList() }}
     >{translate(choices[index]?.[1] ?? String(value))}
     </button>
-    {arrows && <button type='button' className={styles.pickerArrow} disabled={disabled} aria-label='Next' onClick={() => step(1)}>
+    {arrows && <button type='button' className={styles.pickerArrow} disabled={disabled} aria-label='Następna wartość' onClick={() => step(1)}>
       <PixelartIcon iconName='chevron-right' />
     </button>}
   </div>

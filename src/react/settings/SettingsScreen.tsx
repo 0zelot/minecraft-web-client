@@ -290,7 +290,7 @@ const SettingsScreenBase = ({ group = 'main', onClose, active = true }: Props) =
                 }
               }}
             />
-            {search && <button type='button' className={styles.searchClear} aria-label='Clear search' onClick={() => setSearch('')}><PixelartIcon iconName='close' /></button>}
+            {search && <button type='button' className={styles.searchClear} aria-label='Wyczyść wyszukiwanie' onClick={() => setSearch('')}><PixelartIcon iconName='close' /></button>}
           </label>
 
         </div>

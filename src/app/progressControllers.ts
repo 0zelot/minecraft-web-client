@@ -45,7 +45,7 @@ const loadingChunksProgress = () => {
       }
 
       setNotificationProgress('loadingChunks', {
-        message: 'Loading world chunks',
+        message: 'Wczytywanie chunków',
         current: currentChunksLoaded,
         total: chunksTotal,
         priority: 1,
@@ -59,7 +59,7 @@ const loadingChunksProgress = () => {
   const startInventoryTexturesProgress = () => {
     if (!miscUiState.gameLoaded) return
     setNotificationProgress('inventoryTextures', {
-      message: 'Processing GUI textures',
+      message: 'Przygotowywanie tekstur interfejsu',
     })
   }
 

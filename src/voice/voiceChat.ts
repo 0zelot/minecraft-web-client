@@ -227,7 +227,7 @@ const ensureLocalMicTrack = async (): Promise<LocalAudioTrack | undefined> => {
       return track
     } catch (error) {
       console.error('[voice] failed to enable microphone', error)
-      showNotification('Microphone access failed', String(error), true)
+      showNotification('Brak dostępu do mikrofonu', String(error), true)
       return undefined
     } finally {
       localTrackPromise = undefined
@@ -334,7 +334,7 @@ export const connectVoice = async (config: VoiceConfig) => {
     voiceChatStatus.muted = true
   } catch (error) {
     console.error('[voice] failed to connect', error)
-    showNotification('Voice chat failed to connect', String(error), true)
+    showNotification('Nie udało się połączyć z czatem głosowym', String(error), true)
     // Tear down the connection but keep the HUD indicator visible in an
     // errored state, rather than fully disconnecting (which would hide it).
     await cleanupConnection()

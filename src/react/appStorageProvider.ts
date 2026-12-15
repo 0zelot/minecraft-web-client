@@ -70,7 +70,7 @@ const setCookieValue = (key: string, value: string): boolean => {
     return true
   } catch (error) {
     console.error(`Failed to set cookie for key '${key}':`, error)
-    window.showNotification(`Failed to save data to cookies: ${error.message}`, 'Consider switching to localStorage in advanced settings.', true)
+    window.showNotification(`Nie udało się zapisać danych w ciasteczkach: ${error.message}`, 'Spróbuj przełączyć zapis na localStorage w zaawansowanych ustawieniach.', true)
     return false
   }
 }

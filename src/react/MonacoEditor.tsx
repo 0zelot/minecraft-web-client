@@ -28,7 +28,7 @@ export default () => {
         saveIde()
       } catch (err) {
         reportError(err)
-        showNotification('Failed to save the editor', 'Please try again', true)
+        showNotification('Nie udało się zapisać', 'Spróbuj ponownie', true)
       }
       ideState.id = ''
       ideState.contents = ''

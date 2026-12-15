@@ -287,7 +287,7 @@ const PerComponentErrorBoundary = ({ children }) => {
     key={i}
     renderError={(error) => {
       const componentNameClean = (child.type.name || child.type.displayName || 'Unknown').replaceAll(/__|_COMPONENT/g, '')
-      showNotification(`UI component ${componentNameClean} crashed!`, 'Please report this. Use console for more.', true, undefined)
+      showNotification(`Błąd elementu interfejsu: ${componentNameClean}`, 'Zgłoś to na Discordzie NightLand. Szczegóły są w konsoli przeglądarki.', true, undefined)
       return null
     }}
   >

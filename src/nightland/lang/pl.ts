@@ -60,6 +60,9 @@ export const pl: Record<string, string> = {
   'Respawn': 'Odrodź się',
   'Disconnect': 'Rozłącz',
   'Click to capture mouse': 'Kliknij, aby przechwycić mysz',
+  // book and quill
+  'Sign': 'Podpisz',
+  'Edit': 'Edytuj',
   'Close all and return to the game': 'Zamknij wszystko i wróć do gry',
   'Reconnect immediately (reload page)': 'Połącz ponownie (odświeża stronę)',
   'Chat opened': 'Czat otwarty',

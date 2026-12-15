@@ -27,7 +27,7 @@ export const getCurrentGraphicsBackend = () => {
 const loadBackend = async () => {
   let { backend, noFallback } = getCurrentGraphicsBackend()
   if (!backend && !noFallback) {
-    showNotification(`No backend found for renderer ${options.activeRenderer}`, `Falling back to ${appGraphicBackends[0].id}`, true)
+    showNotification(`Nie znaleziono renderera ${options.activeRenderer}`, `Używam zamiast niego: ${appGraphicBackends[0].id}`, true)
     backend = appGraphicBackends[0]
   }
   if (appViewer.backend) {
