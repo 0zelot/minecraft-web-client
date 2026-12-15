@@ -34,6 +34,7 @@ describe('parseServerTarget', () => {
 
   it('takes the resource pack proxy URL (a path or http(s)) and refuses anything else', () => {
     expect(parseServerTarget({ server: { ...baseConfig.server, resourcePackProxyUrl: '/rp' } }).resourcePackProxyUrl).toBe('/rp')
+    // eslint-disable-next-line no-script-url -- the test checks that such a URL is refused
     expect(() => parseServerTarget({ server: { ...baseConfig.server, resourcePackProxyUrl: 'javascript:x' } })).toThrow(/RESOURCE_PACK_PROXY_URL/)
   })
 

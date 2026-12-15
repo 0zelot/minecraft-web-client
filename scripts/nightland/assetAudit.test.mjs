@@ -86,6 +86,14 @@ test('data URLs, bare base64 literals and gzip payloads are found in text', () =
   assert.ok(extractEmbedded(gzipTexts[0].text).media[0].bytes.equals(BLUE))
 })
 
+test('gzipped scripts of the single file build (element content, not a string literal) are read too', () => {
+  const gz = gzipSync(Buffer.from(`x="data:image/png;base64,${RED.toString('base64')}"`)).toString('base64')
+  const html = `<html><script type="text/plain" data-gz="script">${gz}</script><script>loader()</script></html>`
+  const { gzipTexts } = extractEmbedded(html)
+  assert.equal(gzipTexts.length, 1)
+  assert.ok(extractEmbedded(gzipTexts[0].text).media[0].bytes.equals(RED))
+})
+
 test('Mojang hosts and texts are reported, the skin host is not', () => {
   assert.deepEqual(findForbiddenHosts('fetch("https://resources.download.minecraft.net/ab/abcdef")'), ['resources.download.minecraft.net'])
   assert.deepEqual(findForbiddenHosts('https://piston-data.mojang.com/v1/objects/x launchermeta.mojang.com'), ['piston-data.mojang.com', 'launchermeta.mojang.com'])

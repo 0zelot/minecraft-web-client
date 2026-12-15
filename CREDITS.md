@@ -17,6 +17,17 @@ Klient nie zawiera żadnych grafik, fontów, dźwięków ani tekstów z gry. Wsz
 - Biblioteki npm (mineflayer, minecraft-protocol, prismarine-*, three.js, React i inne) — licencje w ich paczkach;
   licencje kodu dołączonego do buildu są w plikach `*.LICENSE.txt` obok skryptów.
 
+## Dane gry
+
+Bez grafik, dźwięków i tekstów gry (te są podmieniane albo pomijane przy buildzie):
+
+- **minecraft-data** 3.117 — PrismarineJS, MIT: protokół, rejestry bloków, przedmiotów i mobów, kształty kolizji.
+  Plik tłumaczeń gry (`language.json`) nie trafia do buildu.
+- **mc-assets** 0.2.91 — zardoy, MIT: modele bloków i przedmiotów (JSON) i mapy tekstur. Obrazy tej paczki są w buildzie
+  zastępowane teksturami z `assets/open`.
+- **minecraft-renderer** 0.1.157 i **minecraft-inventory** 0.1.47 — zardoy, MIT: renderer świata i okna ekwipunku.
+  Ich obrazy są zastępowane tak samo.
+
 ## Fonty
 
 | Font | Autor | Licencja | Źródło |

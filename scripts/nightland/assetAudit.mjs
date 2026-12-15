@@ -129,8 +129,9 @@ export function extractEmbedded (text) {
     }
   }
 
-  // bare base64 string literals: '"iVBOR...' etc. Only runs that start right after a quote are considered.
-  const literal = /["'`]([A-Za-z0-9+/]{24,}={0,2})(?=["'`])/g
+  // bare base64 string literals: '"iVBOR...' etc. Only runs that start right after a quote are considered, or that are the
+  // whole content of an element (`<script data-gz>H4sI…</script>`: the gzipped scripts of the single file build).
+  const literal = /["'`>]([A-Za-z0-9+/]{24,}={0,2})(?=["'`<])/g
   while ((match = literal.exec(text))) {
     const start = match.index + 1
     if (seenOffsets.has(start)) continue

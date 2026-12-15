@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import icons from 'mc-assets/dist/other-textures/latest/gui/icons.png'
 
 import ArmorBar from './ArmorBar'
 

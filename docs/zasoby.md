@@ -6,9 +6,14 @@ Każdy obraz, font i dźwięk, który trafia do `dist`, ma znane źródło i otw
 
 ## Audyt
 
+Audyt uruchamia się sam na końcu każdego `pnpm build` (`onAfterBuild` w `rsbuild.config.ts`): choć jedno naruszenie
+kończy build kodem 1. Nie ma przełącznika, który by go pomijał. To samo robi CI
+([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)): build z audytem, tsc, lint, testy jednostkowe, testy
+audytu, tekstur i proxy oraz testy e2e w Chromium, przy każdym pushu na `nightland` i każdym pull requeście.
+
 ```sh
-pnpm build
-pnpm audit:assets            # kod wyjścia 1, gdy jest choć jedno naruszenie
+pnpm build                   # build + audyt
+pnpm audit:assets            # sam audyt gotowego dist; kod wyjścia 1, gdy jest choć jedno naruszenie
 pnpm audit:assets --all      # pełna lista zamiast pierwszych 25 w każdej grupie
 pnpm audit:assets --missing brakujace.json   # szkielety wpisów dla zasobów spoza manifestu
 pnpm test:assets-audit       # testy samego audytu
@@ -19,7 +24,13 @@ Audyt przegląda każdy plik w `dist`:
 - pliki graficzne, fonty i dźwięki, rozpoznawane po rozszerzeniu i po pierwszych bajtach (zmiana nazwy nic nie da);
 - w plikach tekstowych (JS, CSS, HTML, JSON, mapy źródeł): adresy `data:` (base64 i zakodowane procentowo, np. SVG)
   oraz gołe napisy base64, które po zdekodowaniu są obrazem, fontem lub dźwiękiem;
-- skompresowane bloki gzip+base64 (tak pakowane są dane `minecraft-data`): rozpakowuje je i sprawdza ich treść tak samo.
+- skompresowane bloki gzip+base64 (tak pakowane są dane `minecraft-data`), także jako treść elementu
+  (`<script>H4sI…</script>`): rozpakowuje je i sprawdza ich treść tak samo.
+
+Upstreamowy build jednoplikowy (`SINGLE_FILE_BUILD`) jest wyłączony: rsbuild kończy się błędem. Służył do grania
+offline w singleplayera, którego nie ma, a font gry i tekstury mobów są osobnymi plikami, których w jednym HTML by
+zabrakło. Storybook (`pnpm storybook`) zostaje tylko jako narzędzie lokalne: działa na vite, bez podmiany tekstur
+z `scripts/nightland/textures`, więc nie jest budowany do `dist` ani publikowany.
 
 Naruszenia, które psują build:
 

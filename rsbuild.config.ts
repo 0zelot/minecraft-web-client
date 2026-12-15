@@ -33,6 +33,12 @@ const SLIM_BUILD = process.env.SLIM_BUILD === 'true'
 const SINGLE_DIR = SLIM_BUILD ? 'single-slim' : 'single'
 
 if (SINGLE_FILE_BUILD) {
+    // the upstream single file build (one HTML for offline singleplayer) does not work for NightLand: the game font and the mob
+    // textures are separate files, there is no singleplayer, and the proxy (WS_PROXY_URL) is served next to the page
+    throw new Error('Build jednoplikowy (SINGLE_FILE_BUILD) nie jest obsługiwany w kliencie NightLand. Użyj pnpm build (docs/zasoby.md).')
+}
+
+if (SINGLE_FILE_BUILD) {
     const patchCssFile = 'node_modules/pixelarticons/fonts/pixelart-icons-font.css'
     const text = fs.readFileSync(patchCssFile, 'utf8')
     fs.writeFileSync(patchCssFile, text.replaceAll("url('pixelart-icons-font.ttf?t=1711815892278') format('truetype'),", ""), 'utf8')
@@ -358,6 +364,9 @@ const appConfig = defineConfig({
                                 })
                             }
                         }
+
+                        // no Mojang / Microsoft assets in the build (docs/zasoby.md): any violation fails the build, there is no switch to skip it
+                        childProcess.execSync('node scripts/nightland/auditAssets.mjs --dist dist', { stdio: 'inherit' })
                     })
                 }
                 build.onBeforeStartDevServer(() => prep())

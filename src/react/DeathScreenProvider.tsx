@@ -55,7 +55,7 @@ export default () => {
       bot._client.write('client_command', bot.supportFeature('respawnIsPayload') ? { payload: 0 } : { actionId: 0 })
     }}
     disconnectCallback={() => {
-      void disconnect()
+      disconnect()
     }}
   />
 }

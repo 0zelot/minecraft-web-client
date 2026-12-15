@@ -82,7 +82,6 @@ export const contro = new ControMax({
       debugOverlayHelpMenu: [null],
       // client side
       zoom: ['KeyC'],
-      viewerConsole: ['Backquote'],
       togglePerspective: ['F5', 'Up'],
       takeScreenshot: ['F2'],
       visualEffectsPanel: ['F7'],
