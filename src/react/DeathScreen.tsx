@@ -3,6 +3,7 @@ import type { MessageFormatPart } from '../chatUtils'
 import MessageFormatted from './MessageFormatted'
 import Button from './Button'
 import { withInjectableUi } from './extendableSystem'
+import { ScreenFooter } from './nightland/Footer'
 
 type Props = {
   dieReasonMessage: MessageFormatPart[]
@@ -31,6 +32,7 @@ const DeathScreenBase = ({ dieReasonMessage, respawnCallback, disconnectCallback
           />
         </div>
       </div>
+      <ScreenFooter />
     </div>
   )
 }
