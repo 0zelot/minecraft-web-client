@@ -30,7 +30,7 @@ export default () => {
   const { additions } = dialogState.pauseEntries
 
   const handlePointerLockChange = () => {
-    if (!pointerLock.hasPointerLock && activeModalStack.length === 0) {
+    if (!pointerLock.hasPointerLock && activeModalStack.length === 0 && !pointerLock.modalSinceLock) {
       showModal({ reactType: 'pause-screen' })
     }
   }

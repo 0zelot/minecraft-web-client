@@ -31,6 +31,12 @@ export const pointerLock = {
     return document.pointerLockElement
   },
   justHitEscape: false,
+  /**
+   * A modal opened since the lock was last granted, so the next "lock lost" event is that modal's doing, not the player
+   * leaving the game. The event can come late (a frame or more when the page renders slowly), after the modal has already
+   * closed: without this it would open the pause menu.
+   */
+  modalSinceLock: false,
   async requestPointerLock () {
     if (!isGameActive(true) || !document.documentElement.requestPointerLock || miscUiState.currentTouch) {
       return

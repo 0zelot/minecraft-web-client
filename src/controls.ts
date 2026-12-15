@@ -1018,6 +1018,8 @@ window.addEventListener('keydown', (e) => {
       void document.exitFullscreen()
     }
   } else {
+    // no lock to give back: the player asks for the pause menu
+    pointerLock.modalSinceLock = false
     document.dispatchEvent(new Event('pointerlockchange'))
   }
 })

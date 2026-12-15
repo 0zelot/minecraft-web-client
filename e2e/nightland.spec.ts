@@ -380,6 +380,11 @@ test('in the world as a player: login dialog, boss bar, chat, inventory, a chest
   await page.getByText('Odrodź się').click()
   await expect(page.getByRole('heading', { name: 'Zginąłeś!' })).toBeHidden()
   await page.waitForFunction(() => (window as any).bot.health === 20, undefined, { timeout: 15_000 })
+
+  // Escape in the game is still the pause menu (lock-lost events of modals do not open it, the player's Escape does)
+  await expect(page.getByRole('heading', { name: 'Zginąłeś!' })).toBeHidden()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Wróć do gry' })).toBeVisible()
 })
 
 test('keybindings screen in Polish', async ({ page }) => {

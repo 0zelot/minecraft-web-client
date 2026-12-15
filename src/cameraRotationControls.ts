@@ -87,7 +87,7 @@ export const onControInit = () => {
 
 function pointerLockChangeCallback () {
   if (appViewer.rendererState.preventEscapeMenu) return
-  if (!pointerLock.hasPointerLock && activeModalStack.length === 0 && miscUiState.gameLoaded) {
+  if (!pointerLock.hasPointerLock && activeModalStack.length === 0 && !pointerLock.modalSinceLock && miscUiState.gameLoaded) {
     showModal({ reactType: 'pause-screen' })
   }
 }
