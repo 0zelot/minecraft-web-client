@@ -322,3 +322,12 @@ subscribe(activeModalStack, () => {
     document.exitPointerLock?.()
   }
 })
+
+// The lock asked for when the last modal closed can be granted only after the next one has opened, when the server answers
+// right away (a dialog shown again after a wrong password, the death screen). The mouse would then stay captured under that
+// modal and none of its buttons could be clicked.
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement && activeModalStack.length > 0) {
+    document.exitPointerLock?.()
+  }
+})
