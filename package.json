@@ -26,6 +26,8 @@
     "check-bundled-duplicates": "node scripts/findBundledDuplicateDeps.mjs",
     "test:proxy": "node --test proxy/test/*.test.js",
     "test:proxy-login": "node scripts/nightland/proxyLoginCheck.mjs",
+    "audit:assets": "node scripts/nightland/auditAssets.mjs",
+    "test:assets-audit": "node --test scripts/nightland/assetAudit.test.mjs",
     "serve-dist": "node scripts/nightland/serveDist.mjs"
   },
   "keywords": [

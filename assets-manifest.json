@@ -1,0 +1,33 @@
+{
+  "$comment": "Każdy obraz, font i dźwięk w buildzie (plik, data: URL, base64) musi tu mieć wpis: sha256 bajtów, nazwę, źródło, autora i licencję z listy dozwolonych. Sprawdza to scripts/nightland/auditAssets.mjs; opis w docs/zasoby.md.",
+  "assets": [
+    {
+      "sha256": "23ff0b3e11412f1c55b2b30c81a26e333baacd2a4e59ceb48d0dc9c5f0c4faa0",
+      "name": "pixelarticons, font ikon (ttf)",
+      "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
+      "author": "Gerrit Halfmann",
+      "license": "MIT"
+    },
+    {
+      "sha256": "001e34028a435d6d01160583beecb167b7bc188cbf151dbc72d4b1a760a03b89",
+      "name": "pixelarticons, font ikon (woff)",
+      "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
+      "author": "Gerrit Halfmann",
+      "license": "MIT"
+    },
+    {
+      "sha256": "efba46f9f6836a2e25bd3f5d4cbb40185f7894101fcd8bac253fc1d04cdb7f35",
+      "name": "pixelarticons, font ikon (woff2)",
+      "source": "https://github.com/halfmage/pixelarticons (npm pixelarticons 1.8.1)",
+      "author": "Gerrit Halfmann",
+      "license": "MIT"
+    },
+    {
+      "sha256": "6ce4ec625ebf8ae516746200e75863e08390e416eeccb73e7f0447b85dc5d335",
+      "name": "lil-gui, font ikon panelu debugowania (woff2, osadzony w CSS)",
+      "source": "https://github.com/georgealways/lil-gui (npm lil-gui 0.21.0)",
+      "author": "George Michael Brower",
+      "license": "MIT"
+    }
+  ]
+}
