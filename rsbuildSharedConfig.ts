@@ -6,6 +6,10 @@ import fs from 'fs'
 
 const physicsUtilSrcRoot = path.join(__dirname, 'node_modules/@nxg-org/mineflayer-physics-util/src')
 
+/** packages that ship the game's images: they are swapped for the open ones of assets/open while bundling (docs/zasoby.md) */
+const GAME_ASSET_PACKAGES = ['mc-assets', 'minecraft-renderer', 'minecraft-inventory']
+    .map(name => fs.realpathSync(path.dirname(require.resolve(`${name}/package.json`))))
+
 export const appAndRendererSharedConfig = () => defineConfig({
     dev: {
         progressBar: true,
@@ -129,6 +133,13 @@ export const rspackViewerConfig = (config: any, { appendPlugins, addRules, rspac
         }
     }))
     addRules([
+        {
+            // NightLand: the game's images in the asset packages (imported PNGs, data: URLs in modules) -> open replacements
+            test: /\.(png|jpe?g|gif|webp|[cm]?js|tsx?|json)$/,
+            include: GAME_ASSET_PACKAGES,
+            enforce: 'pre',
+            use: [path.join(__dirname, 'scripts/nightland/textures/replaceLoader.cjs')],
+        },
         {
             // Keep scope-hoisting on. Rename deepslate's two `class Ref` bindings so concatenation stays valid.
             test: /deepslate[/\\]lib[/\\]nbt[/\\]Nbt(?:Chunk|Region)\.js$/,

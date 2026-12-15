@@ -25,7 +25,7 @@ Naruszenia, które psują build:
 
 | Rodzaj | Kiedy |
 |---|---|
-| Zasób z gry | Plik ma te same bajty albo te same piksele (np. po przekodowaniu PNG → WebP) co dowolny obraz z paczek `mc-assets`, `minecraft-renderer`, `minecraft-inventory`, `@dimaka/interface`, albo jest jednym z plików upstreamu z listy [`scripts/nightland/data/forbiddenAssetHashes.json`](../scripts/nightland/data/forbiddenAssetHashes.json) (panoramy, font Mojangles, dźwięk kliknięcia itd.). Wpis w manifeście tego nie zmienia. |
+| Zasób z gry | Plik ma te same bajty albo te same piksele (np. po przekodowaniu PNG → WebP) co dowolny obraz z paczek `mc-assets`, `minecraft-renderer`, `minecraft-inventory`, `@dimaka/interface`, albo jest jednym z plików upstreamu z listy [`scripts/nightland/data/forbiddenAssetHashes.json`](../scripts/nightland/data/forbiddenAssetHashes.json) (panoramy, font Mojangles, dźwięk kliknięcia itd.). Zwykły wpis w manifeście tego nie zmienia (wyjątek: `notFromGame`, niżej). Obrazy jednolite (jeden kolor, np. całkiem przezroczyste) nie liczą się jako grafika gry: nie ma w nich nic do skopiowania. |
 | Zasób spoza manifestu | Obraz/font/dźwięk, którego SHA-256 nie ma w `assets-manifest.json`. |
 | Adres serwerów Mojanga | W kodzie jest `resources.download.minecraft.net`, `piston-data.mojang.com`, `piston-meta.mojang.com`, `launchermeta.mojang.com` albo `launcher.mojang.com`. |
 | Tekst z gry | Charakterystyczne zdania z pliku tłumaczeń gry, tekstów powitalnych (splash) lub ekranu tytułowego. |
@@ -53,7 +53,63 @@ Dozwolone licencje: `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `CC-BY-SA-3.0`, `CC-BY-
 `parts` jest opcjonalne: dla atlasów i innych plików złożonych z wielu tekstur wskazuje plik z atrybucją każdej części.
 Wpis dotyczy konkretnych bajtów, więc po zmianie pliku trzeba zaktualizować `sha256`.
 
+`notFromGame` (opcjonalne) jest dla pliku cudzej biblioteki, który leży też w jednej z paczek z grafiką gry, więc audyt
+uznałby go za zasób z gry. Wpisuje się tam, skąd plik naprawdę pochodzi i jak to sprawdzono. Jedyny taki wpis to font ikon
+lil-gui w `threeWorker.js` renderera (glify: rozwijanie, folder, ptaszek; sprawdzone fontTools).
+
+`assets-manifest.json` dołącza (`"include"`) manifest tekstur [`assets/open/manifest.json`](../assets/open/manifest.json),
+który generuje skrypt tekstur (niżej).
+
 Wpisy, których nie ma już w buildzie, audyt wypisuje jako ostrzeżenie (nie błąd), żeby manifest nie puchł.
+
+## Tekstury
+
+Tekstury bloków, przedmiotów, mobów, okien ekwipunku, efektów i nieba pochodzą z otwartych paczek albo są rysowane
+kodem. Są w [`assets/open/`](../assets/open/README.md) razem z tabelą pokrycia i atrybucją każdego pliku.
+
+Źródła, w tej kolejności:
+
+1. **Pixel Perfection Community Edition** (PPCE), CC BY-SA 4.0, XSSheep i społeczność. Paczka dla 1.16, więc ma
+   ścieżki gry: tekstura jest brana spod swojej ścieżki albo spod starszej nazwy (np. `short_grass` ← `grass`,
+   `wool_colored_silver` ← `light_gray_wool`, zbroje `entity/equipment/humanoid/*` ← `models/armor/*_layer_1`).
+2. **VoxeLibre**, domyślnie CC BY-SA 3.0 (wyjątki z jego LEGAL.md: glazurowana terakota, wiśnia, blok węgla drzewnego
+   CC BY-SA 4.0; ozdoby zbroi CC BY 4.0). Szukane po nazwie (inna struktura plików).
+3. **Wygenerowane** kodem (`scripts/nightland/textures/procedural.mjs`), CC0: wzór i kolor z nazwy (kamienie, deski,
+   rudy, wełna, rośliny, ikony narzędzi itd.). Okna ekwipunku mają sloty w miejscach z rejestru `minecraft-inventory`.
+   Warianty mobów, których PPCE nie ma (np. kolorowe wilki, miedziane skrzynie), są przekolorowanym wariantem
+   podstawowym z PPCE (dalej CC BY-SA 4.0).
+
+Tekstura z paczki jest **odrzucana**, gdy jest kopią tekstury gry o tej samej nazwie: identyczne piksele albo ponad 30%
+takich samych widocznych pikseli. PPCE ma ich kilkadziesiąt, np. część ikon efektów, słońce i księżyc. Tekstury mobów
+i okien muszą też pasować do dzisiejszego układu UV gry: mob z PPCE musi wypełniać co najmniej 75% części, które
+wypełnia tekstura gry. Odrzucone wypisuje [`assets/open/rejected.json`](../assets/open/rejected.json). Piksele gry są
+tylko porównywane, nigdy kopiowane.
+
+Celowo puste: logo gry (`gui/title/minecraft.png`) i gotowe obrazki mobów z `minecraft-inventory`.
+
+Jak to trafia do buildu:
+
+- loader rspack [`replaceLoader.cjs`](../scripts/nightland/textures/replaceLoader.cjs) podmienia w paczkach
+  `mc-assets`, `minecraft-renderer` i `minecraft-inventory` każdy obraz gry: importowane PNG i adresy `data:` w modułach.
+  Rozpoznaje je po SHA-256 bajtów (`assets/open/replacements.json`). Podmiana jest przed bundlowaniem, więc nazwy plików
+  z hashem i cache service workera odpowiadają nowej treści;
+- `threeWorker.js` renderera jest kopiowany, nie bundlowany: obrazy w nim podmienia `rsbuild.config.ts` po skopiowaniu;
+- `dist/textures/entity` (tekstury mobów ładowane w trakcie gry) to pliki z `assets/open` według
+  `assets/open/entity-files.json`.
+
+Gdy aktualizacja paczek wniesie nowe obrazy gry, audyt je zgłosi. Wtedy:
+
+```sh
+pnpm textures:generate --from-dist dist   # dopisuje każdy obraz gry, który jeszcze jest w buildzie
+pnpm test:textures
+pnpm build && pnpm audit:assets
+```
+
+Generator sam pobiera paczki (git, przypięte commity) do `.cache/nightland-packs/`. Można też podać `--ppce <katalog>`
+i `--voxelibre <katalog>`. `--dry` tylko wypisuje, skąd co by wziął.
+
+Podgląd bez serwera: `pnpm build && pnpm serve-dist`, potem `http://localhost:3000/?demo=1`. Za planszą startową
+pojawia się wtedy siatka bloków.
 
 ## Fonty
 

@@ -28,7 +28,9 @@
     "test:proxy-login": "node scripts/nightland/proxyLoginCheck.mjs",
     "audit:assets": "node scripts/nightland/auditAssets.mjs",
     "test:assets-audit": "node --test scripts/nightland/assetAudit.test.mjs",
-    "serve-dist": "node scripts/nightland/serveDist.mjs"
+    "serve-dist": "node scripts/nightland/serveDist.mjs",
+    "textures:generate": "node scripts/nightland/textures/generate.mjs",
+    "test:textures": "node --test scripts/nightland/textures/textures.test.mjs"
   },
   "keywords": [
     "prismarine",

@@ -33,6 +33,21 @@ Interfejs NightLand używa fontów systemowych.
 |---|---|---|
 | Ikona strony (tymczasowa), grafiki okna książki, ikony przycisków pada | NightLand | CC0 1.0 |
 
+## Tekstury gry
+
+Tekstury bloków, przedmiotów, mobów i interfejsu gry pochodzą z dwóch otwartych paczek, a brakujące są rysowane kodem.
+Źródło i licencję każdego pliku podaje `assets/open/index.json`, a każdego kafelka atlasu `assets/open/atlas-parts/`.
+Pokrycie: `assets/open/README.md`.
+
+| Źródło | Autorzy | Licencja |
+|---|---|---|
+| [Pixel Perfection Community Edition](https://github.com/Athemis/PixelPerfectionCE) (commit 28e38cab) | XSSheep (Pixel Perfection); StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) (commit 4492ce6f) | współtwórcy VoxeLibre, w większości na podstawie Pixel Perfection (XSSheep) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); glazurowana terakota (MysticTempest), wiśnia (Nova_Wostra, EmoryNB, Wbjitscool), blok węgla drzewnego (blitzdoughnuts): CC BY-SA 4.0; ozdoby zbroi (Aeonix_Aeon): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Tekstury wygenerowane kodem (`scripts/nightland/textures/procedural.mjs`) | NightLand | CC0 1.0 |
+
+Zmiany: zmiana rozmiaru, pierwsza klatka animacji, ułożenie w atlasy, pokolorowanie jaj spawnu i niektórych wariantów
+mobów. Atlasy (pliki złożone z wielu tekstur) są udostępniane na licencji CC BY-SA 4.0.
+
 ## Dźwięki
 
 Klient nie ma własnych dźwięków. Gra jest cicha, chyba że paczka zasobów serwera zawiera dźwięki

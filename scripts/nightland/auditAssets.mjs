@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { auditBuild, collectReferenceHashes, formatReport } from './assetAudit.mjs'
+import { auditBuild, collectReferenceHashes, formatReport, loadManifest } from './assetAudit.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const require = createRequire(path.join(root, 'package.json'))
@@ -30,7 +30,7 @@ if (!fs.existsSync(distDir)) {
   process.exit(2)
 }
 
-const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { assets: [] }
+const manifest = fs.existsSync(manifestPath) ? loadManifest(manifestPath) : { assets: [] }
 const forbidden = JSON.parse(fs.readFileSync(path.join(root, 'scripts/nightland/data/forbiddenAssetHashes.json'), 'utf8')).files
 
 /**

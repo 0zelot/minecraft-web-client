@@ -13,6 +13,7 @@ import {
   findForbiddenHosts,
   findMojangText,
   formatReport,
+  loadManifest,
   sha256,
   validateManifest,
 } from './assetAudit.mjs'
@@ -167,12 +168,51 @@ test('pixel comparison catches a re-encoded copy of a reference image', async (t
     return
   }
   const ref = tmpDir()
-  write(ref, 'stone.png', RED)
+  // two different pixels: a flat (one colour) picture would not count, see the next test
+  const stone = await sharp(Buffer.from([255, 0, 0, 255, 0, 0, 255, 255]), { raw: { width: 2, height: 1, channels: 4 } }).png().toBuffer()
+  write(ref, 'stone.png', stone)
   const reference = await collectReferenceHashes([{ dir: ref, label: 'mc-assets' }], { sharp })
   const dist = tmpDir()
-  write(dist, 'copy.webp', await sharp(RED).webp({ lossless: true }).toBuffer())
+  write(dist, 'copy.webp', await sharp(stone).webp({ lossless: true }).toBuffer())
   const result = await auditBuild({ distDir: dist, manifest: { assets: [] }, reference, sharp })
   assert.equal(result.violations.length, 1)
   assert.equal(result.violations[0].kind, 'mojang')
   assert.match(result.violations[0].detail, /te same piksele co mc-assets\/stone\.png/)
+})
+
+test('flat pictures (one colour, e.g. fully transparent) are no copy; reviewed third-party files pass', async (t) => {
+  let sharp
+  try {
+    sharp = (await import('sharp')).default
+  } catch {
+    t.skip('brak sharp')
+    return
+  }
+  const raw = (pixels, width) => sharp(Buffer.from(pixels), { raw: { width, height: pixels.length / 4 / width, channels: 4 } }).png()
+  const ref = tmpDir()
+  // fully transparent, with different hidden colours: still flat
+  write(ref, 'empty.png', await raw([10, 20, 30, 0, 99, 0, 0, 0], 2).toBuffer())
+  write(ref, 'lib.js', `export const font = "data:font/woff2;base64,${Buffer.from('wOF2-font-of-a-ui-library').toString('base64')}"`)
+  const reference = await collectReferenceHashes([{ dir: ref, label: 'pkg' }], { sharp })
+  const ours = await raw([0, 0, 0, 0, 0, 0, 0, 0], 2).png({ compressionLevel: 0 }).toBuffer()
+  const font = Buffer.from('wOF2-font-of-a-ui-library')
+  const dist = tmpDir()
+  write(dist, 'ours.png', ours)
+  write(dist, 'font.woff2', font)
+  const manifest = { assets: [entry(ours), entry(font, { notFromGame: 'font ikon biblioteki UI, sprawdzony' })] }
+  const result = await auditBuild({ distDir: dist, manifest, reference, sharp })
+  assert.deepEqual(result.violations, [])
+  // without the review the font is reported
+  const unreviewed = await auditBuild({ distDir: dist, manifest: { assets: [entry(ours), entry(font)] }, reference, sharp })
+  assert.deepEqual(unreviewed.violations.map(v => v.kind), ['mojang'])
+  assert.match(validateManifest({ assets: [entry(font, { notFromGame: ' ' })] })[0], /notFromGame/)
+})
+
+test('a manifest includes other manifests', () => {
+  const dir = tmpDir()
+  fs.mkdirSync(path.join(dir, 'open'))
+  fs.writeFileSync(path.join(dir, 'open/manifest.json'), JSON.stringify({ assets: [entry(RED, { name: 'z paczki' })] }))
+  fs.writeFileSync(path.join(dir, 'main.json'), JSON.stringify({ include: ['open/manifest.json'], assets: [entry(BLUE)] }))
+  const manifest = loadManifest(path.join(dir, 'main.json'))
+  assert.deepEqual(manifest.assets.map(a => a.name).sort(), [entry(BLUE).name, 'z paczki'].sort())
 })

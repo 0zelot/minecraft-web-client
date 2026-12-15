@@ -1,0 +1,2247 @@
+{
+ "1.11/map_empty": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/map.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.11/map_filled": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/map_filled.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14.1/iron_horse_armor": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_horse_armor.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14.1/leather_horse_armor": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_horse_armor.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/acacia_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/acacia_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/apple": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/apple.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/armor_stand": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/armor_stand.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/baked_potato": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/baked_potato.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/barrier": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/barrier.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/beef": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/beef.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/beetroot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/beetroot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/beetroot_seeds": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/beetroot_seeds.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/beetroot_soup": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/beetroot_soup.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/birch_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/birch_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/bone": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/bone.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/bone_meal": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/bone_meal.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/book": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/bowl": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/bowl.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/bread": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/bread.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/brewing_stand": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/brewing_stand.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/brick": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/brick.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/broken_elytra": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/broken_elytra.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cake": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cake.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/carrot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/carrot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/carrot_on_a_stick": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/carrot_on_a_stick.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cauldron": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cauldron.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chainmail_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chainmail_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chainmail_chestplate": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chainmail_chestplate.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chainmail_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chainmail_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chainmail_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chainmail_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/charcoal": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/charcoal.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chest_minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chest_minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chicken": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chicken.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/chorus_fruit": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/chorus_fruit.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/clay_ball": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clay_ball.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/coal": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/coal.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cocoa_beans": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cocoa_beans.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cod_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cod_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/command_block_minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/command_block_minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/comparator": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/comparator.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cooked_beef": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_beef.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cooked_chicken": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_chicken.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cooked_mutton": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_mutton.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cooked_porkchop": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_porkchop.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cooked_rabbit": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_rabbit.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cookie": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cookie.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/cyan_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cyan_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/dark_oak_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/dark_oak_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_chestplate": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_chestplate.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_horse_armor": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_horse_armor.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/diamond_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/dragon_breath": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/dragon_breath.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/egg": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/egg.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/elytra": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/elytra.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/emerald": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/emerald.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/enchanted_book": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/enchanted_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/end_crystal": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/end_crystal.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/ender_eye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/ender_eye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/ender_pearl": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/ender_pearl.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/experience_bottle": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/experience_bottle.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/feather": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/feather.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/fermented_spider_eye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/fermented_spider_eye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/filled_map": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/filled_map.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/fire_charge": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/fire_charge.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/firework_rocket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/firework_rocket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/fishing_rod": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/fishing_rod.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/fishing_rod_cast": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/fishing_rod_cast.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/flint": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/flint.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/flint_and_steel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/flint_and_steel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/flower_pot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/flower_pot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/furnace_minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/furnace_minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/ghast_tear": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/ghast_tear.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/glass_bottle": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/glass_bottle.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/glistering_melon_slice": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/glistering_melon_slice.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/glowstone_dust": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/glowstone_dust.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/gold_ingot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/gold_ingot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/gold_nugget": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/gold_nugget.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_apple": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_apple.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_axe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_axe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_carrot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_carrot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_chestplate": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_chestplate.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_hoe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_hoe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_horse_armor": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_horse_armor.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/golden_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/golden_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/gray_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/gray_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/gunpowder": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/gunpowder.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/hopper": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/hopper.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/hopper_minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/hopper_minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/ink_sac": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/ink_sac.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_chestplate": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_chestplate.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_horse_armor": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_horse_armor.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_ingot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_ingot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/iron_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/item_frame": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/item_frame.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/jungle_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/jungle_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/knowledge_book": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/knowledge_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/lapis_lazuli": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/lapis_lazuli.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/lava_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/lava_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/lead": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/lead.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_boots_overlay": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_boots_overlay.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_chestplate": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_chestplate.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_chestplate_overlay": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.14/leather_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_helmet_overlay": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_helmet_overlay.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/leather_leggings_overlay": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_leggings_overlay.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/light_blue_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/light_blue_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/light_gray_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/light_gray_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/lime_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/lime_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/lingering_potion": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/lingering_potion.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/magenta_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/magenta_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/magma_cream": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/magma_cream.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/map": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/map.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/melon_slice": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/melon_slice.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/milk_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/milk_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/mushroom_stew": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/mushroom_stew.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/music_disc_11": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/music_disc_11.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/mutton": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/mutton.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/name_tag": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/name_tag.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/nether_brick": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/nether_brick.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/nether_star": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/nether_star.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/oak_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/oak_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/orange_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/orange_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/painting": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/painting.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/paper": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/paper.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/phantom_membrane": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/phantom_membrane.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/pink_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/pink_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/poisonous_potato": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/poisonous_potato.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/popped_chorus_fruit": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/popped_chorus_fruit.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/porkchop": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/porkchop.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/potato": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/potato.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/potion": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/potion.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/potion_overlay": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/potion_overlay.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/prismarine_crystals": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/prismarine_crystals.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/prismarine_shard": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/prismarine_shard.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/pufferfish_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/pufferfish_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/pumpkin_pie": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/pumpkin_pie.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/purple_dye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/purple_dye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/quartz": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/quartz.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/rabbit": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/rabbit.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/rabbit_foot": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/rabbit_foot.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/rabbit_hide": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/rabbit_hide.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/rabbit_stew": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/rabbit_stew.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/redstone": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/redstone.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/repeater": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/repeater.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/rotten_flesh": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/rotten_flesh.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/saddle": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/saddle.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/salmon_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/salmon_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/shears": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/shears.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/shulker_shell": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/shulker_shell.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/slime_ball": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/slime_ball.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/snowball": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/snowball.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/spectral_arrow": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spectral_arrow.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/spider_eye": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spider_eye.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/splash_potion": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/splash_potion.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/spruce_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spruce_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/stone_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/stone_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/stone_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/stone_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/stone_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/stone_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/string": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/string.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/structure_void": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/structure_void.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/sugar": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/sugar.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/sugar_cane": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/sugar_cane.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/tipped_arrow_head": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/tipped_arrow_head.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/tnt_minecart": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/tnt_minecart.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/totem_of_undying": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/totem_of_undying.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/tropical_fish_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/tropical_fish_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/water_bucket": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/water_bucket.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/wheat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wheat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/wooden_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wooden_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/wooden_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wooden_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/wooden_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wooden_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/writable_book": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/writable_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.14/written_book": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/written_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_shovel": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_shovel.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/diamond_sword": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/diamond_sword.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/wooden_hoe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wooden_hoe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.16/wooden_pickaxe": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/wooden_pickaxe.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17.1/spyglass_model": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.17/clock_00": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_00.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_01": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_01.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_02": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_02.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_03": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_03.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_04": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_04.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_05": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_05.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_06": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_06.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_07": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_07.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_08": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_08.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_09": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_09.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_10": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_10.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_11": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_11.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_12": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_12.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_13": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_13.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_14": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_14.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_15": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_15.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_16": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_16.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_17": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_17.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_18": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_18.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_19": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_19.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_20": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_20.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_21": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_21.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_22": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_22.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_23": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_23.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_24": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_24.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_25": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_25.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_26": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_26.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_27": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_27.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_28": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_28.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_29": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_29.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_30": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_30.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_31": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_31.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_32": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_32.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_33": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_33.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_34": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_34.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_35": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_35.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_36": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_36.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_37": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_37.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_38": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_38.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_39": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_39.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_40": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_40.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_41": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_41.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_42": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_42.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_43": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_43.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_44": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_44.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_45": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_45.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_46": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_46.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_47": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_47.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_48": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_48.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_49": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_49.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_50": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_50.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_51": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_51.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_52": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_52.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_53": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_53.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_54": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_54.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_55": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_55.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_56": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_56.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_57": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_57.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_58": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_58.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_59": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_59.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_60": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_60.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_61": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_61.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_62": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_62.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/clock_63": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/clock_63.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_00": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_00.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_01": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_01.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_02": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_02.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_03": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_03.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_04": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_04.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_05": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_05.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_06": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_06.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_07": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_07.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_08": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_08.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_09": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_09.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_10": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_10.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_11": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_11.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_12": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_12.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_13": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_13.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_14": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_14.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_15": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_15.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_16": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_16.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_17": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_17.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_18": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_18.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_19": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_19.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_20": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_20.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_21": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_21.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_22": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_22.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_23": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_23.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_24": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_24.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_25": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_25.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_26": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_26.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_27": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_27.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_28": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_28.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_29": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_29.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_30": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_30.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/compass_31": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/compass_31.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/jungle_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/jungle_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.17/sugar_cane": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/sugar_cane.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/acacia_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/acacia_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/acacia_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/acacia_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/beetroot_seeds": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/beetroot_seeds.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/birch_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/birch_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/campfire": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/campfire.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/crimson_sign": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.18/dark_oak_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/dark_oak_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/dark_oak_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/dark_oak_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/glow_item_frame": {
+  "source": "voxelibre",
+  "from": "textures/mcl_itemframes_glow_item_frame.png",
+  "license": "CC-BY-SA-3.0",
+  "author": "VoxeLibre contributors; most textures based on Pixel Perfection by XSSheep"
+ },
+ "1.18/iron_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/item_frame": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/item_frame.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/jungle_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/jungle_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/jungle_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/jungle_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/melon_seeds": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/melon_seeds.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/oak_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/oak_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/oak_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/oak_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/soul_campfire": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/soul_campfire.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/spruce_door": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spruce_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.18/spruce_sign": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spruce_sign.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19.4/empty_armor_slot_boots": {
+  "source": "voxelibre",
+  "from": "textures/mcl_inventory_empty_armor_slot_boots.png",
+  "license": "CC-BY-SA-3.0",
+  "author": "VoxeLibre contributors; most textures based on Pixel Perfection by XSSheep"
+ },
+ "1.19.4/empty_armor_slot_chestplate": {
+  "source": "voxelibre",
+  "from": "textures/mcl_inventory_empty_armor_slot_chestplate.png",
+  "license": "CC-BY-SA-3.0",
+  "author": "VoxeLibre contributors; most textures based on Pixel Perfection by XSSheep"
+ },
+ "1.19.4/empty_armor_slot_helmet": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.19.4/empty_armor_slot_leggings": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.19.4/empty_armor_slot_shield": {
+  "source": "voxelibre",
+  "from": "textures/mcl_inventory_empty_armor_slot_shield.png",
+  "license": "CC-BY-SA-3.0",
+  "author": "VoxeLibre contributors; most textures based on Pixel Perfection by XSSheep"
+ },
+ "1.19/acacia_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/acacia_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19/birch_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/birch_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19/dark_oak_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/dark_oak_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19/jungle_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/jungle_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19/oak_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/oak_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.19/spruce_boat": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spruce_boat.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.20.5/trial_key": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.20/dune_armor_trim_smithing_template": {
+  "source": "voxelibre",
+  "from": "textures/dune_armor_trim_smithing_template.png",
+  "license": "CC-BY-4.0",
+  "author": "Aeonix_Aeon (VoxeLibre)"
+ },
+ "1.20/sentry_armor_trim_smithing_template": {
+  "source": "voxelibre",
+  "from": "textures/sentry_armor_trim_smithing_template.png",
+  "license": "CC-BY-4.0",
+  "author": "Aeonix_Aeon (VoxeLibre)"
+ },
+ "1.21.2/bundle": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.2/creeper_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/creeper_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.2/flow_banner_pattern": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.2/flower_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/flower_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.2/globe_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/globe_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.2/guster_banner_pattern": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.2/mojang_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/mojang_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.2/piglin_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/piglin_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.2/skull_banner_pattern": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/skull_banner_pattern.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.21.4/black_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/blue_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/brown_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/cyan_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/gray_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/green_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/light_blue_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/light_gray_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/lime_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/magenta_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/orange_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/pale_oak_chest_boat": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/pale_oak_hanging_sign": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/pale_oak_sign": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/pink_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/purple_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/red_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/white_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.21.4/yellow_bundle_open_front": {
+  "source": "generated",
+  "license": "CC0-1.0",
+  "author": "NightLand (wygenerowane kodem)"
+ },
+ "1.8/beef_cooked": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_beef.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/book_enchanted": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/enchanted_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/door_iron": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/iron_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/door_wood": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/oak_door.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/fireworks_charge": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/firework_star.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/leather_boots": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_boots.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/leather_helmet": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_helmet.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/leather_leggings": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/leather_leggings.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/potion_overlay": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/potion_overlay.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.8/spawn_egg": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/spawn_egg.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/book_enchanted": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/enchanted_book.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/fish_pufferfish_raw": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/fish_pufferfish_raw.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/fish_salmon_cooked": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_salmon.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/fish_salmon_raw": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/salmon.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/name_tag": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/name_tag.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ },
+ "1.9/porkchop_cooked": {
+  "source": "ppce",
+  "from": "assets/minecraft/textures/item/cooked_porkchop.png",
+  "license": "CC-BY-SA-4.0",
+  "author": "XSSheep; StonePendant, freejusticehere, Stingraych, Nova_Wostra, lazerl0rd, Athemis (Community Edition)"
+ }
+}

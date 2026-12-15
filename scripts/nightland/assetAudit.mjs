@@ -222,9 +222,24 @@ export function collectMedia (dir, { maxGzipDepth = 2 } = {}) {
 
 /** Decoded pixels of an image (RGBA plus size), hashed. The same picture re-encoded gives the same hash. */
 export async function pixelHash (bytes, sharp) {
+  return (await pixelInfo(bytes, sharp))?.hash ?? null
+}
+
+/** hash of the decoded pixels, and whether the picture is one flat colour (nothing in it to protect: fully transparent etc.) */
+export async function pixelInfo (bytes, sharp) {
   try {
     const { data, info } = await sharp(bytes, { failOn: 'none' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-    return sha256(Buffer.concat([Buffer.from(`${info.width}x${info.height}:`), data]))
+    let flat = true
+    for (let i = 4; i < data.length; i += 4) {
+      if (data[i] !== data[0] || data[i + 1] !== data[1] || data[i + 2] !== data[2] || data[i + 3] !== data[3]) {
+        // fully transparent pixels count as equal whatever their colour channels
+        if (!(data[i + 3] === 0 && data[3] === 0)) {
+          flat = false
+          break
+        }
+      }
+    }
+    return { hash: sha256(Buffer.concat([Buffer.from(`${info.width}x${info.height}:`), data])), flat }
   } catch {
     return null
   }
@@ -243,8 +258,9 @@ export async function collectReferenceHashes (sources, { sharp } = {}) {
     const hash = sha256(bytes)
     if (!bytesHashes.has(hash)) bytesHashes.set(hash, origin)
     if (sharp && PIXEL_TYPES.has(type)) {
-      const px = await pixelHash(bytes, sharp)
-      if (px && !pixelHashes.has(px)) pixelHashes.set(px, origin)
+      // a flat picture (one colour, e.g. fully transparent) has nothing of the game in it: same pixels elsewhere are no copy
+      const px = await pixelInfo(bytes, sharp)
+      if (px && !px.flat && !pixelHashes.has(px.hash)) pixelHashes.set(px.hash, origin)
     }
   }
   for (const { dir, label } of sources) {
@@ -265,6 +281,22 @@ export async function collectReferenceHashes (sources, { sharp } = {}) {
     }
   }
   return { bytesHashes, pixelHashes }
+}
+
+/**
+ * Reads a manifest and the manifests it includes (`"include": ["assets/open/manifest.json"]`, paths relative to it):
+ * one list of assets.
+ */
+export function loadManifest (file, seen = new Set()) {
+  const resolved = path.resolve(file)
+  if (seen.has(resolved)) return { assets: [] }
+  seen.add(resolved)
+  const manifest = JSON.parse(fs.readFileSync(resolved, 'utf8'))
+  const assets = [...manifest.assets ?? []]
+  for (const included of manifest.include ?? []) {
+    assets.push(...loadManifest(path.resolve(path.dirname(resolved), included), seen).assets)
+  }
+  return { ...manifest, assets }
 }
 
 /** Problems of the manifest itself (fields, licenses, duplicates). */
@@ -288,6 +320,7 @@ export function validateManifest (manifest) {
       problems.push(`${at}: licencja "${entry.license}" spoza listy dozwolonych (${[...ALLOWED_LICENSES].join(', ')})`)
     }
     if (entry.parts !== undefined && typeof entry.parts !== 'string') problems.push(`${at}: "parts" musi być ścieżką do pliku z atrybucją części`)
+    if (entry.notFromGame !== undefined && (typeof entry.notFromGame !== 'string' || !entry.notFromGame.trim())) problems.push(`${at}: "notFromGame" musi wyjaśniać, skąd naprawdę jest plik`)
   })
   return problems
 }
@@ -320,12 +353,15 @@ export async function auditBuild ({ distDir, manifest, reference, forbidden = []
       violations.push({ kind: 'mojang', where: item.where, detail: `${bad.what} (${bad.name})`, sha256: hash })
       continue
     }
-    const refOrigin = reference?.bytesHashes.get(hash)
+    // a third-party file that the asset packages also carry (e.g. the lil-gui icon font inside the renderer), checked by
+    // hand: the manifest says where it really comes from
+    const reviewed = listed.get(hash)?.notFromGame
+    const refOrigin = reviewed ? undefined : reference?.bytesHashes.get(hash)
     if (refOrigin) {
       violations.push({ kind: 'mojang', where: item.where, detail: `identyczny z ${refOrigin}`, sha256: hash })
       continue
     }
-    if (sharp && reference?.pixelHashes.size && PIXEL_TYPES.has(item.type)) {
+    if (!reviewed && sharp && reference?.pixelHashes.size && PIXEL_TYPES.has(item.type)) {
       const px = await pixelHash(item.bytes, sharp)
       const pxOrigin = px && reference.pixelHashes.get(px)
       if (pxOrigin) {

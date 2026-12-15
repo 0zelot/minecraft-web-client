@@ -23,6 +23,8 @@ import { startWsServer } from './scripts/wsServer'
 import { applyWatermarkPackagesToConfig } from './scripts/watermarkLockfilePins'
 import { copyMesherArtifacts } from './scripts/copyMesherWorkers'
 // @ts-ignore
+import { copyEntityTextures, replaceInFile } from './scripts/nightland/textures/replacements.cjs'
+// @ts-ignore
 import { applyEnvToConfig } from './scripts/nightland/writeConfig.mjs'
 
 const SINGLE_FILE_BUILD = process.env.SINGLE_FILE_BUILD === 'true'
@@ -256,7 +258,8 @@ const appConfig = defineConfig({
                     // Dev too, so phones behave the same in dev (the compressed files are generated anyway). ALWAYS_COMPRESS_LARGE_DATA=false opts out.
                     genLargeDataAliases(SINGLE_FILE_BUILD || process.env.ALWAYS_COMPRESS_LARGE_DATA !== 'false')
                     fs.mkdirSync('./dist', { recursive: true })
-                    fsExtra.copySync('./node_modules/mc-assets/dist/other-textures/latest/entity', './dist/textures/entity')
+                    // open entity textures (assets/open) under the paths the renderer loads, never the game's own
+                    copyEntityTextures('./dist/textures/entity')
                     fs.copyFileSync('./assets/favicon.png', './dist/favicon.png')
                     fs.copyFileSync('./assets/playground.html', './dist/playground.html')
                     fs.copyFileSync('./assets/manifest.json', './dist/manifest.json')
@@ -280,6 +283,12 @@ const appConfig = defineConfig({
                         outDir: './dist',
                         wasmPath: path.join(rendererRoot, 'src/wasm-mesher/runtime-build/wasm_mesher_bg.wasm'),
                     })
+                    // the renderer workers are copied, not bundled: their embedded game images are swapped here
+                    let workerImages = 0
+                    for (const file of copiedMesher) {
+                        if (/\.js(\.map)?$/.test(file)) workerImages += replaceInFile(file)
+                    }
+                    console.log(`renderer workers: ${workerImages} game images replaced with open ones`)
                     const copiedBase = copiedMesher.map(file => path.basename(file))
                     if (!copiedBase.includes('mesher.js')) {
                         throw new Error('mesher.js not found')

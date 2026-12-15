@@ -19,7 +19,8 @@ appViewer.resourcesManager.generateGuiTextures = async () => {
 window.appViewer = appViewer
 
 appViewer.onWorldStart = () => {
-  connectAppWorldViewToBot()
+  // the ?demo scene has a world but no bot
+  if (window.bot) connectAppWorldViewToBot()
 
   if (appViewer.worldView) {
     watchOptionsAfterWorldViewInit(appViewer.worldView)
@@ -37,25 +38,32 @@ const initialMenuStart = async () => {
     return
   }
 
-  // const version = '1.18.2'
-  const version = '1.21.4'
+  // ?demo=1: a grid of blocks of the open textures (assets/open) in the version the server speaks, to look at them without a server
+  // (the app config may not be loaded yet this early)
+  const { parseServerTarget } = await import('./nightland/serverConfig')
+  const { version } = parseServerTarget(await fetch('./config.json').then(async r => r.json()))
   const { loadMinecraftData } = await import('./connect')
   const { getSyncWorld } = await import('minecraft-renderer/src/playground/shared')
   await loadMinecraftData(version)
   const world = getSyncWorld(version)
-  world.setBlockStateId(new Vec3(0, 64, 0), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(1, 64, 0), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(1, 64, 1), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(0, 64, 1), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(-1, 64, -1), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(-1, 64, 0), loadedData.blocksByName.water.defaultState)
-  world.setBlockStateId(new Vec3(0, 64, -1), loadedData.blocksByName.water.defaultState)
+  const showcase = [
+    'grass_block', 'dirt', 'stone', 'cobblestone', 'oak_planks', 'oak_log', 'bricks', 'sand',
+    'gravel', 'diamond_ore', 'iron_ore', 'gold_block', 'glass', 'oak_leaves', 'red_wool', 'blue_wool',
+    'bookshelf', 'tnt', 'crafting_table', 'furnace', 'pumpkin', 'melon', 'ice', 'snow_block',
+    'obsidian', 'netherrack', 'glowstone', 'sea_lantern', 'copper_block', 'oxidized_copper', 'deepslate', 'amethyst_block',
+    'cherry_planks', 'mud_bricks', 'tuff_bricks', 'pale_oak_log', 'moss_block', 'sculk', 'honey_block', 'slime_block',
+    'water', 'lava', 'chest', 'poppy', 'dandelion', 'short_grass', 'torch', 'oak_sign',
+  ]
+  for (const [i, name] of showcase.entries()) {
+    const block = loadedData.blocksByName[name]
+    if (block) world.setBlockStateId(new Vec3((i % 8) - 4, 64, Math.floor(i / 8) - 3), block.defaultState)
+  }
   appViewer.resourcesManager.currentConfig = { version }
   appViewer.playerState.reactive = getInitialPlayerState()
   await appViewer.resourcesManager.updateAssetsData({})
   await appViewer.startWorld(world, 3)
   if (appViewer.worldView) watchOptionsAfterWorldViewInit(appViewer.worldView)
-  appViewer.backend!.updateCamera(new Vec3(0, 65.7, 0), 0, -Math.PI / 2) // Y+1 and pitch = PI/2 to look down
+  appViewer.backend!.updateCamera(new Vec3(0, 70, 6), 0, -0.9) // above the grid, looking down at it
   void appViewer.worldView!.init(new Vec3(0, 64, 0))
 }
 window.initialMenuStart = initialMenuStart

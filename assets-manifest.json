@@ -1,5 +1,8 @@
 {
   "$comment": "Każdy obraz, font i dźwięk w buildzie (plik, data: URL, base64) musi tu mieć wpis: sha256 bajtów, nazwę, źródło, autora i licencję z listy dozwolonych. Sprawdza to scripts/nightland/auditAssets.mjs; opis w docs/zasoby.md.",
+  "include": [
+    "assets/open/manifest.json"
+  ],
   "assets": [
     {
       "sha256": "23ff0b3e11412f1c55b2b30c81a26e333baacd2a4e59ceb48d0dc9c5f0c4faa0",
@@ -28,6 +31,14 @@
       "source": "https://github.com/georgealways/lil-gui (npm lil-gui 0.21.0)",
       "author": "George Michael Brower",
       "license": "MIT"
+    },
+    {
+      "sha256": "ec0cedae2cab5895eaa483945c50b3865660e69f0decc55c9e66a40716311516",
+      "name": "lil-gui, font ikon panelu debugowania renderera (woff, osadzony w threeWorker.js)",
+      "source": "https://github.com/georgealways/lil-gui (starsza wersja wbudowana w minecraft-renderer)",
+      "author": "George Michael Brower",
+      "license": "MIT",
+      "notFromGame": "Font \"lil-gui\" z glifami dropdown, folder-closed, folder-open, check (sprawdzone fontTools). Leży w paczce minecraft-renderer, bo renderer bundluje lil-gui; nie pochodzi z gry."
     },
     {
       "sha256": "c802b3fea60ab11e9b668eaa745a69d0ab058caf493f06818a5f1d4165c8236e",
