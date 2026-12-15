@@ -1,8 +1,11 @@
 node_modules/
 package-lock.json
+# the WebSocket proxy is installed with npm ci (CI, proxy/Dockerfile)
+!proxy/package-lock.json
 .vscode
 **/public
 *.log
+.env
 .env.local
 Thumbs.db
 build
@@ -31,3 +34,6 @@ src/react/npmReactComponents.ts
 
 # texture packs fetched by scripts/nightland/textures/generate.mjs
 .cache/
+
+# deployment state (certificates, ACME challenges), see docs/deployment.md
+/deploy/data/
