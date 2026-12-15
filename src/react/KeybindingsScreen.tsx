@@ -3,6 +3,7 @@ import { UserOverridesConfig } from 'contro-max/build/types/store'
 import { AllKeyCodes } from 'contro-max/build/types/keyCodes'
 import { contro as controEx } from '../controls'
 import { hideModal } from '../globalState'
+import { keybindingActionName, keybindingGroupName } from '../nightland/lang/keybindings'
 import PixelartIcon, { pixelartIcons } from './PixelartIcon'
 import KeybindingsCustom, { CustomCommandsMap } from './KeybindingsCustom'
 import { BindingActionsContext } from './KeybindingsScreenProvider'
@@ -192,7 +193,7 @@ export default ({
   const actionMatches = (group: string, action: string, keys?: readonly string[], gamepad?: readonly string[]) => {
     if (words.length === 0) return true
     const custom = userConfig?.[group]?.[action]
-    const text = `${group} ${parseActionName(action)} ${[...custom?.keys ?? keys ?? [], ...custom?.gamepad ?? gamepad ?? []].join(' ')}`.toLowerCase()
+    const text = `${group} ${keybindingGroupName(group)} ${parseActionName(action)} ${keybindingActionName(action)} ${[...custom?.keys ?? keys ?? [], ...custom?.gamepad ?? gamepad ?? []].join(' ')}`.toLowerCase()
     return words.every(word => text.includes(word))
   }
 
@@ -204,7 +205,7 @@ export default ({
     const shown = Object.entries(actions).filter(([action, { keys, gamepad }]) => actionMatches(group, action, keys, gamepad))
     if (shown.length === 0) return null
     return <div key={`group-container-${group}-${index}`} className={styles.group}>
-      <div className={styles['group-category']}>{group}</div>
+      <div className={styles['group-category']}>{keybindingGroupName(group)}</div>
       {group === 'general' && !embedded ? (
         <div style={{
           color: 'rgba(255, 255, 255, 0.7)',
@@ -212,12 +213,12 @@ export default ({
           textAlign: 'center'
         }}
         >
-          Note: Left, right and middle click keybindings are hardcoded and cannot be changed currently.
+          Lewego, prawego i środkowego przycisku myszy nie da się na razie przypisać na nowo.
         </div>
       ) : null}
       {shown.map(([action, { keys, gamepad }]) => {
         return <div key={`action-container-${action}`} className={styles.actionBinds}>
-          <div className={styles.actionName}>{parseActionName(action)}</div>
+          <div className={styles.actionName}>{keybindingActionName(action)}</div>
 
           <UndoButton
             onClick={() => {
@@ -227,7 +228,7 @@ export default ({
             style={{ opacity: userConfig?.[group]?.[action]?.keys?.length ? 1 : 0 }}
             className={styles['undo-keyboard']}
             icon={pixelartIcons.undo}
-            title='Reset the keys to default'
+            title='Przywróć domyślne klawisze'
           />
 
           {[0, 1].map((key, index) => <ButtonWithMatchesAlert
@@ -252,7 +253,7 @@ export default ({
             }}
             className={`${styles['undo-gamepad']} ${embedded ? '' : styles['margin-left']}`}
             icon={pixelartIcons.undo}
-            title='Reset the gamepad button to default'
+            title='Przywróć domyślny przycisk pada'
           />
           <ButtonWithMatchesAlert
             key={`gamepad-${group}-${action}`}
@@ -281,11 +282,11 @@ export default ({
     return <Context.Provider value={context}>
       {awaitingInputType && <AwaitingInputOverlay embedded isGamepad={awaitingInputType === 'gamepad'} />}
       <div className={`${styles.container} ${styles.embedded}`} ref={containerRef}>
-        <div className={styles.embeddedNote}>Left, right and middle click cannot be rebound for now.</div>
+        <div className={styles.embeddedNote}>Lewego, prawego i środkowego przycisku myszy nie da się na razie przypisać na nowo.</div>
         <div className={styles.embeddedHeader}>
-          <span>Action</span><span /><span>Key</span><span>Alt Key</span><span /><span>Gamepad</span>
+          <span>Akcja</span><span /><span>Klawisz</span><span>Drugi klawisz</span><span /><span>Pad</span>
         </div>
-        {groups.some(Boolean) ? groups : <div className={styles.embeddedEmpty}>No keybindings match</div>}
+        {groups.some(Boolean) ? groups : <div className={styles.embeddedEmpty}>Brak pasujących skrótów</div>}
         {words.length === 0 && <KeybindingsCustom
           customCommands={customCommands}
           updateCurrBind={updateCurrBind}
@@ -296,7 +297,7 @@ export default ({
   }
 
   return <Context.Provider value={context}>
-    <Screen title="Keybindings" backdrop>
+    <Screen title="Klawisze" backdrop>
       {awaitingInputType && <AwaitingInputOverlay isGamepad={awaitingInputType === 'gamepad'} />}
       <div
         className={styles.container}
@@ -374,7 +375,7 @@ export const ButtonWithMatchesAlert = ({
             }}
           />
           <div>
-            This bind is already in use. <span />
+            Ten klawisz jest już przypisany. <span />
           </div>
         </div>
       )
@@ -384,7 +385,7 @@ export const ButtonWithMatchesAlert = ({
 }
 
 export const AwaitingInputOverlay = ({ isGamepad, embedded = false }: { isGamepad: boolean, embedded?: boolean }) => {
-  const message = `${isGamepad ? 'Press the button on the gamepad ' : 'Press the key, side mouse button '}or ESC to cancel.`
+  const message = isGamepad ? 'Naciśnij przycisk na padzie albo Esc, żeby anulować.' : 'Naciśnij klawisz lub boczny przycisk myszy albo Esc, żeby anulować.'
   const cancel = () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }))

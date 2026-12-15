@@ -6,7 +6,7 @@ export const customCommandsConfig = {
     input: [
       {
         type: 'text',
-        placeholder: 'Command to send e.g. gamemode creative'
+        placeholder: 'Komenda do wysłania, np. spawn'
       }
     ],
     handler ([command]) {

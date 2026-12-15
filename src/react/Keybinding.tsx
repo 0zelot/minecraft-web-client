@@ -1,5 +1,6 @@
 import { AllKeyCodes } from 'contro-max'
 import { useState, useEffect } from 'react'
+import { keyNamePl } from '../nightland/lang/keybindings'
 import triangle from './gamepad_icons/triangle.svg'
 import square from './gamepad_icons/square.svg'
 import circle from './gamepad_icons/circle.svg'
@@ -19,7 +20,7 @@ export default ({ type, val, isPS }: Props) => {
   async function setBind () {
     setBindName(val)
     const bind = type === 'keyboard' ? await parseBindingName(val) : isPS && buttonsMap[val] ? buttonsMap[val] : val
-    setBindName(bind)
+    setBindName(keyNamePl(bind))
   }
 
   useEffect(() => {
