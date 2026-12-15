@@ -387,6 +387,39 @@ test('in the world as a player: login dialog, boss bar, chat, inventory, a chest
   await expect(page.getByRole('button', { name: 'Wróć do gry' })).toBeVisible()
 })
 
+/** the start screen comes up and nothing throws, whatever the browser's Gamepad API does (src/importsWorkaround.js) */
+const expectLoadsWithGamepadApi = async (browser: import('@playwright/test').Browser, breakGamepadApi: () => void) => {
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.addInitScript(breakGamepadApi)
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Graj' })).toBeVisible()
+  await expect(page.getByText('Nie udało się wczytać strony')).toHaveCount(0)
+  expect(errors).toEqual([])
+  expect(await page.evaluate(() => navigator.getGamepads())).toEqual([])
+  await context.close()
+}
+
+// arrow functions in a list: addInitScript sends their source to the page, where a method shorthand would not parse
+const brokenGamepadApis: Array<[string, () => void]> = [
+  ['missing (insecure page)', () => {
+    delete (Navigator.prototype as any).getGamepads
+  }],
+  ['replaced by an extension, returns no list', () => {
+    (Navigator.prototype as any).getGamepads = () => undefined
+  }],
+  ['blocked by permissions policy, throws', () => {
+    (Navigator.prototype as any).getGamepads = () => {
+      throw new DOMException('Access to the feature "gamepad" is disallowed by permissions policy.', 'SecurityError')
+    }
+  }],
+]
+for (const [name, breakGamepadApi] of brokenGamepadApis) {
+  test(`the page loads when the Gamepad API is ${name}`, async ({ browser }) => expectLoadsWithGamepadApi(browser, breakGamepadApi))
+}
+
 test('keybindings screen in Polish', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => (window as any).showModal({ reactType: 'keybindings' }))
